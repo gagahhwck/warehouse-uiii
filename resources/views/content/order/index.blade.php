@@ -58,6 +58,7 @@
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
                             <td>{{ $item->user_id }}</td>
+                            <td>{{ $item->position_id }}</td>
                             <td></td>
                             <td>{{ $item->quantity }}</td>
                             <td></td>
