@@ -13,10 +13,8 @@ class OrderController extends Controller
      */
     public function index()
     {
-        // $response = json_decode(http_request('get', '/warehouse', array_merge([
-        //     'include' => 'category,type,units,quartal'
-        // ], request()->all())));
-        return view('content.order.index');
+        $response = json_decode(http_request('get', '/warehouse/report', request()->all()));
+        return view('content.order.index', compact('response'));
     }
 
     /**
