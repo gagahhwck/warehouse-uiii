@@ -103,12 +103,12 @@
                             <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
                             {{-- <td>{{ $item->acquisition_date ? date('Y', strtotime($item->acquisition_date)) : ''  }}</td> --}}
                             <td>
-                                @permission('asset-edit')
+                                @permission('logistic-edit')
                                     <a class="mb-1 btn btn-icon" title="Edit"
                                             href="{{ route('warehouse.edit', $item->id) }}"><i
                                                 class="text-warning fas fa-pen"></i></a>
                                 @endpermission
-                                @permission('asset-delete')
+                                @permission('logistic-delete')
                                     <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
                                         data-url="{{ route('warehouse.destroy', $item->id) }}">
                                         <i class="text-danger fas fa-trash"></i>

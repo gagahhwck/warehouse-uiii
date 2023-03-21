@@ -21,7 +21,7 @@
         {
           "name" : "Order",
           "slug" : "order.index",
-          "permission" : "logistic-order",
+          "permission" : "order-list",
           "url" : "/order"
         }
       ]
@@ -61,6 +61,12 @@
           "slug" : "item-detail.index",
           "permission": "detail-list",
           "url" : "/item-detail"
+        },
+        {
+          "name" : "Kategori Barang",
+          "slug" : "category.index",
+          "permission": "kategori-barang-list",
+          "url" : "/category"
         }
       ]
     }

@@ -6,18 +6,18 @@
                     <h3 id="title-modal"></h3>
                     <p id="ket-modal"></p>
                 </div>
-                <form id="detail" action="{{ route('item-detail.store') }}" method="post">
+                <form id="detail" action="{{ route('category.store') }}" method="post">
                 @csrf
                 @method('post')
                     <input type="hidden" name="id" id="id">
                     <div class="mb-3">
-                        <label class="form-label">Kode Detil Aset</label>
-                        <input type="text" class="form-control" id="sequance_number" name="sequance_number" placeholder="0001-9999">
+                        <label class="form-label">Kode Kategori</label>
+                        <input type="text" class="form-control" id="category_code" name="category_code" placeholder="01-99">
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Nama Detil Aset</label>
-                        <input type="text" class="form-control" id="detail_name" name="detail_name">
+                        <label class="form-label">Nama Kategori</label>
+                        <input type="text" class="form-control" id="category_name" name="category_name">
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="text-end">

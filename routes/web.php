@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ConsumableController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ContactUsController;
@@ -64,6 +65,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
     Route::resource('source', SourceincomeController::class)->except('create', 'show', 'edit', 'update');
     Route::resource('item-detail', DetailitemController::class)->except('create', 'show', 'edit', 'update');
     Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');
+    Route::resource('category', CategoryController::class)->except('create', 'show', 'edit', 'update');
     Route::resource('vendor', VendorController::class)->except('create', 'store');
     Route::resource('warehouse', WarehouseController::class);
     Route::resource('order', OrderController::class);
