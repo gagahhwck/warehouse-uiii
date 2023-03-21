@@ -7,20 +7,7 @@
       "url": "/"
     },
     {
-      "name": "Vendor",
-      "icon": "menu-icon tf-icons fas fa-shipping-fast",
-      "slug": "vendor.index",
-      "url": "/vendor"
-    },
-    {
-      "name": "Inventaris",
-      "icon": "menu-icon tf-icons fas fa-dolly-flatbed",
-      "slug": "inventory.index",
-      "permission": "asset-list",
-      "url": "/inventory"
-    },
-    {
-      "name": "Logistik",
+      "name": "Logistic",
       "icon": "menu-icon tf-icons fas fa-warehouse",
       "slug": "logistik.index",
       "permission": "performance-report-list",
@@ -34,13 +21,13 @@
         {
           "name" : "Order",
           "slug" : "order.index",
-          "permission" : "logistic-list",
+          "permission" : "logistic-order",
           "url" : "/order"
         }
       ]
     },
     {
-      "name": "periferal",
+      "name": "peripherals",
       "icon": "menu-icon tf-icons fas fa-cogs",
       "slug": "peripheral.index",
       "permission": "peripheral-list",
@@ -48,26 +35,31 @@
         {
           "name" : "Lokasi",
           "slug" : "location.index",
+          "permission": "location-list",
           "url" : "/location"
         },
         {
           "name" : "Sub Lokasi",
           "slug" : "sublocation.index",
+          "permission": "location-list",
           "url" : "/sublocation"
         },
         {
           "name" : "Sumber Perolehan",
           "slug" : "source.index",
+          "permission": "sumber-list",
           "url" : "/source"
         },
         {
           "name" : "Tipe Barang",
           "slug" : "item-type.index",
+          "permission": "tipeitem-list",
           "url" : "/item-type"
         },
         {
           "name" : "Detail Barang",
           "slug" : "item-detail.index",
+          "permission": "detail-list",
           "url" : "/item-detail"
         }
       ]
