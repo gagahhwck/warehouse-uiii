@@ -1,0 +1,35 @@
+<?php
+// indonesia
+return [
+
+    // 'home'      => 'Beranda',
+    // 'contact'   => 'Kontak',
+    // 'headline'  => 'Berita',
+    // 'fullname'  => 'Nama Lengkap',
+    // 'email'     => 'Surel',
+    // 'mobile'    => 'Telepon',
+    // 'address'   => 'Alamat',
+    // 'informationIT' => 'informasi Mengakses Jaringan Internet UIII',
+    // 'button edit'   => 'Ubah',
+    // 'body network'  => 'Anda dapat mengaktifkan Jaringan Resmi UIII (UIIIConnect) dan setelah mengaktifkan Akun SSO Anda. <br> Anda dapat mengunduh Pedoman berikut:',
+    // 'button guide' => 'Pedoman Mengakses Jaringan Internet UIII.',
+    // 'button guide 2' => 'Setup Jaringan Internet UIII di Windows.',
+    // 'title newsletter' => 'SURAT BERITA UIII',
+    // 'title application & services' => 'APLIKASI & <b>LAYANAN</b>',
+    // 'uais' => 'Sistem Informasi Akademik, Penelitian dan Pengabdian Kepada Masyarakat',
+    // 'lms'   => 'Informasi mengenai jadwal kuliah dan kelas online',
+    // 'UIII electronic Resource' => 'Sumber Daya Elektronik UIII',
+    // 'body UIII ER' => 'Perpustakaan menyediakan akses ke sumber daya elektronik dan database yang dilanggan dan/atau dihubungkan oleh perpustakaan universitas seperti e-book, e-journal, database, dan sumber elektronik lainnya.',
+    // 'UIII Digital Collection' => 'Koleksi Digital UIII',
+    // 'body UIII DC' => 'Koleksi Digital menyediakan koleksi digital dan lahir digital dari perpustakaan universitas, atau sumber daya digital yang terhubung dari perpustakaan lain dan pusat informasi atau pengetahuan.',
+    // 'General Affairs' => 'Layanan Umum',
+    // 'body GA' => 'Kami menyediakan bantuan untuk segala kendala pada lingkungan universitas',
+    // 'card text e-office' => 'Sistem surat keluar dan masuk UIII',
+    // 'card title procurement' => 'Pengadaan UIII',
+    // 'card text procurement' => 'Permohonan pengadaan dan pengadaan barang dan jasa terkait pengadaan uiii',
+    // 'card-title-it-uiii' => 'IT Supports UIII',
+    // 'card-text-it-uiii' => 'Kami menyediakan untuk membantu memecahkan masalah dan mendukung segala sesuatu tentang teknologi',
+    // 'card-title Portal UIII' => 'Portal UIII',
+    // 'card-text Portal UIII' => 'Profil universitas kami untuk melihat tampilan yang lebih baik dan informasi lebih lanjut tentang universitas',
+    // 'card-text daily'   => 'Sistem untuk staff UIII untuk mengisi laporan harian kinerja'
+];

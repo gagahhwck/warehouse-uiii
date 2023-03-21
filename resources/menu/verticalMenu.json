@@ -1,0 +1,76 @@
+{
+  "menu": [
+    {
+      "name": "Home",
+      "icon": "menu-icon tf-icons bx bx-home-circle",
+      "slug": "dashboard",
+      "url": "/"
+    },
+    {
+      "name": "Vendor",
+      "icon": "menu-icon tf-icons fas fa-shipping-fast",
+      "slug": "vendor.index",
+      "url": "/vendor"
+    },
+    {
+      "name": "Inventaris",
+      "icon": "menu-icon tf-icons fas fa-dolly-flatbed",
+      "slug": "inventory.index",
+      "permission": "asset-list",
+      "url": "/inventory"
+    },
+    {
+      "name": "Logistik",
+      "icon": "menu-icon tf-icons fas fa-warehouse",
+      "slug": "logistik.index",
+      "permission": "performance-report-list",
+      "submenu" : [
+        {
+          "name" : "Warehouse",
+          "slug" : "warehouse.index",
+          "permission" : "logistic-list",
+          "url" : "/warehouse"
+        },
+        {
+          "name" : "Order",
+          "slug" : "order.index",
+          "permission" : "logistic-list",
+          "url" : "/order"
+        }
+      ]
+    },
+    {
+      "name": "periferal",
+      "icon": "menu-icon tf-icons fas fa-cogs",
+      "slug": "peripheral.index",
+      "permission": "peripheral-list",
+      "submenu" : [
+        {
+          "name" : "Lokasi",
+          "slug" : "location.index",
+          "url" : "/location"
+        },
+        {
+          "name" : "Sub Lokasi",
+          "slug" : "sublocation.index",
+          "url" : "/sublocation"
+        },
+        {
+          "name" : "Sumber Perolehan",
+          "slug" : "source.index",
+          "url" : "/source"
+        },
+        {
+          "name" : "Tipe Barang",
+          "slug" : "item-type.index",
+          "url" : "/item-type"
+        },
+        {
+          "name" : "Detail Barang",
+          "slug" : "item-detail.index",
+          "url" : "/item-detail"
+        }
+      ]
+    }
+  ]
+}

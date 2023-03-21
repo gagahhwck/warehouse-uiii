@@ -1,0 +1,17 @@
+{
+  "menu": [
+    {
+      "name": "Dashboard",
+      "icon": "menu-icon tf-icons bx bx-home-circle",
+      "slug": "dashboard",
+      "url": "/"
+    },
+    {
+      "name": "Daily Performance",
+      "icon": "menu-icon tf-icons fas fa-exchange-alt",
+      "slug": "performance-reports.index",
+      "permission": "performance-report-list",
+      "url": "/performance-reports"
+    }
+  ]
+}
