@@ -15,6 +15,7 @@
 @endsection
 
 @section('content')
+@permission('logistik-view')
 <div class="row">
     <!-- Gamification Card -->
     <div class="col-lg-4 col-md-6 col-12 mb-4">
@@ -319,4 +320,5 @@
     </div>
     <!--/ Latest Update -->
 </div>
+@endpermission
 @endsection
