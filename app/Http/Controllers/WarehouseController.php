@@ -6,6 +6,13 @@ use Illuminate\Http\Request;
 
 class WarehouseController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('user_permission:warehouse-list|warehouse-create|warehouse-edit|warehouse-delete', ['only' => ['index', 'store']]);
+        $this->middleware('user_permission:warehouse-create', ['only' => ['create', 'store']]);
+        $this->middleware('user_permission:warehouse-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('user_permission:warehouse-delete', ['only' => ['destroy']]);
+    }
     /**
      * Display a listing of the resource.
      *

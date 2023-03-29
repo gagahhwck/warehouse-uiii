@@ -15,7 +15,7 @@
         {
           "name" : "Warehouse",
           "slug" : "warehouse.index",
-          "permission" : "logistic-list",
+          "permission" : "warehouse-list",
           "url" : "/warehouse"
         },
         {
