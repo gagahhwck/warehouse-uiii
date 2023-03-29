@@ -15,7 +15,15 @@
 @endsection
 
 @section('page-script')
-    
+    <script>
+        $(document).ready(function() {
+            ajax_submit('#location', function(response) {
+                if (response.success) {
+                    location.reload();
+                }
+            });
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -48,8 +56,8 @@
                             <th>nomor faktur</th>
                             <th>Nama Pembuat</th>
                             <th>Unit Pembuat</th>
-                            <th>Jumlah item</th>
                             <th>Status</th>
+                            <th>Tanggal Transaksi</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -57,16 +65,17 @@
                         @forelse ($response->data as $item)
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
-                            <td>{{ $item->user_id }}</td>
-                            <td>{{ $item->position_id }}</td>
-                            <td></td>
-                            <td>{{ $item->quantity }}</td>
-                            <td></td>
+                            <td>{{ $item->user->name }}</td>
+                            <td>{{ $item->user->employee->position->name }}</td>
+                            <td>{!! $item->status_display !!}</td>
+                            <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                                <a class="mb-1 btn btn-icon" title="QR Code" target="_blank"
-                                    href="{{ route('order.print', $item->inventory_number) }}">
-                                    <i class="text-primary fas fa-qrcode"></i>
-                                </a>
+                                {{-- @permission('location-edit') --}}
+                                {{-- <form action="{{ route('order.store', $item->invoice_number) }}" method="post">
+                                    <button class="btn" type="submit" title="confirm status">
+                                        <i class="text-success far fa-check-circle"></i>
+                                    </button>
+                                </form> --}}
                             </td>
                         </tr>
                         @empty

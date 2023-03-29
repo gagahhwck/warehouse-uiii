@@ -1,14 +1,14 @@
 <?php
 // Variables
 return [
-  "creatorName" => "...",
+  "creatorName" => "Nur Alief Gagah Wicaksono",
   "creatorUrl" => "",
   "templateName" => "Universitas Islam Internasional Indonesia",
-  "templateSuffix" => "Warehouse",
+  "templateSuffix" => "SLOW UIII",
   "templateVersion" => "1.0.0",
   "templateFree" => false,
   "templateDescription" => "Employee Management Universitas Islam Internasional Indonesia",
-  "templateKeyword" => "UIII Warehouse, Warehouse UIII, UI3, Warehouse UI3",
+  "templateKeyword" => "UIII SLOW, SLOW UIII, UI3, SLOW UI3",
   "licenseUrl" => "https://themeforest.net/licenses/standard",
   "livePreview" => "https://pixinvent.com/demo/frest-clean-bootstrap-admin-dashboard-template/landing-page/",
   "productPage" => "",
