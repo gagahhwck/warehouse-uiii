@@ -10,7 +10,7 @@ class DashboardController extends Controller
 {
     function __construct()
     {
-        $this->middleware('user_permission:logistik-view', ['only' => ['index']]);
+        $this->middleware('user_permission:logistic', ['only' => ['index']]);
     }
     public function index()
     {
