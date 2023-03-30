@@ -69,5 +69,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
     Route::resource('vendor', VendorController::class)->except('create', 'store');
     Route::resource('warehouse', WarehouseController::class);
     Route::get('/order/{id}/print', [OrderController::class, 'print'])->name('order.print');
-    Route::resource('order', OrderController::class);
+    Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
 });

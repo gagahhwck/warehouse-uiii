@@ -17,7 +17,7 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-            ajax_submit('#location', function(response) {
+            ajax_submit('#logistic', function(response) {
                 if (response.success) {
                     location.reload();
                 }
@@ -70,12 +70,22 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
+                                <button
+                                    type="button" class="btn edit"
+                                    data-id="{{ $item->location_code }}"
+                                    data-name="{{ $item->location_name }}"
+                                    data-code="{{ $item->location_code }}" 
+                                    data-bs-toggle="modal" data-bs-target="#locationModal">
+                                    <i class="text-info fas fa-eye"></i>
+                                </button>
                                 {{-- @permission('location-edit') --}}
-                                {{-- <form action="{{ route('order.store', $item->invoice_number) }}" method="post">
+                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
+                                    @csrf
+                                    @method('put')
                                     <button class="btn" type="submit" title="confirm status">
                                         <i class="text-success far fa-check-circle"></i>
                                     </button>
-                                </form> --}}
+                                </form>
                             </td>
                         </tr>
                         @empty

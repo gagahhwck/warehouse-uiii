@@ -13,7 +13,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/warehouse/report', array_merge([
+        $response = json_decode(http_request('get', '/order', array_merge([
             'include' => 'user,user.employee,user.employee.position'
         ], request()->all())));
         return view('content.order.index', compact('response'));
@@ -37,9 +37,7 @@ class OrderController extends Controller
      */
     public function store(Request $request)
     {
-        $response = http_request('post', '/warehouse/report', $request->all());
-        $result = json_decode($response->getBody());
-        return response()->json($result, $response->status());
+        //
     }
 
     /**
@@ -73,7 +71,9 @@ class OrderController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $response = http_request('post', '/order/' . $id, $request->all());
+        $result = json_decode($response->getBody());
+        return response()->json($result, $response->status());
     }
 
     /**
