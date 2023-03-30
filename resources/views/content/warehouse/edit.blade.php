@@ -109,7 +109,7 @@
             </div>
             <div class="card-footer text-end">
                 <button class="btn btn-primary" type="submit">Save</button>
-                <a class="btn btn-outline-dark" href="{{ route('inventory.index') }}">Back</a>
+                <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">Back</a>
             </div>
         </form>
     </div>
