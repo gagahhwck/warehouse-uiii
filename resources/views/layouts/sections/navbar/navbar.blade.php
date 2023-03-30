@@ -414,23 +414,11 @@
                             <div class="dropdown-divider"></div>
                         </li>
                         <li>
-                            <a class="dropdown-item" href="{{ route('profile.account') }}">
-                                <i class="bx bx-cog me-2"></i>
-                                <span class="align-middle">Settings</span>
-                            </a>
-                        </li>
-                        <li>
                             <a class="dropdown-item" href="{{ route('contact') }}">
                                 <i class="bx bx-support me-2"></i>
                                 <span class="align-middle">Help</span>
                             </a>
                         </li>
-                        {{-- <li>
-                            <a class="dropdown-item" href="pages-faq.html">
-                                <i class="bx bx-help-circle me-2"></i>
-                                <span class="align-middle">FAQ</span>
-                            </a>
-                        </li> --}}
                         <li>
                             <div class="dropdown-divider"></div>
                         </li>
