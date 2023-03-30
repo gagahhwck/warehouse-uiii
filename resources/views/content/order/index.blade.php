@@ -72,10 +72,10 @@
                             <td>
                                 <button
                                     type="button" class="btn edit"
-                                    data-id="{{ $item->location_code }}"
-                                    data-name="{{ $item->location_name }}"
-                                    data-code="{{ $item->location_code }}" 
-                                    data-bs-toggle="modal" data-bs-target="#locationModal">
+                                    data-id="{{ $item->id }}"
+                                    data-name="{{ $item->user->name }}"
+                                    data-code="{{ $item->invoice_number }}" 
+                                    data-bs-toggle="modal" data-bs-target="#locationModal" title="Show Invoice">
                                     <i class="text-info fas fa-eye"></i>
                                 </button>
                                 {{-- @permission('location-edit') --}}
