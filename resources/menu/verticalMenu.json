@@ -10,7 +10,7 @@
       "name": "Logistic",
       "icon": "menu-icon tf-icons fas fa-warehouse",
       "slug": "logistik.index",
-      "permission": "performance-report-list",
+      "permission": "logistic-list",
       "submenu" : [
         {
           "name" : "Warehouse",
