@@ -7,6 +7,14 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('user_permission:order-list|order-create|order-edit|order-delete', ['only' => ['index', 'store']]);
+        $this->middleware('user_permission:order-create', ['only' => ['create', 'store']]);
+        $this->middleware('user_permission:order-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('user_permission:order-delete', ['only' => ['destroy']]);
+        $this->middleware('user_permission:order-pdf', ['only' => ['pdf']]);
+    }
     /**
      * Display a listing of the resource.
      *
