@@ -77,52 +77,92 @@
         </div>
     </div>
     <!--/ Multi Radial Chart -->
-    <!-- Statistics cards & Revenue Growth Chart -->
-    <div class="col-lg-4 col-12">
-        <div class="row">
-        <!-- Statistics Cards -->
-        <div class="col-6 col-md-3 col-lg-6 mb-4">
-            <div class="card h-100">
-            <div class="card-body text-center">
-                <div class="avatar mx-auto mb-2">
-                <span class="avatar-initial rounded-circle bg-label-success"
-                    ><i class="bx bx-purchase-tag fs-4"></i
-                ></span>
+    <!-- Latest Update -->
+    <div class="col-md-6 col-lg-6 col-xl-4 col-xl-4 mb-4">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title mb-0">Latest Update</h5>
+                <div class="dropdown">
+                <button
+                    class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                    type="button"
+                    id="orederStatistics"
+                    data-bs-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    2021
+                </button>
+                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="orederStatistics">
+                    <a class="dropdown-item" href="javascript:void(0);">2020</a>
+                    <a class="dropdown-item" href="javascript:void(0);">2021</a>
+                    <a class="dropdown-item" href="javascript:void(0);">2022</a>
                 </div>
-                <span class="d-block text-nowrap">Purchase</span>
-                <h2 class="mb-0">65</h2>
-            </div>
-            </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-6 mb-4">
-            <div class="card h-100">
-            <div class="card-body text-center">
-                <div class="avatar mx-auto mb-2">
-                <span class="avatar-initial rounded-circle bg-label-danger"
-                    ><i class="bx bx-cart fs-4"></i
-                ></span>
                 </div>
-                <span class="d-block text-nowrap">Order</span>
-                <h2 class="mb-0">40</h2>
             </div>
+            <div class="card-body">
+                <ul class="p-0 m-0">
+                <li class="d-flex mb-4">
+                    <div class="avatar avatar-sm flex-shrink-0 me-3">
+                    <span class="avatar-initial rounded-circle bg-label-primary"
+                        ><i class="bx bx-cube"></i
+                    ></span>
+                    </div>
+                    <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="me-2">
+                        <p class="mb-0 lh-1">Total Products</p>
+                        {{-- <small class="text-muted">2k New Products</small> --}}
+                    </div>
+                    <div class="item-progress">@TOTAL($logistik)</div>
+                    </div>
+                </li>
+                <li class="d-flex mb-4">
+                    <div class="avatar avatar-sm flex-shrink-0 me-3">
+                    <span class="avatar-initial rounded-circle bg-label-info"
+                        ><i class="bx bx-pie-chart-alt"></i
+                    ></span>
+                    </div>
+                    <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="me-2">
+                        <p class="mb-0 lh-1">Total Sales</p>
+                        <small class="text-muted">39k New Sales</small>
+                    </div>
+                    <div class="item-progress">26M</div>
+                    </div>
+                </li>
+                <li class="d-flex mb-4">
+                    <div class="avatar avatar-sm flex-shrink-0 me-3">
+                    <span class="avatar-initial rounded-circle bg-label-danger"
+                        ><i class="bx bx-credit-card"></i
+                    ></span>
+                    </div>
+                    <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="me-2">
+                        <p class="mb-0 lh-1">Total Revenue</p>
+                        <small class="text-muted">43k New Revenue</small>
+                    </div>
+                    <div class="item-progress">15M</div>
+                    </div>
+                </li>
+                <li class="d-flex">
+                    <div class="avatar avatar-sm flex-shrink-0 me-3">
+                    <span class="avatar-initial rounded-circle bg-label-success"
+                        ><i class="bx bx-dollar"></i
+                    ></span>
+                    </div>
+                    <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="me-2">
+                        <p class="mb-0 lh-1">Total Cost</p>
+                        <small class="text-muted">Total Expenses</small>
+                    </div>
+                    <div class="item-progress">2B</div>
+                    </div>
+                </li>
+                </ul>
             </div>
-        </div>
-        <!--/ Statistics Cards -->
-        <!-- Revenue Growth Chart -->
-        <div class="col-12 col-md-6 col-lg-12 mb-4">
-            <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center pb-0">
-                <h5 class="card-title mb-0">Revenue Growth</h5>
-                <span>$25,980</span>
-            </div>
-            <div class="card-body pb-0">
-                <div id="revenueGrowthChart"></div>
-            </div>
-            </div>
-        </div>
-        <!--/ Revenue Growth Chart -->
         </div>
     </div>
+    <!--/ Latest Update -->
     <!--/ Statistics cards & Revenue Growth Chart -->
     <!-- Weekly Order Summary -->
     <div class="col-xl-8 col-12 mb-4">
@@ -233,92 +273,6 @@
         </div>
     </div>
     <!--/ Weekly Order Summary -->
-    <!-- Latest Update -->
-    <div class="col-md-6 col-lg-6 col-xl-4 col-xl-4 mb-4">
-        <div class="card">
-        <div class="card-header d-flex align-items-center justify-content-between mb-3">
-            <h5 class="card-title mb-0">Latest Update</h5>
-            <div class="dropdown">
-            <button
-                class="btn btn-sm btn-outline-secondary dropdown-toggle"
-                type="button"
-                id="orederStatistics"
-                data-bs-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-            >
-                2021
-            </button>
-            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="orederStatistics">
-                <a class="dropdown-item" href="javascript:void(0);">2020</a>
-                <a class="dropdown-item" href="javascript:void(0);">2021</a>
-                <a class="dropdown-item" href="javascript:void(0);">2022</a>
-            </div>
-            </div>
-        </div>
-        <div class="card-body">
-            <ul class="p-0 m-0">
-            <li class="d-flex mb-4">
-                <div class="avatar avatar-sm flex-shrink-0 me-3">
-                <span class="avatar-initial rounded-circle bg-label-primary"
-                    ><i class="bx bx-cube"></i
-                ></span>
-                </div>
-                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                <div class="me-2">
-                    <p class="mb-0 lh-1">Total Products</p>
-                    {{-- <small class="text-muted">2k New Products</small> --}}
-                </div>
-                <div class="item-progress">@TOTAL($logistik)</div>
-                </div>
-            </li>
-            <li class="d-flex mb-4">
-                <div class="avatar avatar-sm flex-shrink-0 me-3">
-                <span class="avatar-initial rounded-circle bg-label-info"
-                    ><i class="bx bx-pie-chart-alt"></i
-                ></span>
-                </div>
-                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                <div class="me-2">
-                    <p class="mb-0 lh-1">Total Sales</p>
-                    <small class="text-muted">39k New Sales</small>
-                </div>
-                <div class="item-progress">26M</div>
-                </div>
-            </li>
-            <li class="d-flex mb-4">
-                <div class="avatar avatar-sm flex-shrink-0 me-3">
-                <span class="avatar-initial rounded-circle bg-label-danger"
-                    ><i class="bx bx-credit-card"></i
-                ></span>
-                </div>
-                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                <div class="me-2">
-                    <p class="mb-0 lh-1">Total Revenue</p>
-                    <small class="text-muted">43k New Revenue</small>
-                </div>
-                <div class="item-progress">15M</div>
-                </div>
-            </li>
-            <li class="d-flex">
-                <div class="avatar avatar-sm flex-shrink-0 me-3">
-                <span class="avatar-initial rounded-circle bg-label-success"
-                    ><i class="bx bx-dollar"></i
-                ></span>
-                </div>
-                <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-                <div class="me-2">
-                    <p class="mb-0 lh-1">Total Cost</p>
-                    <small class="text-muted">Total Expenses</small>
-                </div>
-                <div class="item-progress">2B</div>
-                </div>
-            </li>
-            </ul>
-        </div>
-        </div>
-    </div>
-    <!--/ Latest Update -->
 </div>
 @endpermission
 @endsection

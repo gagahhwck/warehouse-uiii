@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -46,9 +47,11 @@ class OrderController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($invoice_number)
     {
-        //
+        $response = (http_request('get', '/order/' . $invoice_number, request()->all()));
+        $result = json_decode($response->getBody());
+        return response()->json($result, $response->status());
     }
 
     /**
@@ -85,5 +88,14 @@ class OrderController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function pdf($invoice_number)
+    {
+        $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
+        // dd($response);
+        $pdf = Pdf::loadView('content.order.pdf', compact('response'));
+
+        return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
     }
 }

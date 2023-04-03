@@ -3,15 +3,18 @@
 @section('title', 'Warehouse Management')
 
 @section('vendor-style')
-
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
+<link rel="stylesheet" href="{{asset('assets/vendor/libs/flatpickr/flatpickr.css')}}" />
 @endsection
 
 @section('vendor-script')
-
+<script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
+<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
 @endsection
 
 @section('page-style')
-
+<link rel="stylesheet" href="{{asset('assets/vendor/css/pages/app-invoice.css')}}" />
 @endsection
 
 @section('page-script')
@@ -21,6 +24,33 @@
                 if (response.success) {
                     location.reload();
                 }
+            });
+
+            $('.show').click(function() {
+                $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
+                let button = $(this);
+                $.get($(this).data("url"), function(response) {
+                    $('#orderModal').modal('show');
+                    $(button).html(`<i class="text-info fas fa-eye"></i>`);
+                    $('#invoice_number').html(response.data.invoice_number)
+                    $('#tanggal_pesan').html(response.data.created_at_frmtd)
+                    $('#status').html(response.data.status_display)
+                    $('#user_name').html(response.data.user.name);
+                    $('#nrp').html(response.data.user.username);
+                    $('#unit').html(response.data.user.employee.position.name);
+                    let item ='';
+                    $.each(response.data.detail,function (key,value) {
+                        item +=`<tr>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.quantity}</td>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
+                        item += `</tr>`;
+                    });
+                    $('#items').html(item);
+                    $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf') 
+                });
             });
         });
     </script>
@@ -70,15 +100,10 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                                <button
-                                    type="button" class="btn edit"
-                                    data-id="{{ $item->id }}"
-                                    data-name="{{ $item->user->name }}"
-                                    data-code="{{ $item->invoice_number }}" 
-                                    data-bs-toggle="modal" data-bs-target="#locationModal" title="Show Invoice">
+                                <a class="btn show" href="#orderModal" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
                                     <i class="text-info fas fa-eye"></i>
-                                </button>
-                                {{-- @permission('location-edit') --}}
+                                </a>
+                                @permission('order-edit')
                                 <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
                                     @csrf
                                     @method('put')
@@ -86,6 +111,7 @@
                                         <i class="text-success far fa-check-circle"></i>
                                     </button>
                                 </form>
+                                @endpermission
                             </td>
                         </tr>
                         @empty
@@ -101,4 +127,7 @@
             @include('_partials.pagination', ['paginator' => $response])
         </div>
     </div>
+
+@include('content.order.modal')
+
 @endsection
