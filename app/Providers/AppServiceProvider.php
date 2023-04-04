@@ -65,5 +65,9 @@ class AppServiceProvider extends ServiceProvider
     Blade::directive('TOTAL', function ($expression) {
       return "<?php echo number_format($expression,0,',','.'); ?>";
     });
+
+    Blade::directive('numbering', function ($expression, $loop) {
+      return ($expression->current_page - 1) * $expression->per_page + $loop->index + 1;
+    });
   }
 }

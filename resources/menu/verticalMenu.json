@@ -67,6 +67,18 @@
           "slug" : "category.index",
           "permission": "kategori-barang-list",
           "url" : "/category"
+        },
+        {
+          "name" : "Unit Barang",
+          "slug" : "unit.index",
+          "permission":"units-list",
+          "url" : "/unit"
+        },
+        {
+          "name" : "Quartal",
+          "slug" : "quartal.index",
+          "permission":"quartal-list",
+          "url" : "/quartal"
         }
       ]
     }

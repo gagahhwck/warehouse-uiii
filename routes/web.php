@@ -10,9 +10,11 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\QuartalController;
 use App\Http\Controllers\SourceincomeController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\TypeitemController;
+use App\Http\Controllers\UnitsController;
 use App\Http\Controllers\WarehouseController;
 
 /*
@@ -48,6 +50,8 @@ Route::group(['middleware' => ['web', 'auth']], function () {
     Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');
     Route::resource('category', CategoryController::class)->except('create', 'show', 'edit', 'update');
     Route::resource('warehouse', WarehouseController::class);
+    Route::resource('unit', UnitsController::class)->except('create', 'show', 'edit', 'update');
+    Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
     Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
     Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
 });
