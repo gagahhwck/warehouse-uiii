@@ -7,7 +7,7 @@ return [
   "templateSuffix" => "SLOW UIII",
   "templateVersion" => "1.0.0",
   "templateFree" => false,
-  "templateDescription" => "Employee Management Universitas Islam Internasional Indonesia",
+  "templateDescription" => "System Logistic Official Warehouse UIII",
   "templateKeyword" => "UIII SLOW, SLOW UIII, UI3, SLOW UI3",
   "licenseUrl" => "https://themeforest.net/licenses/standard",
   "livePreview" => "https://pixinvent.com/demo/frest-clean-bootstrap-admin-dashboard-template/landing-page/",

@@ -9,6 +9,7 @@ use App\Http\Controllers\DetailitemController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\NewsWarehouseController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\QuartalController;
 use App\Http\Controllers\SourceincomeController;
@@ -54,4 +55,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
     Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
     Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
     Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
+    Route::resource('order', NewsWarehouseController::class)->except('create', 'store', 'edit', 'destroy');
 });
