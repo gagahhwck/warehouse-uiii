@@ -22,12 +22,12 @@
         @method('post')
             <div class="row">
                 <div class="col">
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label class="form-label">Nama Barang</label>
                         <input type="text" class="form-control" id="product_name" name="product_name">
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label class="form-label">Stock Barang</label>
                         <div class="row">
                             <div class="col">
@@ -40,49 +40,69 @@
                         </div>
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label class="form-label">Tanggal Pembelian</label>
                         <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label>Image Preview</label>
                         <img class="img-preview img-fluid">
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label class="form-label">Unggah Gambar</label>
                         <input class="form-control" type="file" name="image" id="image" onchange="previewImage()">
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label class="form-label">Detil Barang</label>
                         <textarea class="form-control" id="product_detail" name="product_detail" rows="3"></textarea>
                     </div>
                 </div>
                 <div class="col">
-                    <div class="mb-3">
+                    {{-- <div class="mb-1">
                         <label class="form-label">Kode Barang</label>
                         <div class="input-group">
                             <input type="text" class="form-control" name="product_code" id="product_code" aria-describedby="button-addon2">
                             <button class="btn btn-outline-primary" type="button" id="generate">Generate</button>
                         </div>
-                    </div>
-                    <div class="mb-3">
+                    </div> --}}
+                    <div class="mb-1">
                         <label for="select2Basic" class="form-label">kategori Barang</label>
                         <select id="category_code" name="category_code" class="select2 form-select form-select-lg">
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label for="select2Basic" class="form-label">Tipe Barang</label>
                         <select id="type_code" name="type_code" class="select2 form-select form-select-lg">
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-1">
                         <label for="select2Basic" class="form-label">Quartal</label>
                         <select id="quartal_code" name="quartal_code" class="select2 form-select form-select-lg">
                         </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Harga Satuan Vendor</label>
+                        <input type="number" class="form-control" name="price_pcs_vendor_profit">
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Harga Vendor</label>
+                        <input type="number" class="form-control" name="price_vendor_profit">
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Harga Total</label>
+                        <input type="number" class="form-control" name="total">
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Harga Selisih</label>
+                        <input type="number" class="form-control" name="price_difference_hps_vendor">
                         <span class="invalid-feedback"></span>
                     </div>
                 </div>
