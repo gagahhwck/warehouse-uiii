@@ -73,7 +73,7 @@
                             <button class="btn btn-outline-secondary" type="submit">
                                 <i class="fas fa-search"></i>
                             </button>
-                            @permission('category-warehouse-create')
+                            @permission('kategori-barang-create')
                             <button
                                 type="button" class="btn btn-primary" id="detail-create" data-bs-toggle="modal" data-bs-target="#detailModal">
                                 <i class="fas fa-plus"></i>
@@ -100,7 +100,7 @@
                             <td>{{ $item->category_code }}</td>
                             <td>{{ $item->category_name }}</td>
                             <td>
-                                @permission('category-warehouse-edit')
+                                @permission('kategori-barang-edit')
                                 <button
                                     type="button" class="btn edit"
                                     data-id="{{ $item->category_code }}"
@@ -110,7 +110,7 @@
                                     <i class="text-warning fas fa-pen"></i>
                                 </button>
                                 @endpermission
-                                @permission('category-warehouse-delete')
+                                @permission('kategori-barang-delete')
                                     <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
                                         data-url="{{ route('category.destroy', $item->category_code) }}">
                                         <i class="text-danger fas fa-trash"></i>
