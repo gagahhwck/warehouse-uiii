@@ -83,25 +83,30 @@
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
-                            <th>Kode Barang</th>
                             <th>Nama Barang</th>
                             <th>Kategori Barang</th>
                             <th>Quartal</th>
                             <th>Stok Barang</th>
                             <th>Satuan Barang</th>
+                            <th>HPS</th>
+                            <th>HPS Total</th>
+                            <th>Profit 10%</th>
+                            <th>HPS + Profit</th>
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($response->data as $item)
                         <tr>
-                            <td>{{ $item->product_code }}</td>
                             <td>{{ $item->product_name }}</td>
                             <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
                             <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
-                            {{-- <td>{{ $item->acquisition_date ? date('Y', strtotime($item->acquisition_date)) : ''  }}</td> --}}
+                            <td>@IDR($item->hps)</td>
+                            <td>@IDR($item->hps_total)</td>
+                            <td>@IDR($item->profit)</td>
+                            <td>@IDR($item->hps_profit)</td>
                             <td>
                                 @permission('logistic-edit')
                                     <a class="mb-1 btn btn-icon" title="Edit"
