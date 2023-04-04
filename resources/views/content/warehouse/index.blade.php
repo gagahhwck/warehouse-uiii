@@ -86,8 +86,8 @@
                             <th>Nama Barang</th>
                             <th>Kategori Barang</th>
                             <th>Quartal</th>
-                            <th>Stok Barang</th>
-                            <th>Satuan Barang</th>
+                            <th>Stok</th>
+                            <th>Satuan</th>
                             <th>HPS</th>
                             <th>HPS Total</th>
                             <th>Profit 10%</th>
