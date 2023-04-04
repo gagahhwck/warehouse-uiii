@@ -41,6 +41,11 @@
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Harga Satuan</label>
+                        <input type="number" class="form-control" name="hps">
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
                         <label class="form-label">Tanggal Pembelian</label>
                         <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
                         <span class="invalid-feedback"></span>
@@ -83,26 +88,6 @@
                         <label for="select2Basic" class="form-label">Quartal</label>
                         <select id="quartal_code" name="quartal_code" class="select2 form-select form-select-lg">
                         </select>
-                        <span class="invalid-feedback"></span>
-                    </div>
-                    <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Harga Satuan Vendor</label>
-                        <input type="number" class="form-control" name="price_pcs_vendor_profit">
-                        <span class="invalid-feedback"></span>
-                    </div>
-                    <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Harga Vendor</label>
-                        <input type="number" class="form-control" name="price_vendor_profit">
-                        <span class="invalid-feedback"></span>
-                    </div>
-                    <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Harga Total</label>
-                        <input type="number" class="form-control" name="total">
-                        <span class="invalid-feedback"></span>
-                    </div>
-                    <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Harga Selisih</label>
-                        <input type="number" class="form-control" name="price_difference_hps_vendor">
                         <span class="invalid-feedback"></span>
                     </div>
                 </div>
