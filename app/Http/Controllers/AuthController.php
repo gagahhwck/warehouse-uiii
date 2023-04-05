@@ -42,6 +42,11 @@ class AuthController extends Controller
                     'redirect' => route('dashboard'),
                 ], 200);
             }
+            return response()->json([
+                'success' => true,
+                'message' => 'Welcome back, ' .  session('user')->name,
+                'redirect' => route('dashboard'),
+            ], 200);
         }
         return response()->json([
             'success' => false,
