@@ -85,10 +85,12 @@
                 <form>
                     <div class="input-group">
                         <div class="input-group-append">
+                            @permission('content-warehouse-create')
                             <button
                                 type="button" class="btn btn-primary" id="banner-create" data-bs-toggle="modal" data-bs-target="#bannerModal">
                                 <i class="fas fa-plus"></i>
                             </button>
+                            @endpermission
                         </div>
                     </div>
                 </form>
@@ -119,10 +121,12 @@
                                     data-bs-toggle="modal" data-bs-target="#bannerModal">
                                     <i class="text-warning fas fa-pen"></i>
                                 </button> --}}
+                                @permission('content-warehouse-delete')
                                 <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
                                     data-url="{{ route('banner.destroy', $item->id) }}">
                                     <i class="text-danger fas fa-trash"></i>
                                 </button>
+                                @endpermission
                             </td>
                         </tr>
                         @empty

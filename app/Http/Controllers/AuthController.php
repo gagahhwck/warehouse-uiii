@@ -16,6 +16,11 @@ class AuthController extends Controller
         if (isset($response->data)) {
             session(['token' => $token]);
             session(['user' => $response->data]);
+            if (!hasPermission('logistic')) {
+                http_request('post', '/logout');
+                session()->flush();
+                return redirect('/')->with('error', 'You not Authorizate');
+            }
             return redirect('/')->with('success', 'Welcome Back, ' . session('user')->name);
         }
         return view('content.auth.login');
@@ -28,6 +33,15 @@ class AuthController extends Controller
             session(['token' => $response->token], $response->expires_in);
             $response = json_decode(http_request('get', '/profile')->getBody());
             session(['user' => $response->data]);
+            if (!hasPermission('logistic')) {
+                http_request('post', '/logout');
+                session()->flush();
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You not Authorizate',
+                    'redirect' => route('dashboard'),
+                ], 200);
+            }
             return response()->json([
                 'success' => true,
                 'message' => 'Welcome back, ' .  session('user')->name,
