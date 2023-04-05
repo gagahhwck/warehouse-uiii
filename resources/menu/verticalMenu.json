@@ -33,6 +33,12 @@
       "permission": "peripheral-list",
       "submenu" : [
         {
+          "name" : "Banner",
+          "slug" : "banner.index",
+          "permission": "content-warehouse-list",
+          "url" : "/banner"
+        },
+        {
           "name" : "Lokasi",
           "slug" : "location.index",
           "permission": "location-list",

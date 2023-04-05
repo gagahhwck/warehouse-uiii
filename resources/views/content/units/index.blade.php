@@ -35,13 +35,13 @@
             });
 
             $('.edit').click(function() {
-                    $("#title-modal").html('Ubah satuan');
-                    $("#ket-modal").html('Pengubahan data satuan barang');
-                    $("#id").val($(this).data('id'));
-                    $("#name").val($(this).data('name'));
-                    $('#button').addClass('btn btn-warning');
-                    $('#button').html('Update')
-                });
+                $("#title-modal").html('Ubah satuan');
+                $("#ket-modal").html('Pengubahan data satuan barang');
+                $("#id").val($(this).data('id'));
+                $("#name").val($(this).data('name'));
+                $('#button').addClass('btn btn-warning');
+                $('#button').html('Update')
+            });
 
             ajax_submit('#units', function(response) {
                 if (response.success) {
