@@ -96,7 +96,7 @@
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-1">
+                    {{-- <div class="mb-1">
                         <label for="select2Basic" class="form-label">Quartal</label>
                         <select id="quartal_code" name="quartal_code" class="select2 form-select form-select-lg">
                             @if ($warehouse->quartal_code)
@@ -104,7 +104,7 @@
                             @endif
                         </select>
                         <span class="invalid-feedback"></span>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
             <div class="card-footer text-end">
@@ -156,30 +156,30 @@
             });
 
             // qurtal barang
-            $("#quartal_code").select2({
-                placeholder: "Pilih Quartal",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/quartal?get_all=true",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.quartal_name,
-                                    id: item.quartal_code
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
+            // $("#quartal_code").select2({
+            //     placeholder: "Pilih Quartal",
+            //     allowClear: true,
+            //     ajax: {
+            //         url: apiUrl + "/quartal?get_all=true",
+            //         headers: {
+            //             key: apiKey,
+            //             Authorization: 'Bearer ' + authorization,
+            //         },
+            //         dataType: 'json',
+            //         delay: 250,
+            //         processResults: function(response) {
+            //             return {
+            //                 results: $.map(response.data, function(item) {
+            //                     return {
+            //                         text: item.quartal_name,
+            //                         id: item.quartal_code
+            //                     }
+            //                 }),
+            //             };
+            //         },
+            //         cache: true
+            //     },
+            // });
 
             // tipe barang
             $("#type_code").select2({

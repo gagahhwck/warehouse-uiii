@@ -85,7 +85,6 @@
                         <tr>
                             <th>Nama Barang</th>
                             <th>Kategori Barang</th>
-                            <th>Quartal</th>
                             <th>Stok</th>
                             <th>Satuan</th>
                             <th>HPS</th>
@@ -100,7 +99,6 @@
                         <tr>
                             <td>{{ $item->product_name }}</td>
                             <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
-                            <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
                             <td>@IDR($item->hps)</td>
