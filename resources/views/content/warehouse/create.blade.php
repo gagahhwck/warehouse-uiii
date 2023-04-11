@@ -140,7 +140,7 @@
                 },
             });
 
-            qurtal barang
+            //qurtal barang
             $("#quartal_code").select2({
                 placeholder: "Pilih Quartal",
                 allowClear: true,
