@@ -44,7 +44,7 @@
                         </div>
                         <span class="invalid-feedback"></span>
                     </div>
-                    <div class="mb-1">
+                    {{-- <div class="mb-1">
                         <label class="form-label">Tanggal Perolehan</label>
                         <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date }}">
                         <span class="invalid-feedback"></span>
@@ -53,7 +53,7 @@
                         <label for="select2Basic" class="form-label">Harga Satuan</label>
                         <input type="number" class="form-control" name="hps" value="{{ $warehouse->hps }}">
                         <span class="invalid-feedback"></span>
-                    </div>
+                    </div> --}}
                     <div class="mb-1">
                         <label>Image Preview</label>
                         @if ($warehouse->image)

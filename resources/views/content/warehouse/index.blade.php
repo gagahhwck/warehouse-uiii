@@ -87,10 +87,10 @@
                             <th>Kategori Barang</th>
                             <th>Stok</th>
                             <th>Satuan</th>
-                            <th>HPS</th>
+                            {{-- <th>HPS</th>
                             <th>HPS Total</th>
                             <th>Profit 10%</th>
-                            <th>HPS + Profit</th>
+                            <th>HPS + Profit</th> --}}
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -101,10 +101,10 @@
                             <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
-                            <td>@IDR($item->hps)</td>
+                            {{-- <td>@IDR($item->hps)</td>
                             <td>@IDR($item->hps_total)</td>
                             <td>@IDR($item->profit)</td>
-                            <td>@IDR($item->hps_profit)</td>
+                            <td>@IDR($item->hps_profit)</td> --}}
                             <td>
                                 @permission('logistic-edit')
                                     <a class="mb-1 btn btn-icon" title="Edit"
