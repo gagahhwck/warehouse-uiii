@@ -87,6 +87,7 @@
                             <th>Kategori Barang</th>
                             <th>Stok</th>
                             <th>Satuan</th>
+                            <th>Quartal</th>
                             {{-- <th>HPS</th>
                             <th>HPS Total</th>
                             <th>Profit 10%</th>
@@ -101,6 +102,7 @@
                             <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
+                            <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
                             {{-- <td>@IDR($item->hps)</td>
                             <td>@IDR($item->hps_total)</td>
                             <td>@IDR($item->profit)</td>
