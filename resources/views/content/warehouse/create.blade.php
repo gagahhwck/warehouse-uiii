@@ -90,6 +90,12 @@
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Tahun</label>
+                        <select id="year" name="year_code" class="select2 form-select form-select-lg">
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
                 </div>
             </div>
             <div class="card-footer text-end">
@@ -210,6 +216,32 @@
                                 return {
                                     text: item.unit_name,
                                     id: item.id
+                                }
+                            }),
+                        };
+                    },
+                    cache: true
+                },
+            });
+
+            // tahun quartal
+            $("#year").select2({
+                placeholder: "Pilih Tahun",
+                allowClear: true,
+                ajax: {
+                    url: apiUrl + "/year?get_all=true",
+                    headers: {
+                        key: apiKey,
+                        Authorization: 'Bearer ' + authorization,
+                    },
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(response) {
+                        return {
+                            results: $.map(response.data, function(item) {
+                                return {
+                                    text: item.year_name,
+                                    id: item.year_code
                                 }
                             }),
                         };
