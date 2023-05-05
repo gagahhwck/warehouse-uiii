@@ -44,7 +44,7 @@
                             item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.quantity}</td>`;
+                            item +=`<td class="text-nowrap">${value.quantity}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
                         item += `</tr>`;
                     });
