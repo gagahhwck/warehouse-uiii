@@ -220,7 +220,7 @@
 							<tr>
 								<td>
                                     <b>WSC</b> (warehouse system campus) <br>
-									Nomer Faktur :<b> {{ $response[0]->invoice_number }}</b><br />
+									Nomor Faktur :<b> {{ $response[0]->invoice_number }}</b><br />
 									Tanggal Pesan: <b>{{ tgl(date('Y-m-d',strtotime($response[0]->created_at))) }}</b><br />
 								</td>
 							</tr>
