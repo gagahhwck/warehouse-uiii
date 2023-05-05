@@ -4,35 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Nomer Faktur - {{ $response[0]->invoice_number }} - {{ tgl($response[0]->created_at) }}</title>
+    <title>Nomor Faktur - {{ $response[0]->invoice_number }} - {{ tgl($response[0]->created_at) }}</title>
     <style>
         .page-break {
             page-break-after: always;
         }
 
+        @font-face {
+            font-family: "Halyard Text";
+            src: url({{ storage_path("fonts/halyard/HalyardText-Reg 2.otf") }}) format("truetype");
+        }
+
+
+        @font-face {
+          font-family: "Halyard Text";
+          src: url({{ storage_path("fonts/halyard/HalyardText-Bd 2.otf") }}) format("truetype");
+          font-weight: bold;
+        }
+
+        @font-face {
+          font-family: "Halyard Text";
+          src: url({{ storage_path("fonts/halyard/HalyardText-It 2.otf") }}) format("truetype");
+          font-style: italic, oblique;
+        }
+
+        @font-face {
+          font-family: "Halyard Text";
+          src: url({{ storage_path("fonts/halyard/HalyardText-Bd-It 2.otf") }}) format("truetype");
+          font-weight: bold;
+          font-style: italic, oblique;
+        }
+
         html {
-            font-family: sans-serif;
-            line-height: 1.5;
             -webkit-text-size-adjust: 100%;
             -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
         }
 
         body {
-            margin-top: 3cm;
-            /* margin-left: 1cm;
-            margin-right: 1cm; */
+            margin-top: 2.5cm;
+            margin-left: 1cm;
+            margin-right: 1cm;
+            background: white;
+            color: black;
+            font-family: "Halyard Text";
+            line-height: 1;
+            font-size: 11pt;
         }
 
         /** Define the header rules **/
         header {
             position: fixed;
             top: 0cm;
-            bottom: 15cm;
             left: 0cm;
             right: 0cm;
             height: 2cm;
-            margin-bottom: 20px;
+            margin-left: 1cm;
+            margin-right: 1cm;
         }
+
+        /** Define the header rules **/
 
         .font-weight-bold {
             font-weight: bold;
