@@ -102,7 +102,8 @@ class OrderController extends Controller
     {
         $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
         // dd($response);
-        $pdf = Pdf::loadView('content.order.pdf', compact('response'));
+        $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
+        $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
 
         return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
     }
