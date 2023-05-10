@@ -96,7 +96,7 @@
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
                             <td>{{ $item->user->name }}</td>
-                            <td>{{ $item->user->employee->position->name }}</td>
+                            <td>{{ $item->user->employee->position->name ?? '-' }}</td>
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
