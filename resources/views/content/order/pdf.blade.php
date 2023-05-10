@@ -236,7 +236,7 @@
                                     <b>DITUNJUKAN UNTUK</b><br />
 									{{ $response[0]->user->name }}<br />
 									{{ $response[0]->user->username }}<br />
-                                    {{ $response[0]->user->employee->position->name }}
+                                    {{ $response[0]->user->employee->position->name ?? '-' }}
 								</td>
 							</tr>
 						</table>
