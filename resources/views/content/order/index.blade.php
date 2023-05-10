@@ -37,7 +37,7 @@
                     $('#status').html(response.data.status_display)
                     $('#user_name').html(response.data.user.name);
                     $('#nrp').html(response.data.user.username);
-                    $('#unit').html(response.data.user.employee.position ? response.data.user.employee.position.name : '-'  );
+                    $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
                         item +=`<tr>`;
