@@ -103,6 +103,7 @@
                                 <a class="btn show" href="#orderModal" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
                                     <i class="text-info fas fa-eye"></i>
                                 </a>
+                                @if ($item->status == 0)
                                 @permission('order-edit')
                                 <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
                                     @csrf
@@ -112,6 +113,7 @@
                                     </button>
                                 </form>
                                 @endpermission
+                                @endif
                             </td>
                         </tr>
                         @empty
