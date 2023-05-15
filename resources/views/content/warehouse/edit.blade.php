@@ -114,10 +114,18 @@
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
+                    <div class="mb-1">
+                        <label class="form-label">Status <span style="color: red;">*</span></label>
+                        <select class="form-control" name="status" id="status">
+                            <option value="0" {{ $warehouse->status == 0 ? 'selected' : ''}}>Tidak Aktif</option>
+                            <option value="1" {{ $warehouse->status == 1 ? 'selected' : ''}}>Aktif</option>
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
                 </div>
             </div>
             <div class="card-footer text-end">
-                <button class="btn btn-primary" type="submit">Save</button>
+                <button class="btn btn-warning" type="submit">Update</button>
                 <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">Back</a>
             </div>
         </form>

@@ -23,18 +23,18 @@
             <div class="row">
                 <div class="col">
                     <div class="mb-1">
-                        <label class="form-label">Nama Barang</label>
+                        <label class="form-label">Nama Barang <span style="color: red;">*</span></label></label>
                         <input type="text" class="form-control" id="product_name" name="product_name">
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label">Stock Barang</label>
+                        <label class="form-label">Stock Barang <span style="color: red;">*</span></label></label>
                         <div class="row">
                             <div class="col">
                                 <input type="number" class="form-control" id="quantity" name="quantity">
                             </div>
                             <div class="col">
-                                <select id="unit_id" name="unit_id" class="select2 form-select form-select-lg">
+                                <select id="unit_id" name="unit_id" class="select2 form-select">
                                 </select>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label">Detil Barang</label>
+                        <label class="form-label">Detail Barang <span style="color: red;">*</span></label></label>
                         <textarea class="form-control" id="product_detail" name="product_detail" rows="3"></textarea>
                     </div>
                 </div>
@@ -73,26 +73,35 @@
                         </div>
                     </div> --}}
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">kategori Barang</label>
-                        <select id="category_code" name="category_code" class="select2 form-select form-select-lg">
+                        <label for="select2Basic" class="form-label">kategori Barang <span style="color: red;">*</span></label></label>
+                        <select id="category_code" name="category_code" class="select2 form-select">
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Tipe Barang</label>
-                        <select id="type_code" name="type_code" class="select2 form-select form-select-lg">
+                        <label for="select2Basic" class="form-label">Tipe Barang <span style="color: red;">*</span></label></label>
+                        <select id="type_code" name="type_code" class="select2 form-select">
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Quartal</label>
-                        <select id="quartal_code" name="quartal_code" class="select2 form-select form-select-lg">
+                        <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
+                        <select id="quartal_code" name="quartal_code" class="select2 form-select">
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Tahun</label>
-                        <select id="year" name="year_code" class="select2 form-select form-select-lg">
+                        <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
+                        <select id="year" name="year_code" class="select2 form-select">
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Status <span style="color: red;">*</span></label>
+                        <select class="form-control" name="status" id="status">
+                            <option value="" selected>Select Status</option>
+                            <option value="0">Tidak Aktif</option>
+                            <option value="1">Aktif</option>
                         </select>
                         <span class="invalid-feedback"></span>
                     </div>
