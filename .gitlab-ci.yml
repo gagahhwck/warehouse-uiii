@@ -1,18 +1,18 @@
 stages:
-  - development
+  - live
 
-deploy_development:
-  stage: development
+deploy_live:
+  stage: live
   image: kroniak/ssh-client
   environment:
     name: staging
-    url: https://dev-logistic.uiii.ac.id
+    url: https://logistic.uiii.ac.id
   script:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
-    - echo "$PRIVATE_KEY_DEV" > ~/.ssh/id_rsa
+    - echo "$PRIVATE_KEY_LIVE" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh gagah@192.168.74.102 "sh ~/update-logistic.sh"
+    - ssh gagah@192.168.74.66 "sh ~/update-logistic.sh"
   only:
-    - development
+    - live
