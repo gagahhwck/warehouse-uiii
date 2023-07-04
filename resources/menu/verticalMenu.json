@@ -39,46 +39,16 @@
           "url" : "/banner"
         },
         {
-          "name" : "Lokasi",
-          "slug" : "location.index",
-          "permission": "location-list",
-          "url" : "/location"
-        },
-        {
-          "name" : "Sub Lokasi",
-          "slug" : "sublocation.index",
-          "permission": "location-list",
-          "url" : "/sublocation"
-        },
-        {
-          "name" : "Sumber Perolehan",
-          "slug" : "source.index",
-          "permission": "sumber-list",
-          "url" : "/source"
-        },
-        {
           "name" : "Tipe Barang",
           "slug" : "item-type.index",
           "permission": "tipeitem-list",
           "url" : "/item-type"
         },
         {
-          "name" : "Detail Barang",
-          "slug" : "item-detail.index",
-          "permission": "detail-list",
-          "url" : "/item-detail"
-        },
-        {
           "name" : "Kategori Barang",
           "slug" : "category.index",
           "permission": "kategori-barang-list",
           "url" : "/category"
-        },
-        {
-          "name" : "Unit Barang",
-          "slug" : "unit.index",
-          "permission":"units-list",
-          "url" : "/unit"
         },
         {
           "name" : "Quartal",
