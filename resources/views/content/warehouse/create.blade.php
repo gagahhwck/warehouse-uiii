@@ -145,8 +145,8 @@
                         return {
                             results: $.map(response.data, function(item) {
                                 return {
-                                    text: item.category_name,
-                                    id: item.category_code
+                                    id: item.category_code,
+                                    text: item.category_name
                                 }
                             }),
                         };
