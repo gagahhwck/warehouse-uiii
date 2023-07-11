@@ -151,7 +151,7 @@
                 placeholder: "Pilih Kategori Barang",
                 allowClear: true,
                 ajax: {
-                    url: apiUrl + "/categories?get_all=true",
+                    url: apiUrl + "/category?get_all=true",
                     headers: {
                         key: apiKey,
                         Authorization: 'Bearer ' + authorization,
