@@ -44,9 +44,5 @@ let config = {
 
 let assetsPath = document.documentElement.getAttribute('data-assets-path'),
   baseUrl = document.documentElement.getAttribute('data-base-url'),
-  apiUrl = document.documentElement.getAttribute('data-api-url'),
-  apiKey = document.documentElement.getAttribute('data-api-key'),
-  csrfToken = document.documentElement.getAttribute('data-csrf-token'),
   templateName = document.documentElement.getAttribute('data-template'),
-  authorization = document.documentElement.getAttribute('data-authorization'),
   rtlSupport = true; // set true for rtl support (rtl + ltr), false for ltr only.

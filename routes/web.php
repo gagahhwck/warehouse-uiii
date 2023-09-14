@@ -32,28 +32,28 @@ use App\Http\Controllers\WarehouseController;
 Route::get('inventory/detail/{number_inventory}', [InventoryController::class, 'detail'])->name('inventory.detail');
 
 Route::group(['middleware' => ['web', 'guest']], function () {
-    Route::get('/login', [AuthController::class, 'index'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.login');
+  Route::get('/login', [AuthController::class, 'index'])->name('login');
+  Route::post('/login', [AuthController::class, 'login'])->name('login.login');
 });
 
 Route::group(['middleware' => ['web', 'auth']], function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('lang/{locale}', [LocalizationController::class, 'index']);
+  Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+  Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+  Route::get('lang/{locale}', [LocalizationController::class, 'index']);
 
-    Route::get('/contact-us', [ContactUsController::class, 'index'])->name('contact');
-    Route::post('/contact-us', [ContactUsController::class, 'send'])->name('send.email');
+  Route::get('/contact-us', [ContactUsController::class, 'index'])->name('contact');
+  Route::post('/contact-us', [ContactUsController::class, 'send'])->name('send.email');
 
-    Route::resource('location', LocationController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('sublocation', SublocationController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('source', SourceincomeController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('item-detail', DetailitemController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('category', CategoryController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('warehouse', WarehouseController::class);
-    Route::resource('unit', UnitsController::class)->except('create', 'show', 'edit', 'update');
-    Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
-    Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
-    Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
-    Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
+  Route::resource('location', LocationController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('sublocation', SublocationController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('source', SourceincomeController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('item-detail', DetailitemController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('category', CategoryController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('warehouse', WarehouseController::class)->except('store', 'show', 'update', 'destroy');
+  Route::resource('unit', UnitsController::class)->except('create', 'show', 'edit', 'update');
+  Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
+  Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
+  Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
+  Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
 });

@@ -8,7 +8,7 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 use Illuminate\Support\Str;
 use setasign\Fpdi\PdfParser\StreamReader;
 
-if (! function_exists('appClasses')) {
+if (!function_exists('appClasses')) {
   function appClasses()
   {
 
@@ -158,7 +158,7 @@ if (! function_exists('appClasses')) {
   }
 }
 
-if (! function_exists('updatePageConfig')) {
+if (!function_exists('updatePageConfig')) {
   function updatePageConfig($pageConfigs)
   {
     $demo = 'custom';
@@ -172,191 +172,214 @@ if (! function_exists('updatePageConfig')) {
   }
 }
 
-if (! function_exists('tgl')) {
-    function tgl($tanggal)
-    {
-        $bulan = array (
-            1 =>   'Januari',
-            'Februari',
-            'Maret',
-            'April',
-            'Mei',
-            'Juni',
-            'Juli',
-            'Agustus',
-            'September',
-            'Oktober',
-            'November',
-            'Desember'
-        );
-        $pecahkan = explode('-', $tanggal);
-
-        // variabel pecahkan 0 = tanggal
-        // variabel pecahkan 1 = bulan
-        // variabel pecahkan 2 = tahun
-
-        return $pecahkan[2] . ' ' . $bulan[ (int)$pecahkan[1] ] . ' ' . $pecahkan[0];
-    }
-}
-if (!function_exists('setting')) {
-    function setting()
-    {
-        return json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->post(config('setting.api_url') . '/setting')->getBody())->data;
-    }
-}
-if (! function_exists('sso')) {
-    function sso($url)
-    {
-        return $url . '?token=' . Str::random(352) . '&ict=' . session('token');
-    }
-}
-if (! function_exists('http_request')) {
-    function http_request($method, $url, $data = [], $file = [])
-    {
-        $response = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')]);
-        foreach ($file as $key => $item) {
-            if ($item != null) {
-                $filename = str_replace(' ','_','public/' . $key . '/'. pathinfo($item->getClientOriginalName(), PATHINFO_FILENAME) . ' - ' . date('YmdHis') . '.' . $item->getClientOriginalExtension());
-                Storage::put($filename, file_get_contents($item->getRealPath()));
-                $data[$key] = asset(Storage::url($filename));
-            }
-        }
-        $response = $response->$method(config('setting.api_url') . $url, $data);
-        if ($response->status() == 403) {
-            throw new HttpException(403, $response->json()['message']);
-        }
-        if ($response->status() == 404) {
-            throw new HttpException(404, $response->json()['message']);
-        }
-
-        if (isset($response->json()['delete_files'])) {
-            foreach ($response->json()['delete_files'] as $item) {
-                preg_match('/storage\/(.*)/', $item, $matches);
-                if (isset($matches[1])) {
-                    Storage::delete('public/'.$matches[1]);
-                } else {
-                    Storage::delete($item);
-                }
-            }
-        }
-        return $response;
-    }
-}
-if (! function_exists('generate_pdf')) {
-  function generate_pdf($fpdi, $performance_report)
+if (!function_exists('tgl')) {
+  function tgl($tanggal)
   {
-      $pdf = Pdf::loadView('content.performance-reports.pdf', ['data' => $performance_report]);
-      $fpdi->setSourceFile(StreamReader::createByString($pdf->output()));
-      $tplIdx = $fpdi->importPage(1);
-      $fpdi->addPage();
-      $fpdi->useTemplate($tplIdx, 0, 0);
-      foreach ($performance_report->activities as $key => $activity) {
-          if ($activity->attachment && substr($activity->attachment, -3) == 'pdf') {
-              try {
-                  preg_match('/storage\/(.*)/', $activity->attachment, $matches);
-                  if (isset($matches[1])) {
-                      $fpdi->setSourceFile(storage_path('app/public/'.$matches[1]));
-                      $count = $fpdi->setSourceFile(storage_path('app/public/'.$matches[1]));
-                      for ($i = 1; $i <= $count; $i++) {
-                          $tplIdx = $fpdi->importPage($i);
-                          $size = $fpdi->getTemplateSize($tplIdx);
-                          if ($size[0] > $size[1]) {
-                              $fpdi->AddPage('L', array($size[0], $size[1]));
-                          } else {
-                              $fpdi->AddPage('P', array($size[0], $size[1]));
-                          }
-                          $fpdi->useTemplate($tplIdx);
-                          $fpdi->SetFont('Helvetica', 'B', 10);
-                          $fpdi->SetTextColor(0, 0, 0);
-                          $fpdi->Text(10, 10, 'Lampiran Kegiatan ' . ($key + 1));
-                          $fpdi->_out('Q');
-                      }
-                  }
-              } catch (\Throwable $th) {}
-          }
-      }
+    $bulan = array(
+      1 =>   'Januari',
+      'Februari',
+      'Maret',
+      'April',
+      'Mei',
+      'Juni',
+      'Juli',
+      'Agustus',
+      'September',
+      'Oktober',
+      'November',
+      'Desember'
+    );
+    $pecahkan = explode('-', $tanggal);
+
+    // variabel pecahkan 0 = tanggal
+    // variabel pecahkan 1 = bulan
+    // variabel pecahkan 2 = tahun
+
+    return $pecahkan[2] . ' ' . $bulan[(int)$pecahkan[1]] . ' ' . $pecahkan[0];
   }
 }
-if (! function_exists('hasRole')) {
-    function hasRole($role)
-    {
-        $explode = explode('|', $role);
-        if (count($explode) > 1) {
-            foreach ($explode as $item) {
-                if (in_array($item, session('user')->role_names)) {
-                    return true;
-                }
-            }
-            return false;
-        } else {
-            return in_array($role, session('user')->role_names);
+if (!function_exists('setting')) {
+  function setting()
+  {
+    return json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->post(config('setting.api_url') . '/setting')->getBody())->data;
+  }
+}
+if (!function_exists('sso')) {
+  function sso($url)
+  {
+    return $url . '?token=' . Str::random(352) . '&ict=' . session('token');
+  }
+}
+if (!function_exists('minio_url')) {
+  function minio_url($value)
+  {
+    return config('filesystems.disks.s3.endpoint') . '/' . config('filesystems.disks.s3.bucket') . '/' . $value;
+  }
+}
+if (!function_exists('api_url')) {
+  function api_url($value)
+  {
+    return config('setting.api_url_js') . $value;
+  }
+}
+if (!function_exists('http_request')) {
+  function http_request($method, $url, $data = [], $file = [])
+  {
+    $response = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')]);
+    $file_names = [];
+    foreach ($file as $key => $item) {
+      if (is_array($item)) {
+        foreach ($item as $key2 => $item2) {
+          if ($item2 != null) {
+            $data[$key][$key2] = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
+              ->attach('attachment', file_get_contents($item2->getRealPath()), $item2->getClientOriginalName())
+              ->attach('path', config('app.name') . '/' . $key)
+              ->post(config('setting.api_url') . '/file')->json()['data'];
+            $file_names[] = $data[$key][$key2];
+          }
         }
-    }
-}
-if (! function_exists('hasPermission')) {
-    function hasPermission($permission)
-    {
-        $explode = explode('|', $permission);
-        if (count($explode) > 1) {
-            foreach ($explode as $item) {
-                if (in_array($item, session('user')->permission_names)) {
-                    return true;
-                }
-            }
-            return false;
-        } else {
-            return in_array($permission, session('user')->permission_names);
+      } else {
+        if ($item != null) {
+          $data[$key] = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
+            ->attach('attachment', file_get_contents($item->getRealPath()), $item->getClientOriginalName())
+            ->attach('path', config('app.name') . '/' . $key)
+            ->post(config('setting.api_url') . '/file')->json()['data'];
+          $file_names[] = $data[$key];
         }
+      }
     }
+    $response = $response->$method(config('setting.api_url') . $url, array_merge($data, ['log_name' => config('app.name'), 'ip_address' => request()->ip(), 'user_agent' => request()->userAgent()]));
+    if ($response->failed()) {
+      foreach ($file_names as $key => $item) {
+        Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
+          ->delete(config('setting.api_url') . '/file', ['path' => $item])->json()['data'];
+      }
+    }
+    if ($response->status() == 403) {
+      throw new HttpException(403, $response->json()['message']);
+    }
+    if ($response->status() == 404) {
+      throw new HttpException(404, $response->json()['message']);
+    }
+    return $response;
+  }
 }
-if (! function_exists('hasPosition')) {
-    function hasPosition($position)
-    {
-        $explode = explode('|', $position);
-        if (count($explode) > 1) {
-            foreach ($explode as $item) {
-                if (session('user')->employee && session('user')->employee->position->name == $item) {
-                    return true;
-                }
+if (!function_exists('generate_pdf')) {
+  function generate_pdf($fpdi, $performance_report)
+  {
+    $pdf = Pdf::loadView('content.performance-reports.pdf', ['data' => $performance_report]);
+    $fpdi->setSourceFile(StreamReader::createByString($pdf->output()));
+    $tplIdx = $fpdi->importPage(1);
+    $fpdi->addPage();
+    $fpdi->useTemplate($tplIdx, 0, 0);
+    foreach ($performance_report->activities as $key => $activity) {
+      if ($activity->attachment && substr($activity->attachment, -3) == 'pdf') {
+        try {
+          preg_match('/storage\/(.*)/', $activity->attachment, $matches);
+          if (isset($matches[1])) {
+            $fpdi->setSourceFile(storage_path('app/public/' . $matches[1]));
+            $count = $fpdi->setSourceFile(storage_path('app/public/' . $matches[1]));
+            for ($i = 1; $i <= $count; $i++) {
+              $tplIdx = $fpdi->importPage($i);
+              $size = $fpdi->getTemplateSize($tplIdx);
+              if ($size[0] > $size[1]) {
+                $fpdi->AddPage('L', array($size[0], $size[1]));
+              } else {
+                $fpdi->AddPage('P', array($size[0], $size[1]));
+              }
+              $fpdi->useTemplate($tplIdx);
+              $fpdi->SetFont('Helvetica', 'B', 10);
+              $fpdi->SetTextColor(0, 0, 0);
+              $fpdi->Text(10, 10, 'Lampiran Kegiatan ' . ($key + 1));
+              $fpdi->_out('Q');
             }
-            return false;
-        } else {
-            return session('user')->employee && session('user')->employee->position->name == $position;
+          }
+        } catch (\Throwable $th) {
         }
+      }
     }
+  }
 }
-if (! function_exists('bulan')) {
-    function bulan($bulan)
-    {
-        $data = array (
-            '01'    =>  'Januari',
-            '02'    =>  'Februari',
-            '03'    =>  'Maret',
-            '04'    =>  'April',
-            '05'    =>  'Mei',
-            '06'    =>  'Juni',
-            '07'    =>  'Juli',
-            '08'    =>  'Agustus',
-            '09'    =>  'September',
-            '10'    =>  'Oktober',
-            '11'    =>  'November',
-            '12'    =>  'Desember'
-        );
-        return $data[$bulan];
+if (!function_exists('hasRole')) {
+  function hasRole($role)
+  {
+    $explode = explode('|', $role);
+    if (count($explode) > 1) {
+      foreach ($explode as $item) {
+        if (in_array($item, session('user')->role_names)) {
+          return true;
+        }
+      }
+      return false;
+    } else {
+      return in_array($role, session('user')->role_names);
     }
+  }
 }
-if (! function_exists('hari')) {
-    function hari($hari)
-    {
-        $data = array (
-            '1'    =>  'Senin',
-            '2'    =>  'Selasa',
-            '3'    =>  'Rabu',
-            '4'    =>  'Kamis',
-            '5'    =>  'Jum\'at',
-            '6'    =>  'Sabtu',
-            '7'    =>  'Minggu',
-        );
-        return $data[$hari];
+if (!function_exists('hasPermission')) {
+  function hasPermission($permission)
+  {
+    $explode = explode('|', $permission);
+    if (count($explode) > 1) {
+      foreach ($explode as $item) {
+        if (in_array($item, session('user')->permission_names)) {
+          return true;
+        }
+      }
+      return false;
+    } else {
+      return in_array($permission, session('user')->permission_names);
     }
+  }
+}
+if (!function_exists('hasPosition')) {
+  function hasPosition($position)
+  {
+    $explode = explode('|', $position);
+    if (count($explode) > 1) {
+      foreach ($explode as $item) {
+        if (session('user')->employee && session('user')->employee->position->name == $item) {
+          return true;
+        }
+      }
+      return false;
+    } else {
+      return session('user')->employee && session('user')->employee->position->name == $position;
+    }
+  }
+}
+if (!function_exists('bulan')) {
+  function bulan($bulan)
+  {
+    $data = array(
+      '01'    =>  'Januari',
+      '02'    =>  'Februari',
+      '03'    =>  'Maret',
+      '04'    =>  'April',
+      '05'    =>  'Mei',
+      '06'    =>  'Juni',
+      '07'    =>  'Juli',
+      '08'    =>  'Agustus',
+      '09'    =>  'September',
+      '10'    =>  'Oktober',
+      '11'    =>  'November',
+      '12'    =>  'Desember'
+    );
+    return $data[$bulan];
+  }
+}
+if (!function_exists('hari')) {
+  function hari($hari)
+  {
+    $data = array(
+      '1'    =>  'Senin',
+      '2'    =>  'Selasa',
+      '3'    =>  'Rabu',
+      '4'    =>  'Kamis',
+      '5'    =>  'Jum\'at',
+      '6'    =>  'Sabtu',
+      '7'    =>  'Minggu',
+    );
+    return $data[$hari];
+  }
 }

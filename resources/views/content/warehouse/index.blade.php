@@ -3,15 +3,15 @@
 @section('title', 'Warehouse Management')
 
 @section('vendor-style')
-<link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
 @endsection
 
 @section('vendor-script')
-<script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
-<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
-<script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+    <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
+    <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
+    <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
 @endsection
 
 @section('page-style')
@@ -27,7 +27,7 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-                $("#asset-create").click(function() {
+            $("#asset-create").click(function() {
                 $("#inventory_id").val('');
                 $("#title-modal").html('Tambah Inventory');
                 $("#ket-modal").html('Penambahan data inventory');
@@ -41,7 +41,7 @@
                 }
             });
 
-            ajax_remove('.remove');
+            ajax_remove('.remove', (response) => location.reload());
         });
     </script>
 @endsection
@@ -64,22 +64,23 @@
                                 <i class="fas fa-search"></i>
                             </button>
                             @permission('logistic-create')
-                            <a class="btn btn-primary" href="{{ route('warehouse.create') }}">
-                                <i class="fas fa-plus"></i>
-                            </a>
+                                <a class="btn btn-primary" href="{{ route('warehouse.create') }}">
+                                    <i class="fas fa-plus"></i>
+                                </a>
                             @endpermission
                             @permission('logistic-import')
-                            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#pricingModal">
-                                <i class="fas fa-file-excel"></i>
-                            </button>
+                                <button type="button" class="btn btn-success" data-bs-toggle="modal"
+                                    data-bs-target="#pricingModal">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
                             @endpermission
                         </div>
                     </div>
                 </form>
             </div>
         </div>
-        <div class="card-datatable table-responsive">
-            <div class="table-responsive">
+        <div class="card-datatable">
+            <div class="table-responsive-md">
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
@@ -99,32 +100,41 @@
                     </thead>
                     <tbody>
                         @forelse ($response->data as $item)
-                        <tr>
-                            <td>{{ $item->product_name }}</td>
-                            <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
-                            <td>{{ $item->quantity }}</td>
-                            <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
-                            <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
-                            <td>{{ isset($item->year) ? $item->year->year_name : '' }}</td>
-                            <td>{!! $item->status_display !!}</td>
-                            {{-- <td>@IDR($item->hps)</td>
+                            <tr>
+                                <td>{{ $item->product_name }}</td>
+                                <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
+                                <td>{{ $item->quantity }}</td>
+                                <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
+                                <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
+                                <td>{{ isset($item->year) ? $item->year->year_name : '' }}</td>
+                                <td>{!! $item->status_display !!}</td>
+                                {{-- <td>@IDR($item->hps)</td>
                             <td>@IDR($item->hps_total)</td>
                             <td>@IDR($item->profit)</td>
                             <td>@IDR($item->hps_profit)</td> --}}
-                            <td>
-                                @permission('logistic-edit')
-                                    <a class="mb-1 btn btn-icon" title="Edit"
-                                            href="{{ route('warehouse.edit', $item->id) }}"><i
-                                                class="text-warning fas fa-pen"></i></a>
-                                @endpermission
-                                @permission('logistic-delete')
-                                    <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                        data-url="{{ route('warehouse.destroy', $item->id) }}">
-                                        <i class="text-danger fas fa-trash"></i>
-                                    </button>
-                                @endpermission
-                            </td>
-                        </tr>
+                                <td>
+                                    <div class="dropdown">
+                                        <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
+                                            data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
+                                        <div class="dropdown-menu">
+                                            @permission('logistic-edit')
+                                                <a href="{{ route('warehouse.edit', $item->id) }}" class="dropdown-item"
+                                                    title="edit">
+                                                    <i class="text-secondary fa-solid fa-pen me-2"></i>
+                                                    Edit
+                                                </a>
+                                            @endpermission
+                                            @permission('logistic-delete')
+                                                <a href="#" class="btn dropdown-item remove" title="Delete"
+                                                    data-url="{{ api_url('/warehouse/' . $item->id) }}">
+                                                    <i class="text-secondary fas fa-trash me-2"></i>
+                                                    Delete
+                                                </a>
+                                            @endpermission
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
                         @empty
                             <tr>
                                 <td colspan="10" class="text-center">Data Not Found</td>
