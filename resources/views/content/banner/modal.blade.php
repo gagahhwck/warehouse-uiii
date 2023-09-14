@@ -6,7 +6,8 @@
                     <h3 id="title-modal"></h3>
                     <p id="ket-modal"></p>
                 </div>
-                <form id="banner" action="{{ route('banner.store') }}" method="post" enctype="multipart/form-data">
+                <form id="banner" action="{{ api_url('/content-warehouse') }}" method="post"
+                    enctype="multipart/form-data">
                     @csrf
                     @method('post')
                     <input type="hidden" name="id" id="id">
@@ -16,7 +17,8 @@
                     </div>
                     <div class="mb-1">
                         <label class="form-label">Upload Banner</label>
-                        <input class="form-control" type="file" name="image" id="image" onchange="previewImage()">
+                        <input class="form-control" type="file" name="image" id="image"
+                            onchange="previewImage()">
                         <small class="text-danger">*banner must 1380x365 pixel</small>
                         <span class="invalid-feedback"></span>
                     </div>
@@ -35,7 +37,8 @@
                     </div>
                     <div class="text-end">
                         <button class="btn" id="button" type="submit"></button>
-                        <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal"
+                            aria-label="Close">Close</button>
                     </div>
                 </form>
             </div>

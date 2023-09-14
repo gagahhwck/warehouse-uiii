@@ -3,13 +3,13 @@
 @section('title', 'Banner Management')
 
 @section('vendor-style')
-<link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
 @endsection
 
 @section('vendor-script')
-<script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
-<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
+    <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
+    <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
 @endsection
 
 @section('page-style')
@@ -25,16 +25,16 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-                $("#banner-create").click(function() {
-                    $("#id").val('');
-                    $("#link").val('');
-                    $("#active").val('');
-                    $("#image").val('');
-                    $("#title-modal").html('Tambah banner');
-                    $("#ket-modal").html('Penambahan data banner');
-                    $('#button').addClass('btn btn-primary');
-                    $('#button').html('Save')
-                });
+            $("#banner-create").click(function() {
+                $("#id").val('');
+                $("#link").val('');
+                $("#active").val('');
+                $("#image").val('');
+                $("#title-modal").html('Tambah banner');
+                $("#ket-modal").html('Penambahan data banner');
+                $('#button').addClass('btn btn-primary');
+                $('#button').html('Save')
+            });
 
             $('.edit').click(function() {
                 $("#title-modal").html('Ubah Banner');
@@ -47,13 +47,9 @@
                 $('#button').html('Update')
             });
 
-            ajax_submit('#banner', function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            });
+            ajax_submit('#banner', (response) => location.reload());
 
-            ajax_remove(".remove");
+            ajax_remove(".remove", (response) => location.reload());
         });
 
         function previewImage() {
@@ -86,10 +82,10 @@
                     <div class="input-group">
                         <div class="input-group-append">
                             @permission('content-warehouse-create')
-                            <button
-                                type="button" class="btn btn-primary" id="banner-create" data-bs-toggle="modal" data-bs-target="#bannerModal">
-                                <i class="fas fa-plus"></i>
-                            </button>
+                                <button type="button" class="btn btn-primary" id="banner-create" data-bs-toggle="modal"
+                                    data-bs-target="#bannerModal">
+                                    <i class="fas fa-plus"></i>
+                                </button>
                             @endpermission
                         </div>
                     </div>
@@ -108,11 +104,12 @@
                     </thead>
                     <tbody>
                         @forelse ($response->data as $item)
-                        <tr>
-                            <td>{{ ($response->current_page-1) * $response->per_page + $loop->index + 1 }}</td>
-                            <td><img class="img-fluid" src="{{ $item->image }}" alt="{{ $item->image }}" style="max-width: 500px"></td>
-                            <td>
-                                {{-- <button
+                            <tr>
+                                <td>{{ ($response->current_page - 1) * $response->per_page + $loop->index + 1 }}</td>
+                                <td><img class="img-fluid" src="{{ minio_url($item->image) }}" alt="{{ $item->image }}"
+                                        style="max-width: 500px"></td>
+                                <td>
+                                    {{-- <button
                                     type="button" class="btn edit"
                                     data-id="{{ $item->id }}"
                                     data-link="{{ $item->link }}"
@@ -121,14 +118,14 @@
                                     data-bs-toggle="modal" data-bs-target="#bannerModal">
                                     <i class="text-warning fas fa-pen"></i>
                                 </button> --}}
-                                @permission('content-warehouse-delete')
-                                <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                    data-url="{{ route('banner.destroy', $item->id) }}">
-                                    <i class="text-danger fas fa-trash"></i>
-                                </button>
-                                @endpermission
-                            </td>
-                        </tr>
+                                    @permission('content-warehouse-delete')
+                                        <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                            data-url="{{ api_url('/content-warehouse/' . $item->id) }}">
+                                            <i class="text-danger fas fa-trash"></i>
+                                        </button>
+                                    @endpermission
+                                </td>
+                            </tr>
                         @empty
                             <tr>
                                 <td colspan="10" class="text-center">Data Not Found</td>
@@ -143,6 +140,6 @@
         </div>
     </div>
 
-@include('content.banner.modal')
+    @include('content.banner.modal')
 
 @endsection
