@@ -61,7 +61,7 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-            ajax_submit('#warehouse', (response) => location.href = baseUrl + '/warehouse');
+            ajax_submit('#warehouse', (response) => location.href = '{{ url()->previous() }}');
 
             ajax_remove('.remove-image', (response) => location.reload());
 
@@ -393,7 +393,7 @@
                 </div>
                 <div class="card-footer text-end">
                     <button class="btn btn-warning" type="submit">Update</button>
-                    <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">Back</a>
+                    <a class="btn btn-outline-dark" href="{{ url()->previous() }}">Back</a>
                 </div>
             </form>
         </div>

@@ -113,7 +113,17 @@
                             <td>@IDR($item->profit)</td>
                             <td>@IDR($item->hps_profit)</td> --}}
                                 <td>
-                                    <div class="dropdown">
+                                    @permission('logistic-edit')
+                                        <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">
+                                            <i class="text-secondary fa-solid fa-pen m-0"></i>
+                                        </a>
+                                    @endpermission
+                                    @permission('logistic-delete')
+                                        <a class="btn remove" href="{{ api_url('/warehouse/' . $item->id) }}">
+                                            <i class="text-secondary fas fa-trash"></i>
+                                        </a>
+                                    @endpermission
+                                    {{-- <div class="dropdown">
                                         <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
                                             data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
                                         <div class="dropdown-menu">
@@ -132,7 +142,7 @@
                                                 </a>
                                             @endpermission
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 </td>
                             </tr>
                         @empty
