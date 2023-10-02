@@ -52,6 +52,59 @@
         "thousands": "."
     };
 
+    function data_select2(object) {
+        object = object || {
+            placeholder: 'Select',
+            dropdownParent: null,
+            url: null,
+            callback: null
+        };
+        return {
+            placeholder: object.placeholder,
+            dropdownParent: object.dropdownParent,
+            allowClear: true,
+            ajax: {
+                url: object.url,
+                headers: {
+                  key: apiKey
+                },
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        page: params.page || 1
+                    }
+                },
+                processResults: function(response, params) {
+                    params.page = params.page || 1;
+                    return {
+                        results:  object.callback ? object.callback(response) : response.data.map(function(item) {
+                            return {
+                                id: item.id,
+                                text: item.name
+                            }
+                        }),
+                        pagination: {
+                            more: (params.page * 10) < response.total
+                        }
+                    };
+                },
+                cache: true
+            },
+            escapeMarkup: function(markup) {
+                return markup;
+            },
+            templateResult: function(data) {
+                if (data.loading) return data.text;
+                return data.text;
+            },
+            templateSelection: function(data) {
+                return data.text;
+            }
+        };
+    }
+
     function buttons(title, columns = [], className) {
         return {
             extend: 'collection',

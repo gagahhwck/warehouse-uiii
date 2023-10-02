@@ -73,134 +73,64 @@
             });
 
             // kategori barang
-            $("#category_code").select2({
-                placeholder: "Pilih Kategori Barang",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/category",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.category_name,
-                                    id: item.category_code
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
+            $('#category_code').select2(data_select2({
+                placeholder: 'Pilih Kategori Barang',
+                url: apiUrl + '/category',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.category_code,
+                        text: item.category_name,
+                    }
+                })
+            }));
 
-            // qurtal barang
-            $("#quartal_code").select2({
-                placeholder: "Pilih Quartal",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/quartal",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.quartal_name,
-                                    id: item.quartal_code
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
-
-            // kategori barang
-            $("#year").select2({
-                placeholder: "Pilih Tahun",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/year",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.year_name,
-                                    id: item.year_code
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
+            //qurtal barang
+            $('#quartal_code').select2(data_select2({
+                placeholder: 'Pilih Quartal',
+                url: apiUrl + '/quartal',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.quartal_code,
+                        text: item.quartal_name,
+                    }
+                })
+            }));
 
             // tipe barang
-            $("#type_code").select2({
-                placeholder: "Pilih Tipe Barang",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/itemgroup",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.type_name,
-                                    id: item.type_code
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
+            $('#type_code').select2(data_select2({
+                placeholder: 'Pilih Tipe Barang',
+                url: apiUrl + '/itemgroup',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.type_code,
+                        text: item.type_name,
+                    }
+                })
+            }));
 
             // satuan barang
-            $("#unit_id").select2({
-                placeholder: "Pilih Satuan Barang",
-                allowClear: true,
-                ajax: {
-                    url: apiUrl + "/units",
-                    headers: {
-                        key: apiKey,
-                        Authorization: 'Bearer ' + authorization,
-                    },
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: $.map(response.data, function(item) {
-                                return {
-                                    text: item.unit_name,
-                                    id: item.id
-                                }
-                            }),
-                        };
-                    },
-                    cache: true
-                },
-            });
+            $('#unit_id').select2(data_select2({
+                placeholder: 'Pilih Satuan Barang',
+                url: apiUrl + '/units',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.id,
+                        text: item.unit_name,
+                    }
+                })
+            }));
+
+            // tahun quartal
+            $('#year').select2(data_select2({
+                placeholder: 'Pilih Tahun',
+                url: apiUrl + '/year',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.year_code,
+                        text: item.year_name,
+                    }
+                })
+            }));
         });
 
         // function previewImage() {
