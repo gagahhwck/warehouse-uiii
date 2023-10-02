@@ -178,19 +178,15 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="mb-1">
-                        <label class="form-label">Kode Barang</label>
-                        <select class="form-select" name="" id="">
-                          <option value="">teh botol 200ML - 1108</option>
-                          <option value="">teh botol 1L - 1109</option>
-                          <option value="">teh botol 350Ml - 1110</option>
-                          <option value="">kopi kapal api - 2222</option>
-                        </select>
-                        {{-- <div class="input-group">
-                            <input type="text" class="form-control" name="product_code" id="product_code" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-primary" type="button" id="generate">Generate</button>
+                        {{-- <div class="mb-1">
+                          <label class="form-label">Kode Barang</label>
+                          <select class="form-select" name="" id="">
+                            <option value="">teh botol 200ML - 1108</option>
+                            <option value="">teh botol 1L - 1109</option>
+                            <option value="">teh botol 350Ml - 1110</option>
+                            <option value="">kopi kapal api - 2222</option>
+                          </select>
                         </div> --}}
-                    </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">kategori Barang <span
                                     style="color: red;">*</span></label></label>
