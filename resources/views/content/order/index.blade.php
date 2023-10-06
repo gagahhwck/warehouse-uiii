@@ -27,6 +27,7 @@
             });
 
             $('.show').click(function() {
+              $('#logistic').attr('action', $(this).data('action'));
                 $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
                 let button = $(this);
                 $.get($(this).data("url"), function(response) {
@@ -44,12 +45,12 @@
                             item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                            item +=`<td class="text-nowrap">${value.quantity}</td>`;
+                            item +=`<td class="text-nowrap"><input type="text" name="qty[${value.id}]" value="${value.quantity}"></td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
                         item += `</tr>`;
                     });
                     $('#items').html(item);
-                    $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf') 
+                    $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
                 });
             });
         });
@@ -66,7 +67,7 @@
             </div>
             <div>
                 <form>
-                    <div class="input-group">
+                    <div class="input-group text-end">
                         <input type="text" class="form-control" name="q" placeholder="Search"
                             value="{{ request()->q }}">
                         <div class="input-group-append">
@@ -100,20 +101,9 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                                <a class="btn show" href="#orderModal" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
-                                    <i class="text-info fas fa-eye"></i>
-                                </a>
-                                @if ($item->status == 0)
-                                @permission('order-edit')
-                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
-                                    @csrf
-                                    @method('put')
-                                    <button class="btn" type="submit" title="confirm status">
-                                        <i class="text-success far fa-check-circle"></i>
-                                    </button>
-                                </form>
-                                @endpermission
-                                @endif
+                              <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
+                                  <i class="text-info fas fa-eye"></i>
+                              </a>
                             </td>
                         </tr>
                         @empty
@@ -128,8 +118,84 @@
         <div class="card-footer clearfix">
             @include('_partials.pagination', ['paginator' => $response])
         </div>
-    </div>
+      </div>
 
-@include('content.order.modal')
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+          <div class="modal-content bg-body">
+              <div class="modal-body">
+                <form action="" method="post" id="logistic">
+                  @csrf
+                  @method('put')
+                  <div class="text-center mb-2">
+                      <h3 id="title-modal"></h3>
+                      <p id="ket-modal"></p>
+                  </div>
+                  {{-- content start here --}}
+                  <div class="card invoice-preview-card mb-3">
+                      <div class="card-body">
+                          <div class="d-flex justify-content-between p-sm-3 p-0">
+                              <div class="mb-xl-0 mb-4">
+                                  <div class="d-flex svg-illustration mb-3 gap-2">
+                                      <img class="img-fluid" src="{{ asset('assets/img/logo/logo-uiii.png') }}" style="max-width:300px">
+                                  </div>
+                              </div>
+                              <div>
+                                  <h4 id="invoice_number"></h4>
+                                  <div class="mb-2">
+                                      <span class="me-1">Tanggal Pesan :</span>
+                                      <span class="fw-semibold" id="tanggal_pesan"></span>
+                                  </div>
+                                  <div>
+                                      <span class="me-1">Status :</span>
+                                      <span id="status"></span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      <hr class="my-0" />
+                      <div class="card-body">
+                          <div class="row p-sm-3 p-0">
+                              <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
+                                  <h6 class="pb-2">Invoice To:</h6>
+                                  <p class="mb-1" id="user_name"></p>
+                                  <p class="mb-1" id="nrp"></p>
+                                  <p class="mb-1" id="unit"></p>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="table-responsive">
+                          <table class="table border-top m-0">
+                              <thead>
+                              <tr>
+                                  <th>Nama Barang</th>
+                                  <th>Kategori Barang</th>
+                                  <th>Tipe Barang</th>
+                                  <th>Qty</th>
+                                  <th>Satuan</th>
+                              </tr>
+                              </thead>
+                              <tbody id="items">
+
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  {{-- content end here --}}
+                  <div class="text-end">
+                      <div class="input-group">
+                        <button class="btn btn-warning" type="submit" title="confirm status">
+                            Submit
+                        </button>
+                        {{-- <a class="btn btn-secondary-danger" id="print"><i class="fas fa-file-pdf"></i></a> --}}
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                      </div>
+                  </div>
+                </form>
+              </div>
+          </div>
+      </div>
+  </div>
+
 
 @endsection

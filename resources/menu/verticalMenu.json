@@ -23,6 +23,11 @@
           "slug" : "order.index",
           "permission" : "order-list",
           "url" : "/order"
+        },
+        {
+          "name" : "Reports",
+          "slug" : "report.index",
+          "url" : "/report"
         }
       ]
     },
