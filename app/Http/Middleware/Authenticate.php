@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class Authenticate
 {
@@ -16,10 +17,11 @@ class Authenticate
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!http_request('get', '/profile')->json()['success']) {
-            session()->flush();
-            return redirect('login');
-        }
+      $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('setting.api_url') . '/profile')->getBody());
+      if (!$response->success) {
+        session()->flush();
+        return redirect('login');
+      }
 
         return $next($request);
     }

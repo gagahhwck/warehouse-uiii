@@ -133,21 +133,6 @@
             }));
         });
 
-        // function previewImage() {
-        //     const image = document.querySelector('#image');
-        //     const imgPreview = document.querySelector('.img-preview');
-
-
-        //     imgPreview.style.display = 'block';
-
-        //     const oFReader = new FileReader();
-        //     oFReader.readAsDataURL(image.files[0]);
-
-        //     oFReader.onload = function(oFREvent) {
-        //         imgPreview.src = oFREvent.target.result;
-        //     }
-        // }
-
         $(function() {
             // Multiple images preview in browser
             var imagesPreview = function(input, placeToInsertImagePreview) {
@@ -217,37 +202,27 @@
                             </div>
                             <span class="invalid-feedback"></span>
                         </div>
-                        {{-- <div class="mb-1">
-                        <label class="form-label">Tanggal Perolehan</label>
-                        <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date }}">
-                        <span class="invalid-feedback"></span>
-                    </div>
-                    <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Harga Satuan</label>
-                        <input type="number" class="form-control" name="hps" value="{{ $warehouse->hps }}">
-                        <span class="invalid-feedback"></span>
-                    </div> --}}
                         @if ($warehouse->images)
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                    <label class="form-label">Gambar sebelumnya</label>
-                                    <div class="row">
-                                        @foreach ($warehouse->images as $image)
-                                            <div class="col-lg-4 col-md-6">
-                                                <div class="mb-1 container-image">
-                                                    <img class="img-fluid image" src="{{ minio_url($image->name) }}"
-                                                        alt="{{ $warehouse->image }}">
-                                                    <div class="overlay">
-                                                        <a href="#" class="remove-image text"
-                                                            data-url="{{ api_url('/warehouse-image/' . $image->id) }}"><i
-                                                                class="fa-solid fa-trash"></i></a>
-                                                    </div>
-                                                </div>
+                        <div class="card mb-3">
+                          <div class="card-body">
+                            <label class="form-label">Gambar sebelumnya</label>
+                            <div class="row">
+                                @foreach ($warehouse->images as $image)
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="mb-1 container-image">
+                                            <img class="img-fluid image" src="{{ minio_url($image->name) }}"
+                                                alt="{{ $warehouse->image }}">
+                                            <div class="overlay">
+                                                <a href="#" class="remove-image text"
+                                                    data-url="{{ api_url('/warehouse-image/' . $image->id) }}"><i
+                                                        class="fa-solid fa-trash"></i></a>
                                             </div>
-                                        @endforeach
+                                        </div>
                                     </div>
-                                </div>
+                                @endforeach
                             </div>
+                          </div>
+                        </div>
                         @endif
                         <div class="mb-1">
                             <div class="gallery row"></div>

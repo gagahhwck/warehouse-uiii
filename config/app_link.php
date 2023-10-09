@@ -11,4 +11,5 @@ return [
     'lms'           => env('LMS_URL', 'https://dev-lms.uiii.ac.id'),
     'uais'          => env('UAIS_URL', 'https://dev-uais.uiii.ac.id'),
     'portal'        => env('PORTAL_URL', 'https://uiii.ac.id'),
+    'sso'           => env('SSO_URL', 'https://sso.uiii.ac.id')
 ];

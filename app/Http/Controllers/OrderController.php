@@ -13,7 +13,7 @@ class OrderController extends Controller
         $this->middleware('user_permission:order-create', ['only' => ['create', 'store']]);
         $this->middleware('user_permission:order-edit', ['only' => ['edit', 'update']]);
         $this->middleware('user_permission:order-delete', ['only' => ['destroy']]);
-        $this->middleware('user_permission:order-pdf', ['only' => ['pdf']]);
+        // $this->middleware('user_permission:order-pdf', ['only' => ['pdf']]);
     }
     /**
      * Display a listing of the resource.
@@ -100,11 +100,11 @@ class OrderController extends Controller
 
     public function pdf($invoice_number)
     {
-        $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
-        // dd($response);
-        $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
-        $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
+      $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
+      // dd($response);
+      $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
+      $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
 
-        return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
+      return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
     }
 }

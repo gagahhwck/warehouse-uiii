@@ -39,13 +39,16 @@
                     $('#user_name').html(response.data.user.name);
                     $('#nrp').html(response.data.user.username);
                     $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
+                    if (response.data.status != 0) {
+                      document.getElementById('submit_btn').style.visibility = 'hidden';
+                    };
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
                         item +=`<tr>`;
                             item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                            item +=`<td class="text-nowrap"><input type="text" name="qty[${value.id}]" value="${value.quantity}"></td>`;
+                            item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}">/of ${value.warehouse.quantity}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
                         item += `</tr>`;
                     });
@@ -182,14 +185,18 @@
                       </div>
                   </div>
                   {{-- content end here --}}
-                  <div class="text-end">
+                  <div class="d-flex justify-content-between align-items-baseline">
+                    <div>
+                      <button class="btn btn-warning" type="submit" title="confirm status" id="submit_btn">
+                        Submit
+                      </button>
+                    </div>
+                    <div>
                       <div class="input-group">
-                        <button class="btn btn-warning" type="submit" title="confirm status">
-                            Submit
-                        </button>
-                        {{-- <a class="btn btn-secondary-danger" id="print"><i class="fas fa-file-pdf"></i></a> --}}
-                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        <a class="btn btn-danger" id="print"><i class="fas fa-file-pdf"></i></a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
                       </div>
+                    </div>
                   </div>
                 </form>
               </div>

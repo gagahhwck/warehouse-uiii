@@ -7,6 +7,13 @@
       "url": "/"
     },
     {
+      "name": "Order",
+      "icon": "menu-icon tf-icons bx bx-shopping-bag",
+      "slug" : "order.index",
+      "permission" : "order-list",
+      "url" : "/order"
+    },
+    {
       "name": "Logistic",
       "icon": "menu-icon tf-icons fas fa-warehouse",
       "slug": "logistik.index",
@@ -17,12 +24,6 @@
           "slug" : "warehouse.index",
           "permission" : "warehouse-list",
           "url" : "/warehouse"
-        },
-        {
-          "name" : "Order",
-          "slug" : "order.index",
-          "permission" : "order-list",
-          "url" : "/order"
         },
         {
           "name" : "Reports",

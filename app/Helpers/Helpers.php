@@ -249,6 +249,7 @@ if (!function_exists('http_request')) {
       }
     }
     $response = $response->$method(config('setting.api_url') . $url, array_merge($data, ['log_name' => config('app.name'), 'ip_address' => request()->ip(), 'user_agent' => request()->userAgent()]));
+    // dd($response->json());
     if ($response->failed()) {
       foreach ($file_names as $key => $item) {
         Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
