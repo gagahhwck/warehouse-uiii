@@ -26,6 +26,12 @@
                 }
             });
 
+            ajax_submit('#logistic-approved', function(response) {
+                if (response.success) {
+                    location.reload();
+                }
+            });
+
             $('.show').click(function() {
               $('#logistic').attr('action', $(this).data('action'));
                 $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
@@ -109,7 +115,7 @@
                               </a>
                               @if ($item->status == 1)
                                 @permission('order-edit')
-                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
+                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
                                     @csrf
                                     {{-- @method('put') --}}
                                     <button class="btn" type="submit" title="confirm status">
