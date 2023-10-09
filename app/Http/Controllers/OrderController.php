@@ -23,7 +23,9 @@ class OrderController extends Controller
     public function index()
     {
         $response = json_decode(http_request('get', '/order', array_merge([
-            'include' => 'user,user.employee,user.employee.position'
+            'include'   => 'user,user.employee,user.employee.position',
+            'sort'      => 'created_at',
+            'order'     => 'ASC'
         ], request()->all())));
         return view('content.order.index', compact('response'));
     }
