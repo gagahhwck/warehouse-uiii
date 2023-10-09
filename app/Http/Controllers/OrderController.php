@@ -107,4 +107,11 @@ class OrderController extends Controller
 
       return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
     }
+
+    public function approved(Request $request, $id)
+    {
+      $response = http_request('post', '/approved/' . $id, $request->all());
+      $result = json_decode($response->getBody());
+      return response()->json($result, $response->status());
+    }
 }

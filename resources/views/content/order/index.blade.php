@@ -48,7 +48,7 @@
                             item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                            item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}">/of ${value.warehouse.quantity}</td>`;
+                            item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
                         item += `</tr>`;
                     });
@@ -107,6 +107,17 @@
                               <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
                                   <i class="text-info fas fa-eye"></i>
                               </a>
+                              @if ($item->status == 1)
+                                @permission('order-edit')
+                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic">
+                                    @csrf
+                                    {{-- @method('put') --}}
+                                    <button class="btn" type="submit" title="confirm status">
+                                        <i class="text-success far fa-check-circle"></i>
+                                    </button>
+                                </form>
+                                @endpermission
+                              @endif
                             </td>
                         </tr>
                         @empty
