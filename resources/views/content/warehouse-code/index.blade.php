@@ -51,7 +51,11 @@
               }
             });
 
-            ajax_remove('.remove');
+            ajax_remove('.remove', function(response){
+              if (response.success) {
+                  location.reload();
+              }
+            });
         });
     </script>
 @endsection
