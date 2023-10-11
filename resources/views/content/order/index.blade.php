@@ -46,7 +46,7 @@
                     $('#nrp').html(response.data.user.username);
                     $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
                     if (response.data.status != 0) {
-                      document.getElementById('submit_btn').style.visibility = 'hidden';
+                        document.getElementById('submit_btn').style.visibility = 'hidden';
                     };
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
@@ -110,20 +110,19 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                              <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
-                                  <i class="text-info fas fa-eye"></i>
-                              </a>
-                              @if ($item->status == 1)
-                                @permission('order-edit')
-                                <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
-                                    @csrf
-                                    {{-- @method('put') --}}
-                                    <button class="btn" type="submit" title="confirm status">
-                                        <i class="text-success far fa-check-circle"></i>
-                                    </button>
-                                </form>
-                                @endpermission
-                              @endif
+                                <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
+                                        <i class="text-info fas fa-eye"></i>
+                                </a>
+                                @if ($item->status == 1)
+                                    @permission('order-edit')
+                                    <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
+                                        @csrf
+                                        <button class="btn" type="submit" title="confirm status">
+                                            <i class="text-success far fa-check-circle"></i>
+                                        </button>
+                                    </form>
+                                    @endpermission
+                                @endif
                             </td>
                         </tr>
                         @empty

@@ -39,6 +39,11 @@
       "permission": "peripheral-list",
       "submenu" : [
         {
+          "name" : "Product Code",
+          "slug" : "warehouse-code.index",
+          "url" : "/warehouse-codes"
+        },
+        {
           "name" : "Banner",
           "slug" : "banner.index",
           "permission": "content-warehouse-list",

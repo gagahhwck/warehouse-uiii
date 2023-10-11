@@ -16,6 +16,7 @@ use App\Http\Controllers\SourceincomeController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\TypeitemController;
 use App\Http\Controllers\UnitsController;
+use App\Http\Controllers\WarehouseCodeController;
 use App\Http\Controllers\WarehouseController;
 
 /*
@@ -57,4 +58,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::post('/order/{id}', [OrderController::class, 'approved'])->name('approved');
   Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
   Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
+  Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
 });

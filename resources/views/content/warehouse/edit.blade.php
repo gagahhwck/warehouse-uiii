@@ -131,6 +131,18 @@
                     }
                 })
             }));
+
+            // Code
+            $('#warehouse_code_id').select2(data_select2({
+                placeholder: 'Pilih Kode Barang',
+                url: apiUrl + '/warehouse-code',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.id,
+                        text: item.code + '-' + item.name,
+                    }
+                })
+            }));
         });
 
         $(function() {
@@ -177,124 +189,128 @@
                 @method('post')
                 <input type="hidden" name="id" value="{{ $warehouse->id }}">
                 <div class="row">
-                    <div class="col">
-                        <div class="mb-1">
-                            <label class="form-label">Nama Barang</label>
-                            <input type="text" class="form-control" id="product_name" name="product_name"
-                                value="{{ $warehouse->product_name }}">
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Stock Barang</label>
-                            <div class="row">
-                                <div class="col">
-                                    <input type="number" class="form-control" id="quantity" name="quantity"
-                                        value="{{ $warehouse->quantity }}">
-                                </div>
-                                <div class="col">
-                                    <select id="unit_id" name="unit_id" class="select2 form-select">
-                                        @if ($warehouse->unit_id)
-                                            <option value="{{ $warehouse->unit_id }}">{{ $warehouse->units->unit_name }}
-                                            </option>
-                                        @endif
-                                    </select>
-                                </div>
+                  <div class="col">
+                    <div class="mb-1">
+                        <label class="form-label">Nama Barang</label>
+                        <input type="text" class="form-control" id="product_name" name="product_name"
+                            value="{{ $warehouse->product_name }}">
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Stock Barang</label>
+                        <div class="row">
+                            <div class="col">
+                                <input type="number" class="form-control" id="quantity" name="quantity"
+                                    value="{{ $warehouse->quantity }}">
                             </div>
-                            <span class="invalid-feedback"></span>
+                            <div class="col">
+                                <select id="unit_id" name="unit_id" class="select2 form-select">
+                                    @if ($warehouse->unit_id)
+                                        <option value="{{ $warehouse->unit_id }}">{{ $warehouse->units->unit_name }}
+                                        </option>
+                                    @endif
+                                </select>
+                            </div>
                         </div>
-                        @if ($warehouse->images)
-                        <div class="card mb-3">
-                          <div class="card-body">
-                            <label class="form-label">Gambar sebelumnya</label>
-                            <div class="row">
-                                @foreach ($warehouse->images as $image)
-                                    <div class="col-lg-4 col-md-6">
-                                        <div class="mb-1 container-image">
-                                            <img class="img-fluid image" src="{{ minio_url($image->name) }}"
-                                                alt="{{ $warehouse->image }}">
-                                            <div class="overlay">
-                                                <a href="#" class="remove-image text"
-                                                    data-url="{{ api_url('/warehouse-image/' . $image->id) }}"><i
-                                                        class="fa-solid fa-trash"></i></a>
-                                            </div>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    @if ($warehouse->images)
+                    <div class="card mb-3">
+                      <div class="card-body">
+                        <label class="form-label">Gambar sebelumnya</label>
+                        <div class="row">
+                            @foreach ($warehouse->images as $image)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="mb-1 container-image">
+                                        <img class="img-fluid image" src="{{ minio_url($image->name) }}"
+                                            alt="{{ $warehouse->image }}">
+                                        <div class="overlay">
+                                            <a href="#" class="remove-image text"
+                                                data-url="{{ api_url('/warehouse-image/' . $image->id) }}"><i
+                                                    class="fa-solid fa-trash"></i></a>
                                         </div>
                                     </div>
-                                @endforeach
-                            </div>
-                          </div>
+                                </div>
+                            @endforeach
                         </div>
-                        @endif
-                        <div class="mb-1">
-                            <div class="gallery row"></div>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Unggah Gambar</label>
-                            <input class="form-control" type="file" name="image[]" id="image"
-                                accept="image/jpeg, image/png, image/jpg" multiple>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Detil Barang</label>
-                            <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
-                        </div>
+                      </div>
                     </div>
-                    <div class="col">
-                        {{-- <div class="mb-1">
-                        <label class="form-label">Kode Barang</label>
-                        <div class="input-group">
-                            <input type="text" class="form-control" name="product_code" id="product_code" aria-describedby="button-addon2" value="{{ $warehouse->product_code }}">
-                            <button class="btn btn-outline-primary" type="button" id="generate">Generate</button>
-                        </div>
-                    </div> --}}
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">kategori Barang</label>
-                            <select id="category_code" name="category_code" class="select2 form-select">
-                                @if ($warehouse->category_code)
-                                    <option value="{{ $warehouse->category_code }}">
-                                        {{ $warehouse->category->category_name }}</option>
-                                @endif
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Tipe Barang</label>
-                            <select id="type_code" name="type_code" class="select2 form-select">
-                                @if ($warehouse->type_code)
-                                    <option value="{{ $warehouse->type_code }}">{{ $warehouse->type->type_name }}</option>
-                                @endif
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Quartal</label>
-                            <select id="quartal_code" name="quartal_code" class="select2 form-select">
-                                @if ($warehouse->quartal_code)
-                                    <option value="{{ $warehouse->quartal_code }}">{{ $warehouse->quartal->quartal_name }}
-                                    </option>
-                                @endif
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Tahun</label>
-                            <select id="year" name="year_code" class="select2 form-select">
-                                @if ($warehouse->year_code)
-                                    <option value="{{ $warehouse->year_code }}">{{ $warehouse->year->year_name }}
-                                    </option>
-                                @endif
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Status <span style="color: red;">*</span></label>
-                            <select class="form-control" name="status" id="status">
-                                <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>Tidak Aktif
+                    @endif
+                    <div class="mb-1">
+                        <div class="gallery row"></div>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Unggah Gambar</label>
+                        <input class="form-control" type="file" name="image[]" id="image"
+                            accept="image/jpeg, image/png, image/jpg" multiple>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Detil Barang</label>
+                        <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="mb-1">
+                      <label class="form-label">Kode Barang</label>
+                      <div class="input-group">
+                        <select class="form-select select2" name="warehouse_code_id" id="warehouse_code_id">
+                          @if ($warehouse->warehouse_code_id)
+                            <option value="{{ $warehouse->code->id }}" selected>{{ $warehouse->code->code }}+{{ $warehouse->code->name }}</option>
+                          @endif
+                        </select>
+                        {{-- <a class="btn btn-primary" href="">New Code</a> --}}
+                      </div>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">kategori Barang</label>
+                        <select id="category_code" name="category_code" class="select2 form-select">
+                            @if ($warehouse->category_code)
+                                <option value="{{ $warehouse->category_code }}">
+                                    {{ $warehouse->category->category_name }}</option>
+                            @endif
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Tipe Barang</label>
+                        <select id="type_code" name="type_code" class="select2 form-select">
+                            @if ($warehouse->type_code)
+                                <option value="{{ $warehouse->type_code }}">{{ $warehouse->type->type_name }}</option>
+                            @endif
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Quartal</label>
+                        <select id="quartal_code" name="quartal_code" class="select2 form-select">
+                            @if ($warehouse->quartal_code)
+                                <option value="{{ $warehouse->quartal_code }}">{{ $warehouse->quartal->quartal_name }}
                                 </option>
-                                <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>Aktif</option>
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
+                            @endif
+                        </select>
+                        <span class="invalid-feedback"></span>
                     </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">Tahun</label>
+                        <select id="year" name="year_code" class="select2 form-select">
+                            @if ($warehouse->year_code)
+                                <option value="{{ $warehouse->year_code }}">{{ $warehouse->year->year_name }}
+                                </option>
+                            @endif
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Status <span style="color: red;">*</span></label>
+                        <select class="form-control" name="status" id="status">
+                            <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>Tidak Aktif
+                            </option>
+                            <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>Aktif</option>
+                        </select>
+                        <span class="invalid-feedback"></span>
+                    </div>
+                  </div>
                 </div>
                 <div class="card-footer text-end">
                     <button class="btn btn-warning" type="submit">Update</button>

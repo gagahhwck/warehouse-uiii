@@ -89,6 +89,18 @@
                     }
                 })
             }));
+
+            // Code
+            $('#warehouse_code_id').select2(data_select2({
+                placeholder: 'Pilih Kode Barang',
+                url: apiUrl + '/warehouse-code',
+                callback: (response) => response.data.map(function(item) {
+                    return {
+                        id: item.id,
+                        text: item.code + '-' + item.name,
+                    }
+                })
+            }));
         });
 
         $(function() {
@@ -178,15 +190,13 @@
                         </div>
                     </div>
                     <div class="col">
-                        {{-- <div class="mb-1">
+                        <div class="mb-1">
                           <label class="form-label">Kode Barang</label>
-                          <select class="form-select" name="" id="">
-                            <option value="">teh botol 200ML - 1108</option>
-                            <option value="">teh botol 1L - 1109</option>
-                            <option value="">teh botol 350Ml - 1110</option>
-                            <option value="">kopi kapal api - 2222</option>
-                          </select>
-                        </div> --}}
+                          <div class="input-group">
+                            <select class="form-select select2" name="warehouse_code_id" id="warehouse_code_id"></select>
+                            {{-- <a class="btn btn-primary" href="">New Code</a> --}}
+                          </div>
+                        </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">kategori Barang <span
                                     style="color: red;">*</span></label></label>
