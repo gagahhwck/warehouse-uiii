@@ -25,30 +25,30 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-                $("#type-create").click(function() {
-                $("#code").val('');
-                $("#name").val('');
-                $("#status").val('');
-                $("#id").val('');
-                $("#title-modal").html('Tambah Kode barang');
-                $('#button').addClass('btn btn-primary');
-                $('#button').html('Save')
-            });
+          $("#type-create").click(function() {
+            $("#code").val('');
+            $("#name").val('');
+            $("#status").val('');
+            $("#id").val('');
+            $("#title-modal").html('Tambah Kode barang');
+            $('#button').addClass('btn btn-primary');
+            $('#button').html('Save')
+        });
 
             $('.edit').click(function() {
-                    $("#title-modal").html('Ubah Kode Barang');
-                    $("#id").val($(this).data('id'));
-                    $("#name").val($(this).data('name'));
-                    $("#code").val($(this).data('code'));
-                    $("#status").val($(this).data('status'));
-                    $('#button').addClass('btn btn-warning');
-                    $('#button').html('Update')
-                });
+              $("#title-modal").html('Ubah Kode Barang');
+                $("#id").val($(this).data('id'));
+                $("#name").val($(this).data('name'));
+                $("#code").val($(this).data('code'));
+                $("#status").val($(this).data('status'));
+                $('#button').addClass('btn btn-warning');
+                $('#button').html('Update')
+              });
 
             ajax_submit('#warehouse-code', function(response) {
-                if (response.success) {
-                    location.reload();
-                }
+              if (response.success) {
+                  location.reload();
+              }
             });
 
             ajax_remove('.remove');
@@ -110,7 +110,7 @@
                                 <i class="text-warning fas fa-pen"></i>
                             </button>
                             <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                data-url="{{ route('item-type.destroy',$item->id) }}">
+                                data-url="{{ route('warehouse-codes.destroy',$item->id) }}">
                                 <i class="text-danger fas fa-trash"></i>
                             </button>
                           </td>
