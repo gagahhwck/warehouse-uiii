@@ -12,6 +12,7 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NewsWarehouseController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\QuartalController;
+use App\Http\Controllers\ReportWarehouseController;
 use App\Http\Controllers\SourceincomeController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\TypeitemController;
@@ -59,4 +60,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('order', OrderController::class)->except('create', 'store', 'edit', 'destroy');
   Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
+  Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
 });

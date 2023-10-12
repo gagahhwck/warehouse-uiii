@@ -28,7 +28,7 @@
         {
           "name" : "Reports",
           "slug" : "report.index",
-          "url" : "/report"
+          "url" : "/reports"
         }
       ]
     },
