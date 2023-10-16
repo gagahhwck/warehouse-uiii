@@ -86,7 +86,7 @@ class WarehouseController extends Controller
    */
   public function destroy($id)
   {
-    // $response = http_request('delete', '/warehouse/' . $id);
-    // return response()->json($response->json(), $response->status());
+    $response = http_request('delete', '/warehouse/' . $id);
+    return response()->json($response->json(), $response->status());
   }
 }

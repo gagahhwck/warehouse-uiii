@@ -119,30 +119,11 @@
                                         </a>
                                     @endpermission
                                     @permission('logistic-delete')
-                                        <a class="btn remove" href="{{ api_url('/warehouse/' . $item->id) }}">
-                                            <i class="text-secondary fas fa-trash"></i>
-                                        </a>
+                                    <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                      data-url="{{ route('warehouse.destroy', $item->id) }}">
+                                      <i class="text-secondary fas fa-trash"></i>
+                                    </button>
                                     @endpermission
-                                    {{-- <div class="dropdown">
-                                        <button type="button" class="btn p-0 dropdown-toggle hide-arrow"
-                                            data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
-                                        <div class="dropdown-menu">
-                                            @permission('logistic-edit')
-                                                <a href="{{ route('warehouse.edit', $item->id) }}" class="dropdown-item"
-                                                    title="edit">
-                                                    <i class="text-secondary fa-solid fa-pen me-2"></i>
-                                                    Edit
-                                                </a>
-                                            @endpermission
-                                            @permission('logistic-delete')
-                                                <a href="#" class="btn dropdown-item remove" title="Delete"
-                                                    data-url="{{ api_url('/warehouse/' . $item->id) }}">
-                                                    <i class="text-secondary fas fa-trash me-2"></i>
-                                                    Delete
-                                                </a>
-                                            @endpermission
-                                        </div>
-                                    </div> --}}
                                 </td>
                             </tr>
                         @empty

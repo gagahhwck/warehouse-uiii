@@ -51,7 +51,7 @@
                 }
             });
 
-            ajax_remove(".remove");
+            ajax_remove('.remove', (response) => location.reload());
         });
     </script>
 @endsection
@@ -105,7 +105,7 @@
                                     type="button" class="btn edit"
                                     data-id="{{ $item->category_code }}"
                                     data-name="{{ $item->category_name }}"
-                                    data-code="{{ $item->category_code }}" 
+                                    data-code="{{ $item->category_code }}"
                                     data-bs-toggle="modal" data-bs-target="#detailModal">
                                     <i class="text-warning fas fa-pen"></i>
                                 </button>
