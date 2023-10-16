@@ -180,8 +180,10 @@
                         </div>
                         <div class="mb-1">
                             <label class="form-label">Upload Gambar</label>
-                            <input class="form-control" type="file" name="image[]" id="image"
+                            <input class="form-control" type="file" name="attachments[0][file][]" id="image"
                                 accept="image/jpeg, image/png, image/jpg" multiple>
+                              <input type="hidden" name="attachments[0][name]" value="image">
+                              <input type="hidden" name="attachments[0][path]" value="/logistic/item">
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
@@ -190,12 +192,6 @@
                         </div>
                     </div>
                     <div class="col">
-                        {{-- <div class="mb-1">
-                          <label class="form-label">Kode Barang</label>
-                          <div class="input-group">
-                            <select class="form-select select2" name="warehouse_code_id" id="warehouse_code_id"></select>
-                          </div>
-                        </div> --}}
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">kategori Barang <span
                                     style="color: red;">*</span></label></label>

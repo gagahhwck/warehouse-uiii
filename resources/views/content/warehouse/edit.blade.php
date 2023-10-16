@@ -240,10 +240,12 @@
                         <div class="gallery row"></div>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label">Unggah Gambar</label>
-                        <input class="form-control" type="file" name="image[]" id="image"
-                            accept="image/jpeg, image/png, image/jpg" multiple>
-                        <span class="invalid-feedback"></span>
+                      <label class="form-label">Upload Gambar</label>
+                      <input class="form-control" type="file" name="attachments[0][file][]" id="image"
+                          accept="image/jpeg, image/png, image/jpg" multiple>
+                        <input type="hidden" name="attachments[0][name]" value="image">
+                        <input type="hidden" name="attachments[0][path]" value="/logistic/item">
+                      <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
                         <label class="form-label">Detil Barang</label>
