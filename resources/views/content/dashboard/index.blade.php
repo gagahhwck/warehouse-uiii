@@ -113,7 +113,7 @@
                         <p class="mb-0 lh-1">Total Products</p>
                         {{-- <small class="text-muted">2k New Products</small> --}}
                     </div>
-                    <div class="item-progress">@TOTAL($logistik)</div>
+                    {{-- <div class="item-progress">@TOTAL($logistik)</div> --}}
                     </div>
                 </li>
                 <li class="d-flex mb-4">
