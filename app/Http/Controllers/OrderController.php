@@ -7,14 +7,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
-    function __construct()
-    {
-        $this->middleware('user_permission:order-list|order-create|order-edit|order-delete', ['only' => ['index', 'store']]);
-        $this->middleware('user_permission:order-create', ['only' => ['create', 'store']]);
-        $this->middleware('user_permission:order-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('user_permission:order-delete', ['only' => ['destroy']]);
-        // $this->middleware('user_permission:order-pdf', ['only' => ['pdf']]);
-    }
     /**
      * Display a listing of the resource.
      *
@@ -27,6 +19,7 @@ class OrderController extends Controller
             'sort'      => 'status',
             'order'     => 'ASC'
         ], request()->all())));
+        // dd($response);
         return view('content.order.index', compact('response'));
     }
 
@@ -113,6 +106,14 @@ class OrderController extends Controller
     public function approved(Request $request, $id)
     {
       $response = http_request('post', '/approved/' . $id, $request->all());
+      $result = json_decode($response->getBody());
+      return response()->json($result, $response->status());
+    }
+
+    public function decline(Request $request, $id)
+    {
+      dd($request);
+      $response = http_request('post', '/decline/' . $id, $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
     }

@@ -32,6 +32,12 @@
                 }
             });
 
+            ajax_submit('#logistic-decline', function(response) {
+                if (response.success) {
+                    location.reload();
+                }
+            });
+
             $('.show').click(function() {
               $('#logistic').attr('action', $(this).data('action'));
                 $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
@@ -47,6 +53,7 @@
                     $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
                     if (response.data.status != 0) {
                         document.getElementById('submit_btn').style.visibility = 'hidden';
+                        document.getElementById('decline_btn').style.visibility = 'hidden';
                     };
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
@@ -184,20 +191,20 @@
                           </div>
                       </div>
                       <div class="table-responsive">
-                          <table class="table border-top m-0">
-                              <thead>
-                              <tr>
-                                  <th>Nama Barang</th>
-                                  <th>Kategori Barang</th>
-                                  <th>Tipe Barang</th>
-                                  <th>Qty</th>
-                                  <th>Satuan</th>
-                              </tr>
-                              </thead>
-                              <tbody id="items">
+                        <table class="table border-top m-0">
+                            <thead>
+                            <tr>
+                              <th>Nama Barang</th>
+                              <th>Kategori Barang</th>
+                              <th>Tipe Barang</th>
+                              <th>Qty</th>
+                              <th>Satuan</th>
+                            </tr>
+                            </thead>
+                            <tbody id="items">
 
-                              </tbody>
-                          </table>
+                            </tbody>
+                        </table>
                       </div>
                   </div>
                   {{-- content end here --}}
@@ -209,8 +216,8 @@
                     </div>
                     <div>
                       <div class="input-group">
-                        <a class="btn btn-danger" id="print"><i class="fas fa-file-pdf"></i></a>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        <a class="btn btn-outline-danger" id="print" target="_blank"><i class="fas fa-file-pdf"></i></a>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
                       </div>
                     </div>
                   </div>
