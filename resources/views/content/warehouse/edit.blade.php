@@ -251,16 +251,6 @@
                     </div>
                   </div>
                   <div class="col">
-                    {{-- <div class="mb-1">
-                      <label class="form-label">Kode Barang</label>
-                      <div class="input-group">
-                        <select class="form-select select2" name="warehouse_code_id" id="warehouse_code_id">
-                          @if ($warehouse->warehouse_code_id)
-                            <option value="{{ $warehouse->code->id }}" selected>{{ $warehouse->code->code }}+{{ $warehouse->code->name }}</option>
-                          @endif
-                        </select>
-                      </div> --}}
-                    </div>
                     <div class="mb-1">
                         <label for="select2Basic" class="form-label">kategori Barang</label>
                         <select id="category_code" name="category_code" class="select2 form-select">
