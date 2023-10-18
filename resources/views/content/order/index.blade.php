@@ -63,11 +63,11 @@
                             item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.units.unit_name ?? '-'}</td>`;
                         item += `</tr>`;
-                        if (value.quantity > value.warehouse.quantity) {
-                          document.getElementById('submit_btn').style.display = 'none';
-                          document.getElementById('decline_btn').style.visibility = 'show';
-                          document.getElementById('declined').style.display = 'block';
-                        }
+                        // if (value.quantity > value.warehouse.quantity) {
+                        //   document.getElementById('submit_btn').style.display = 'none';
+                        //   document.getElementById('decline_btn').style.visibility = 'show';
+                        //   document.getElementById('declined').style.display = 'block';
+                        // }
                     });
                     $('#items').html(item);
                     $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
