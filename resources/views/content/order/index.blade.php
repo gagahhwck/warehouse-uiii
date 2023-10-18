@@ -52,8 +52,7 @@
                     $('#nrp').html(response.data.user.username);
                     $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
                     if (response.data.status != 0) {
-                        document.getElementById('submit_btn').style.visibility = 'hidden';
-                        document.getElementById('decline_btn').style.visibility = 'hidden';
+                      document.getElementById('submit_btn').style.visibility = 'hidden';
                     };
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
@@ -62,8 +61,13 @@
                             item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                             item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
                             item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.units.unit_name}</td>`;
+                            item +=`<td class="text-nowrap">${value.warehouse.units.unit_name ?? '-'}</td>`;
                         item += `</tr>`;
+                        if (value.quantity > value.warehouse.quantity) {
+                          document.getElementById('submit_btn').style.display = 'none';
+                          document.getElementById('decline_btn').style.visibility = 'show';
+                          document.getElementById('declined').style.display = 'block';
+                        }
                     });
                     $('#items').html(item);
                     $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
@@ -206,12 +210,18 @@
                             </tbody>
                         </table>
                       </div>
+                      <div class="p-2" id="declined" style="display: none;">
+                        <input class="form-control" type="text" name="reason" placeholder="Reason decline...">
+                      </div>
                   </div>
                   {{-- content end here --}}
                   <div class="d-flex justify-content-between align-items-baseline">
                     <div>
-                      <button class="btn btn-warning" type="submit" title="confirm status" id="submit_btn">
-                        Submit
+                      <button class="btn btn-warning" type="submit" id="submit_btn">
+                        Approved
+                      </button>
+                      <button class="btn btn-danger" type="button" id="decline_btn">
+                        Decline
                       </button>
                     </div>
                     <div>
