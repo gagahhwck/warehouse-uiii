@@ -220,9 +220,6 @@
                       <button class="btn btn-warning" type="submit" id="submit_btn">
                         Approved
                       </button>
-                      <button class="btn btn-danger" type="button" id="decline_btn">
-                        Decline
-                      </button>
                     </div>
                     <div>
                       <div class="input-group">
