@@ -205,7 +205,7 @@
             right: 0cm;
             font-size: 14px;
         }
-        
+
     </style>
 </head>
 <body>
@@ -251,7 +251,7 @@
                 <tr class="item">
                     <td><b>{{ $item->warehouse->product_name }} </b><br /> <small>{{ $item->warehouse->product_detail }}</small></td>
                     <td style="text-align: center">{{ $item->warehouse->category->category_name }}</td>
-                    <td style="text-align: center">{{ $item->quantity }} {{ $item->warehouse->units->unit_name }}</td>
+                    <td style="text-align: center">{{ $item->quantity }} {{ $item->warehouse->units->unit_name ?? '-'}}</td>
                 </tr>
                 @endforeach
 			</table>

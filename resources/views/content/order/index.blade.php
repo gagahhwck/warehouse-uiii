@@ -58,20 +58,16 @@
                     $('#reason').val(response.data.reason);
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
-                      console.log(value);
                       item +=`<tr>`;
                           item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
                           item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
                           item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
                           item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
                           item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
-                          item +=`<td class="text-nowrap"><button class="btn decline_btn" id="decline_btn" data-id="${value.id}" type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
+                          item +=`<td class="text-nowrap"><button class="btn decline_btn" data-id="${value.id}" ${value.status != 0 ? 'disabled' : ''} type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
                       item += `</tr>`;
                     });
                     $('#items').html(item);
-                    if (response.data.status != 0) {
-                      document.getElementById('decline_btn').disabled = true;
-                    };
                     $('.decline_btn').on('click', function(){
                       let button = $(this);
                       $.ajax({
