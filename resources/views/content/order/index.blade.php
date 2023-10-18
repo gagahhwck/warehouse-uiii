@@ -53,23 +53,58 @@
                     $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
                     if (response.data.status != 0) {
                       document.getElementById('submit_btn').style.visibility = 'hidden';
+                      document.getElementById('submit_btn').disabled = true;
                     };
+                    $('#reason').val(response.data.reason);
                     let item ='';
                     $.each(response.data.detail,function (key,value) {
-                        item +=`<tr>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                            item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
-                            item +=`<td class="text-nowrap">${value.warehouse.units.unit_name ?? '-'}</td>`;
-                        item += `</tr>`;
-                        // if (value.quantity > value.warehouse.quantity) {
-                        //   document.getElementById('submit_btn').style.display = 'none';
-                        //   document.getElementById('decline_btn').style.visibility = 'show';
-                        //   document.getElementById('declined').style.display = 'block';
-                        // }
+                      console.log(value);
+                      item +=`<tr>`;
+                          item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
+                          item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
+                          item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
+                          item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
+                          item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
+                          item +=`<td class="text-nowrap"><button class="btn decline_btn" id="decline_btn" data-id="${value.id}" type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
+                      item += `</tr>`;
                     });
                     $('#items').html(item);
+                    if (response.data.status != 0) {
+                      document.getElementById('decline_btn').disabled = true;
+                    };
+                    $('.decline_btn').on('click', function(){
+                      let button = $(this);
+                      $.ajax({
+                        url : apiUrl + "/order-decline/" + $(this).data('id'),
+                        type: 'DELETE',
+                        beforeSend: function() {
+                            Swal.fire({
+                                title: 'Please Wait !',
+                                html: 'Deleting...',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false,
+                                didOpen: () => {
+                                    Swal.showLoading();
+                                },
+                            });
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                toastr.success(response.message);
+                                $(button).closest('tr').remove();
+                            } else {
+                                toastr.error(response.message);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            toastr.error(xhr.message);
+                        },
+                        complete: function() {
+                            Swal.close();
+                            btn.html(text);
+                        }
+                      });
+                    });
                     $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
                 });
             });
@@ -88,13 +123,10 @@
             <div>
                 <form>
                     <div class="input-group text-end">
-                        <input type="text" class="form-control" name="q" placeholder="Search"
-                            value="{{ request()->q }}">
-                        <div class="input-group-append">
-                            <button class="btn btn-outline-secondary" type="submit">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
+                      <input type="text" class="form-control" name="q" placeholder="Search" value="{{ request()->q }}">
+                      <button class="btn btn-outline-secondary" type="submit">
+                          <i class="fas fa-search"></i>
+                      </button>
                     </div>
                 </form>
             </div>
@@ -163,65 +195,64 @@
                   </div>
                   {{-- content start here --}}
                   <div class="card invoice-preview-card mb-3">
-                      <div class="card-body">
-                          <div class="d-flex justify-content-between p-sm-3 p-0">
-                              <div class="mb-xl-0 mb-4">
-                                  <div class="d-flex svg-illustration mb-3 gap-2">
-                                      <img class="img-fluid" src="{{ asset('assets/img/logo/logo-uiii.png') }}" style="max-width:300px">
-                                  </div>
-                              </div>
-                              <div>
-                                  <h4 id="invoice_number"></h4>
-                                  <div class="mb-2">
-                                      <span class="me-1">Tanggal Pesan :</span>
-                                      <span class="fw-semibold" id="tanggal_pesan"></span>
-                                  </div>
-                                  <div>
-                                      <span class="me-1">Status :</span>
-                                      <span id="status"></span>
-                                  </div>
-                              </div>
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between p-sm-3 p-0">
+                        <div class="mb-xl-0 mb-4">
+                            <div class="d-flex svg-illustration mb-3 gap-2">
+                                <img class="img-fluid" src="{{ asset('assets/img/logo/logo-uiii.png') }}" style="max-width:300px">
+                            </div>
+                        </div>
+                        <div>
+                          <h4 id="invoice_number"></h4>
+                          <div class="mb-2">
+                              <span class="me-1">Tanggal Pesan :</span>
+                              <span class="fw-semibold" id="tanggal_pesan"></span>
                           </div>
-                      </div>
-                      <hr class="my-0" />
-                      <div class="card-body">
-                          <div class="row p-sm-3 p-0">
-                              <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
-                                  <h6 class="pb-2">Invoice To:</h6>
-                                  <p class="mb-1" id="user_name"></p>
-                                  <p class="mb-1" id="nrp"></p>
-                                  <p class="mb-1" id="unit"></p>
-                              </div>
+                          <div>
+                              <span class="me-1">Status :</span>
+                              <span id="status"></span>
                           </div>
+                        </div>
                       </div>
-                      <div class="table-responsive">
-                        <table class="table border-top m-0">
-                            <thead>
-                            <tr>
-                              <th>Nama Barang</th>
-                              <th>Kategori Barang</th>
-                              <th>Tipe Barang</th>
-                              <th>Qty</th>
-                              <th>Satuan</th>
-                            </tr>
-                            </thead>
-                            <tbody id="items">
+                    </div>
+                    <hr class="my-0" />
+                    <div class="card-body">
+                        <div class="row p-sm-3 p-0">
+                            <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
+                                <h6 class="pb-2">Invoice To:</h6>
+                                <p class="mb-1" id="user_name"></p>
+                                <p class="mb-1" id="nrp"></p>
+                                <p class="mb-1" id="unit"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                      <table class="table border-top m-0">
+                          <thead>
+                          <tr>
+                            <th>Nama Barang</th>
+                            <th>Kategori Barang</th>
+                            <th>Tipe Barang</th>
+                            <th>Qty</th>
+                            <th>Satuan</th>
+                            <th>Action</th>
+                          </tr>
+                          </thead>
+                          <tbody id="items">
 
-                            </tbody>
-                        </table>
-                      </div>
-                      <div class="p-2" id="declined" style="display: none;">
-                        <input class="form-control" type="text" name="reason" placeholder="Reason decline...">
-                      </div>
+                          </tbody>
+                      </table>
+                    </div>
+                    <div class="p-3">
+                      <label class="form-label">Catatan pesanan</label>
+                      <textarea class="form-control" name="reason" rows="3" id="reason"></textarea>
+                    </div>
                   </div>
                   {{-- content end here --}}
                   <div class="d-flex justify-content-between align-items-baseline">
                     <div>
                       <button class="btn btn-warning" type="submit" id="submit_btn">
-                        Approved
-                      </button>
-                      <button class="btn btn-danger" type="button" id="decline_btn">
-                        Decline
+                        Submit
                       </button>
                     </div>
                     <div>
