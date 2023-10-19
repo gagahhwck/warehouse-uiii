@@ -255,16 +255,21 @@
                 </tr>
                 @endforeach
 			</table>
-            <table width="100%">
-                <tbody>
-                    <tr>
-                        <td style="text-align: center; vertical-align: top;" width="50%"> </td>
-                        <td style="text-align: center; vertical-align: top;" width="50%">
-                            <p>{!! $qrcode !!}</p>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+      <table width="100%">
+          <tbody>
+              <tr>
+                  <td style="text-align: center; vertical-align: top;" width="50%"> </td>
+                  <td style="text-align: center; vertical-align: top;" width="50%">
+                      <p>{!! $qrcode !!}</p>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+      <div>
+        @if ($response[0]->reason != NULL)
+        pesan: {!! $response[0]->reason !!}
+        @endif
+      </div>
 		</div>
 </body>
 </html>

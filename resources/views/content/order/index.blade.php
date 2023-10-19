@@ -41,72 +41,96 @@
             ajax_remove('.remove', (response) => location.reload());
 
             $('.show').click(function() {
-              $('#logistic').attr('action', $(this).data('action'));
-                $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
-                let button = $(this);
-                $.get($(this).data("url"), function(response) {
-                    $('#orderModal').modal('show');
-                    $(button).html(`<i class="text-info fas fa-eye"></i>`);
-                    $('#invoice_number').html(response.data.invoice_number)
-                    $('#tanggal_pesan').html(response.data.created_at_frmtd)
-                    $('#status').html(response.data.status_display)
-                    $('#user_name').html(response.data.user.name);
-                    $('#nrp').html(response.data.user.username);
-                    $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
-                    if (response.data.status != 0) {
-                      document.getElementById('submit_btn').style.visibility = 'hidden';
-                      document.getElementById('submit_btn').disabled = true;
-                    };
-                    $('#reason').val(response.data.reason);
-                    let item ='';
-                    $.each(response.data.detail,function (key,value) {
-                      item +=`<tr>`;
-                          item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
-                          item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
-                          item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                          item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
-                          item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
-                          item +=`<td class="text-nowrap"><button class="btn decline_btn" data-id="${value.id}" ${response.data.status != 0 ? 'disabled' : ''} type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
-                      item += `</tr>`;
-                    });
-                    $('#items').html(item);
-                    $('.decline_btn').on('click', function(){
-                      let button = $(this);
-                      $.ajax({
-                        url : apiUrl + "/order-decline/" + $(this).data('id'),
-                        type: 'DELETE',
-                        beforeSend: function() {
-                            Swal.fire({
-                                title: 'Please Wait !',
-                                html: 'Deleting...',
-                                allowOutsideClick: false,
-                                allowEscapeKey: false,
-                                didOpen: () => {
-                                    Swal.showLoading();
-                                },
-                            });
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                toastr.success(response.message);
-                                $(button).closest('tr').remove();
-                            } else {
-                                toastr.error(response.message);
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            toastr.error(xhr.message);
-                        },
-                        complete: function() {
-                            Swal.close();
-                            btn.html(text);
-                        }
-                      });
-                    });
-                    $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
-                });
+                $('#logistic').attr('action', $(this).data('action'));
+                get_data($(this))
             });
         });
+        function get_data(element){
+          $.ajax({
+            url: $(element).data("url"),
+            type: 'get',
+            beforeSend: function() {
+                Swal.fire({
+                    title: 'Sabar !',
+                    html: 'Tunggu lagi ngambil data...',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    },
+                });
+            },
+            success: function(response) {
+                Swal.close();
+                $('#orderModal').modal('show');
+                $('#invoice_number').html(response.data.invoice_number)
+                $('#tanggal_pesan').html(response.data.created_at_frmtd)
+                $('#status').html(response.data.status_display)
+                $('#user_name').html(response.data.user.name);
+                $('#nrp').html(response.data.user.username);
+                $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
+                if (response.data.status != 0) {
+                  document.getElementById('submit_btn').style.visibility = 'hidden';
+                  document.getElementById('submit_btn').disabled = true;
+                }else{
+                  document.getElementById('submit_btn').style.visibility = 'visible';
+                  document.getElementById('submit_btn').disabled = false;
+                };
+                $('#reason').val(response.data.reason);
+                let item ='';
+                $.each(response.data.detail,function (key,value) {
+                  item +=`<tr>`;
+                      item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
+                      item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
+                      item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
+                      item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
+                      item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
+                      item +=`<td class="text-nowrap"><button class="btn decline_btn" data-id="${value.id}" ${response.data.status != 0 ? 'disabled' : ''} type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
+                  item += `</tr>`;
+                  if (value.warehouse.quantity == 0) {
+                    document.getElementById('submit_btn').style.visibility = 'hidden';
+                    document.getElementById('submit_btn').disabled = true;
+                  }else{
+                    document.getElementById('submit_btn').style.visibility = 'visible';
+                    document.getElementById('submit_btn').disabled = false;
+                  };
+                });
+                $('#items').html(item);
+                $('.decline_btn').on('click', function(){
+                  let button = $(this);
+                  $.ajax({
+                    url : apiUrl + "/order-decline/" + $(this).data('id'),
+                    type: 'DELETE',
+                    beforeSend: function() {
+                        Swal.fire({
+                            title: 'Please Wait !',
+                            html: 'Deleting...',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            },
+                        });
+                    },
+                    success: function(response) {
+                        Swal.close();
+                        if (response.success) {
+                            toastr.success(response.message);
+                            get_data(element);
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Swal.close();
+                        toastr.error(xhr.message);
+                    },
+                  });
+                });
+                $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
+            }
+          });
+        }
     </script>
 @endsection
 
