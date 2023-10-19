@@ -92,7 +92,7 @@
 
             // Code
             $('#warehouse_code_id').select2(data_select2({
-                placeholder: 'Pilih Kode Barang',
+                placeholder: 'Pilih Kode',
                 url: apiUrl + '/warehouse-code',
                 callback: (response) => response.data.map(function(item) {
                     return {
@@ -128,9 +128,7 @@
                         reader.readAsDataURL(input.files[i]);
                     }
                 }
-
             };
-
             $('#image').on('change', function() {
                 imagesPreview(this, 'div.gallery');
                 $('.gallery').html('');
@@ -192,6 +190,12 @@
                         </div>
                     </div>
                     <div class="col">
+                        <div class="mb-1">
+                          <label for="select2Basic" class="form-label">Kode FA <span style="color: red;">*</span></label></label>
+                          <select id="warehouse_code_id" name="warehouse_code_id" class="select2 form-select">
+                          </select>
+                          <span class="invalid-feedback"></span>
+                        </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">kategori Barang <span
                                     style="color: red;">*</span></label></label>

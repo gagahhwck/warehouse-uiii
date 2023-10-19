@@ -38,6 +38,8 @@
                 }
             });
 
+            ajax_remove('.remove', (response) => location.reload());
+
             $('.show').click(function() {
               $('#logistic').attr('action', $(this).data('action'));
                 $(this).html(`<i class="fas fa-spinner fa-spin"></i>`);
@@ -150,11 +152,11 @@
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
                                 <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
-                                        <i class="text-info fas fa-eye"></i>
+                                        <i class="text-info fas fa-info-circle"></i>
                                 </a>
                                 @if ($item->status == 1)
                                     @permission('order-edit')
-                                    <form action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
+                                    <form class="d-inline" action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
                                         @csrf
                                         <button class="btn" type="submit" title="confirm status">
                                             <i class="text-success far fa-check-circle"></i>
@@ -162,6 +164,9 @@
                                     </form>
                                     @endpermission
                                 @endif
+                                <button type="button" class="btn remove" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
+                                  <i class="text-danger fas fa-trash"></i>
+                                </button>
                             </td>
                         </tr>
                         @empty

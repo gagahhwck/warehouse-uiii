@@ -14,6 +14,7 @@ class WarehouseCodeController extends Controller
     public function index()
     {
       $response = json_decode(http_request('get', '/warehouse-code', request()->all()));
+      // dd($response);
       return view('content.warehouse-code.index', compact('response'));
     }
 
