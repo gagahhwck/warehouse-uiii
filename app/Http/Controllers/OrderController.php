@@ -89,7 +89,8 @@ class OrderController extends Controller
      */
     public function destroy($id)
     {
-        //
+      $response = http_request('delete', '/order/' . $id);
+      return response()->json($response->json(), $response->status());
     }
 
     public function pdf($invoice_number)

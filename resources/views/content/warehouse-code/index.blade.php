@@ -65,7 +65,7 @@
         <div class="card-header d-flex justify-content-between align-items-baseline">
             <div>
                 <h5>
-                    Kelola Kode Barang
+                    Kelola Kode
                 </h5>
             </div>
             <div>
@@ -102,7 +102,7 @@
                         <tr>
                           <td>{{ $item->code }}</td>
                           <td>{{ $item->name }}</td>
-                          <td>{{ $item->status_display }}</td>
+                          <td>{!! $item->status_display !!}</td>
                           <td>
                             <button
                                 type="button" class="btn edit"
