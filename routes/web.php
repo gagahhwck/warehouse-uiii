@@ -61,4 +61,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
+  Route::get('/report-detail/{id}', [ReportWarehouseController::class, 'detail'])->name('report.detail');
 });
