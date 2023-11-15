@@ -149,10 +149,10 @@
                       <button class="btn btn-outline-secondary" type="submit">
                           <i class="fas fa-search"></i>
                       </button>
+                      <a class="btn btn-secondary" href="{{ route('order.index') }}" title="refresh">
+                        <i class="fa-solid fa-rotate"></i>
+                      </a>
                     </div>
-                    <a class="btn btn-secondary" href="{{ route('order.index') }}" title="refresh">
-                      <i class="fa-solid fa-rotate"></i>
-                    </a>
                 </form>
             </div>
         </div>
