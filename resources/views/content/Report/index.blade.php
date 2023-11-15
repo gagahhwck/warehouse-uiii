@@ -32,14 +32,14 @@
               <tr>
                 <th>Keterangan</th>
                 <th>Saldo Awal</th>
-                <th>Saldo Akhir</th>
-                <th>Saldo ???</th>
+                <th>Penambahan</th>
+                <th>Pengeluaran</th>
               </tr>
             </thead>
             <tbody>
               @forelse ($response->data as $item)
               <tr>
-                <td><a href="#" target="_blank">{{ $item->code }} - {{ $item->name }}</a></td>
+                <td><a href="{{ route('report.detail', $item->id) }}" target="_blank">{{ $item->code }} - {{ $item->name }}</a></td>
                 <td>Rp.40.000.000</td>
                 <td>Rp.100.000.000</td>
                 <td>Rp.999.999.999</td>

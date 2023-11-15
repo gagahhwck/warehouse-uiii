@@ -15,7 +15,7 @@ class OrderController extends Controller
     public function index()
     {
         $response = json_decode(http_request('get', '/order', array_merge([
-            'include'   => 'user,user.employee,user.employee.position',
+            'include'   => 'user.mapping_employee_user.employee.position_history.position.work_location',
             'sort'      => 'created_at',
             'order'     => 'DESC'
         ], request()->all())));
@@ -96,7 +96,6 @@ class OrderController extends Controller
     public function pdf($invoice_number)
     {
       $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
-      // dd($response);
       $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
       $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
 
