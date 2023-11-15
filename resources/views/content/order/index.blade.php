@@ -150,7 +150,7 @@
                           <i class="fas fa-search"></i>
                       </button>
                     </div>
-                    <a class="btn btn-secondary" href="{{ route('order') }}" title="refresh">
+                    <a class="btn btn-secondary" href="{{ route('order.index') }}" title="refresh">
                       <i class="fa-solid fa-rotate"></i>
                     </a>
                 </form>
