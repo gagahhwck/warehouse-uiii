@@ -17,8 +17,12 @@
                     </div>
                     <div class="mb-1">
                         <label class="form-label">Upload Banner</label>
-                        <input class="form-control" type="file" name="image" id="image"
-                            onchange="previewImage()">
+                        {{-- <input class="form-control" type="file" name="image" id="image"
+                            onchange="previewImage()"> --}}
+                            <input class="form-control" type="file" name="attachments[0][file]" id="image"
+                            accept="image/jpeg, image/png, image/jpg" onchange="previewImage()">
+                          <input type="hidden" name="attachments[0][name]" value="image">
+                          <input type="hidden" name="attachments[0][path]" value="/logistic/banner">
                         <small class="text-danger">*banner must 1380x365 pixel</small>
                         <span class="invalid-feedback"></span>
                     </div>
