@@ -339,13 +339,13 @@ if (!function_exists('hasPosition')) {
     $explode = explode('|', $position);
     if (count($explode) > 1) {
       foreach ($explode as $item) {
-        if (session('user')->employee && session('user')->employee->position->name == $item) {
+        if (session('user')->mapping_employee_user && session('user')->mapping_employee_user->employee && session('user')->mapping_employee_user->employee->position_history && session('user')->mapping_employee_user->employee->position_history->position->detail_name == $item) {
           return true;
         }
       }
       return false;
     } else {
-      return session('user')->employee && session('user')->employee->position->name == $position;
+      return session('user')->mapping_employee_user && session('user')->mapping_employee_user->employee && session('user')->mapping_employee_user->employee->position_history && session('user')->mapping_employee_user->employee->position_history->position->detail_name == $position;
     }
   }
 }
