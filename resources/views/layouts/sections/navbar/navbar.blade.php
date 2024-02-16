@@ -294,7 +294,7 @@
                     <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
                         data-bs-toggle="dropdown">
                         <div class="avatar avatar-online">
-                            <img src="{{ session('user')->mapping_employee_user->employee->photo_url ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}" alt
+                            <img src="{{ session('user')->mapping_employee_user ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}" alt
                                 class="rounded-circle">
                         </div>
                     </a>
@@ -305,7 +305,7 @@
                                 <div class="d-flex">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar avatar-online">
-                                            <img src="{{ session('user')->mapping_employee_user->employee->photo_url ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}"
+                                            <img src="{{ session('user')->mapping_employee_user ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}"
                                                 alt class="rounded-circle">
                                         </div>
                                     </div>
@@ -314,18 +314,13 @@
                                             {{ session('user')->name }}
                                         </span>
                                         <small class="text-muted">
-                                            @if (session('user')->employee)
-                                                {{ session('user')->employee->position->name }}
-                                            @endif
-                                            @if (session('user')->student)
-                                                {{ session('user')->student->program_study->faculty->name }}
-                                            @endif
+                                          {{ session('user')->mapping_employee_user ? session('user')->mapping_employee_user->employee->position_history->position->detail_name }}
                                         </small>
                                     </div>
                                 </div>
                             </a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <div class="dropdown-divider"></div>
                         </li>
                         <li>
@@ -333,7 +328,7 @@
                                 <i class="bx bx-support me-2"></i>
                                 <span class="align-middle">Help</span>
                             </a>
-                        </li>
+                        </li> --}}
                         <li>
                             <div class="dropdown-divider"></div>
                         </li>
