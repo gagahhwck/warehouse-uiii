@@ -178,7 +178,7 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                                <a class="btn show" href="#orderModal" data-action="{{ route('order.update', $item->id) }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
+                                <a class="btn show" href="#orderModal" data-action="{{ api_url('/order/'. $item->id .'/update') }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
                                         <i class="text-info fas fa-info-circle"></i>
                                 </a>
                                 @if ($item->status == 1)
@@ -216,7 +216,6 @@
               <div class="modal-body">
                 <form action="" method="post" id="logistic">
                   @csrf
-                  @method('put')
                   <div class="text-center mb-2">
                       <h3 id="title-modal"></h3>
                       <p id="ket-modal"></p>

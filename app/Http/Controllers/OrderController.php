@@ -76,9 +76,9 @@ class OrderController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $response = http_request('post', '/order/' . $id, $request->all());
-        $result = json_decode($response->getBody());
-        return response()->json($result, $response->status());
+      // $response = http_request('post', '/order/' . $id, $request->all());
+      // $result = json_decode($response->getBody());
+      // return response()->json($result, $response->status());
     }
 
     /**
