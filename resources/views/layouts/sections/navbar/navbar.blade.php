@@ -41,7 +41,7 @@
                     <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
                         data-bs-toggle="dropdown">
                         <div class="avatar avatar-online">
-                            <img src="{{ session('user')->mapping_employee_user ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}" alt
+                            <img src="{{ session('user')->avatar ? minio_url(session('user')->avatar) : asset(Storage::url('noavatar.png')) }}" alt
                                 class="rounded-circle">
                         </div>
                     </a>
@@ -52,7 +52,7 @@
                                 <div class="d-flex">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar avatar-online">
-                                            <img src="{{ session('user')->mapping_employee_user ? (session('user')->mapping_employee_user->employee->photo_url) : asset(Storage::url('noavatar.png')) }}"
+                                            <img src="{{ session('user')->avatar ? minio_url(session('user')->avatar) : asset(Storage::url('noavatar.png')) }}"
                                                 alt class="rounded-circle">
                                         </div>
                                     </div>
