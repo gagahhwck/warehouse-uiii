@@ -61,7 +61,7 @@
                                             {{ session('user')->name }}
                                         </span>
                                         <small class="text-muted">
-                                          {{ session('user')->mapping_employee_user ? session('user')->mapping_employee_user->employee->position_history->position->detail_name : '' }}
+                                          {{ session('user')->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}
                                         </small>
                                     </div>
                                 </div>
