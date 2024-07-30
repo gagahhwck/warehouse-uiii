@@ -235,7 +235,7 @@
 								<td>
                                     <b>DITUNJUKAN UNTUK</b><br />
 									{{ $response[0]->user->name }}<br />
-									{{ $response[0]->user->username }}<br />
+									{{ $response[0]->user->mapping_employee_user->employment_status_history->employee_identify_number ?? '-' }}<br />
                   {{ $response[0]->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}
 								</td>
 							</tr>

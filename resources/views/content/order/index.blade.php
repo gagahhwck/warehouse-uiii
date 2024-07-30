@@ -67,8 +67,8 @@
                 $('#tanggal_pesan').html(response.data.created_at_frmtd)
                 $('#status').html(response.data.status_display)
                 $('#user_name').html(response.data.user.name);
-                $('#nrp').html(response.data.user.username);
-                $('#unit').html(response.data.user.employee ?  (response.data.user.employee.position ? response.data.user.employee.position.name : '-') : '-');
+                $('#nrp').html(response.data.user.mapping_employee_user ? response.data.user.mapping_employee_user.employment_status_history.employee_identify_number : '-');
+                $('#unit').html(response.data.user.mapping_employee_user ?  (response.data.user.mapping_employee_user.employee ? response.data.user.mapping_employee_user.employee.position_history.position.detail_name : '-') : '-');
                 if (response.data.status != 0) {
                   document.getElementById('submit_btn').style.visibility = 'hidden';
                   document.getElementById('submit_btn').disabled = true;
