@@ -167,9 +167,7 @@ return [
     /*
          * Package Service Providers...
          */
-    Yajra\DataTables\DataTablesServiceProvider::class,
     Maatwebsite\Excel\ExcelServiceProvider::class,
-    Yajra\DataTables\EditorServiceProvider::class,
     Bugsnag\BugsnagLaravel\BugsnagServiceProvider::class,
 
     /*
