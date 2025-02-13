@@ -2,23 +2,24 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SAMLController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\UnitsController;
+use App\Http\Controllers\QuartalController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\TypeitemController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DetailitemController;
 use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\LocalizationController;
-use App\Http\Controllers\LocationController;
-use App\Http\Controllers\NewsWarehouseController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\QuartalController;
-use App\Http\Controllers\ReportWarehouseController;
-use App\Http\Controllers\SourceincomeController;
-use App\Http\Controllers\SublocationController;
-use App\Http\Controllers\TypeitemController;
-use App\Http\Controllers\UnitsController;
-use App\Http\Controllers\WarehouseCodeController;
 use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\DetailitemController;
+use App\Http\Controllers\SublocationController;
+use App\Http\Controllers\LocalizationController;
+use App\Http\Controllers\SourceincomeController;
+use App\Http\Controllers\NewsWarehouseController;
+use App\Http\Controllers\WarehouseCodeController;
+use App\Http\Controllers\ReportWarehouseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,6 +31,10 @@ use App\Http\Controllers\WarehouseController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::post('/saml/acs', [SAMLController::class, 'acs'])->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class]);
+Route::get('/saml/metadata', [SAMLController::class, 'metadata']);
+Route::get('/saml/logout', [SAMLController::class, 'logout']);
 
 Route::get('inventory/detail/{number_inventory}', [InventoryController::class, 'detail'])->name('inventory.detail');
 
