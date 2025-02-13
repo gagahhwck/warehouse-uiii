@@ -69,13 +69,6 @@
                 $('#user_name').html(response.data.user.name);
                 $('#nrp').html(response.data.user.mapping_employee_user ? response.data.user.mapping_employee_user.employment_status_history.employee_identify_number : '-');
                 $('#unit').html(response.data.user.mapping_employee_user ?  (response.data.user.mapping_employee_user.employee ? response.data.user.mapping_employee_user.employee.position_history.position.detail_name : '-') : '-');
-                if (response.data.status != 0) {
-                  document.getElementById('submit_btn').style.visibility = 'hidden';
-                  document.getElementById('submit_btn').disabled = true;
-                }else{
-                  document.getElementById('submit_btn').style.visibility = 'visible';
-                  document.getElementById('submit_btn').disabled = false;
-                };
                 $('#reason').val(response.data.reason);
                 let item ='';
                 $.each(response.data.detail,function (key,value) {
@@ -87,13 +80,6 @@
                       item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
                       item +=`<td class="text-nowrap"><button class="btn decline_btn" data-id="${value.id}" ${response.data.status != 0 ? 'disabled' : ''} type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
                   item += `</tr>`;
-                  if (value.warehouse.quantity == 0) {
-                    document.getElementById('submit_btn').style.visibility = 'hidden';
-                    document.getElementById('submit_btn').disabled = true;
-                  }else{
-                    document.getElementById('submit_btn').style.visibility = 'visible';
-                    document.getElementById('submit_btn').disabled = false;
-                  };
                 });
                 $('#items').html(item);
                 $('.decline_btn').on('click', function(){
