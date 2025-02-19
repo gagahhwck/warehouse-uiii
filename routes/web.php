@@ -48,11 +48,6 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
   Route::get('lang/{locale}', [LocalizationController::class, 'index']);
 
-  Route::get('/contact-us', [ContactUsController::class, 'index'])->name('contact');
-  Route::post('/contact-us', [ContactUsController::class, 'send'])->name('send.email');
-
-  Route::resource('location', LocationController::class)->except('create', 'show', 'edit', 'update');
-  Route::resource('sublocation', SublocationController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('source', SourceincomeController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('item-detail', DetailitemController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');

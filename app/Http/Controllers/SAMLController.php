@@ -17,19 +17,17 @@ class SAMLController extends Controller
     if (count($auth->getErrors()) > 0 || !$auth->isAuthenticated()) {
       return redirect('/login')->with('error', 'An error occurred processing SAML response');
     }
-    // dd($auth);
     $response = Http::withOptions(['verify' => false])->withHeaders([
       'key'       => config('setting.api_key'),
       'user-agent' => request()->userAgent(),
       'ip'        => request()->ip(),
       'log-name'  => 'Logistic',
     ])->post(config('setting.api_url') . '/saml/login', $request->all());
-    // dd($response->json());
     if (isset($response->json()['token'])) {
       session(['token' => $response->json()['token']], $response->json()['expires_in']);
       $response = json_decode(http_request('get', '/profile'));
       session(['user' => $response->data]);
-      if (!hasPermission('logistic')) {
+      if (hasRole('Admin Logistic|Super Admin')) {
         http_request('post', '/logout');
         session()->flush();
         return redirect('/')->with('error', 'You not Authorizate');
