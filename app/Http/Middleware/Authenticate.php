@@ -18,18 +18,12 @@ class Authenticate
      */
     public function handle(Request $request, Closure $next)
     {
-      if (!session('token')) {
-        session()->flush();
-        return redirect('login');
+      $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('setting.api_url') . '/profile', ['log_name' => config('app.name')])->getBody());
+      if (!$response->success) {
+          session()->flush();
+          return redirect('login');
       }
-      if (!hasRole('Admin Logistic')) {
-        http_request('post', '/logout');
-        session()->flush();
-
-        $auth = new Auth(config('php-saml'));
-        $auth->logout();
-      }
-
-        return $next($request);
+      session(['user' => $response->data]);
+      return $next($request);
     }
 }
