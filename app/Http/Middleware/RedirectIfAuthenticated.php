@@ -18,7 +18,7 @@ class RedirectIfAuthenticated
     public function handle(Request $request, Closure $next)
     {
       if ($request->session()->exists('token')) {
-        if (hasRole('Admin Logistic|Super Admin' )) {
+        if (hasRole('Admin Logistic' )) {
           return redirect(RouteServiceProvider::HOME);
         }
       }

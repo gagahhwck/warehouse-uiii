@@ -22,7 +22,7 @@ class Authenticate
         session()->flush();
         return redirect('login');
       }
-      if (!hasRole('Admin Logistic|Super Admin')) {
+      if (!hasRole('Admin Logistic')) {
         http_request('post', '/logout');
         session()->flush();
 
