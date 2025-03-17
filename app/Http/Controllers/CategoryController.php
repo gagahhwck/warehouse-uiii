@@ -6,13 +6,6 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    function __construct()
-    {
-        $this->middleware('user_permission:kategori-barang-list|kategori-barang-create|kategori-barang-edit|kategori-barang-delete', ['only' => ['index', 'store']]);
-        $this->middleware('user_permission:kategori-barang-create', ['only' => ['create', 'store']]);
-        $this->middleware('user_permission:kategori-barang-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('user_permission:kategori-barang-delete', ['only' => ['destroy']]);
-    }
     /**
      * Display a listing of the resource.
      *

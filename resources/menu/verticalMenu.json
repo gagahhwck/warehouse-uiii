@@ -16,7 +16,7 @@
     {
       "name": "Logistic",
       "icon": "menu-icon tf-icons fas fa-warehouse",
-      "slug": "logistik.index",
+      "slug": "logistic",
       "permission": "logistic-list",
       "submenu" : [
         {
@@ -24,6 +24,11 @@
           "slug" : "warehouse.index",
           "permission" : "warehouse-list",
           "url" : "/warehouse"
+        },
+        {
+          "name" : "Document History",
+          "slug" : "document-history.index",
+          "url" : "/document-history"
         },
         {
           "name" : "Reports",
@@ -46,26 +51,17 @@
         {
           "name" : "Banner",
           "slug" : "banner.index",
-          "permission": "content-warehouse-list",
           "url" : "/banner"
         },
         {
           "name" : "Tipe Barang",
           "slug" : "item-type.index",
-          "permission": "tipeitem-list",
           "url" : "/item-type"
         },
         {
           "name" : "Kategori Barang",
           "slug" : "category.index",
-          "permission": "kategori-barang-list",
           "url" : "/category"
-        },
-        {
-          "name" : "Quartal",
-          "slug" : "quartal.index",
-          "permission":"quartal-list",
-          "url" : "/quartal"
         }
       ]
     }

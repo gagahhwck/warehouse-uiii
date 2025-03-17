@@ -185,13 +185,13 @@
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                            <label class="form-label">Detail Barang <span style="color: red;">*</span></label></label>
+                            <label class="form-label">Detail Barang <span style="color: red;">*</span></label>
                             <textarea class="form-control" id="product_detail" name="product_detail" rows="3"></textarea>
                         </div>
                     </div>
                     <div class="col">
                         <div class="mb-1">
-                          <label for="select2Basic" class="form-label">Kode FA <span style="color: red;">*</span></label></label>
+                          <label for="select2Basic" class="form-label">Kode FA</label>
                           <select id="warehouse_code_id" name="warehouse_code_id" class="select2 form-select">
                           </select>
                           <span class="invalid-feedback"></span>
@@ -205,21 +205,21 @@
                         </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">Tipe Barang <span
-                                    style="color: red;">*</span></label></label>
+                                    style="color: red;">*</span></label>
                             <select id="type_code" name="type_code" class="select2 form-select">
                             </select>
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">Quartal <span
-                                    style="color: red;">*</span></label></label>
+                                    style="color: red;">*</span></label>
                             <select id="quartal_code" name="quartal_code" class="select2 form-select">
                             </select>
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
                             <label for="select2Basic" class="form-label">Tahun <span
-                                    style="color: red;">*</span></label></label>
+                                    style="color: red;">*</span></label>
                             <select id="year" name="year_code" class="select2 form-select">
                             </select>
                             <span class="invalid-feedback"></span>

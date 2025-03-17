@@ -50,7 +50,8 @@ class WarehouseController extends Controller
    */
   public function show($id)
   {
-    //
+    $data = json_decode(http_request('get', '/warehouse/' . $id, request()->all()))->data;
+    return view('content.warehouse.card', compact('data'));
   }
 
   /**
@@ -59,10 +60,9 @@ class WarehouseController extends Controller
    * @param  int  $id
    * @return \Illuminate\Http\Response
    */
-  public function edit($product_code)
+  public function edit($id)
   {
-    $warehouse = json_decode(http_request('get', '/warehouse/' . $product_code, request()->all()))->data;
-    // dd($warehouse->images);
+    $warehouse = json_decode(http_request('get', '/warehouse/' . $id, request()->all()))->data;
     return view('content.warehouse.edit', compact('warehouse'));
   }
 
