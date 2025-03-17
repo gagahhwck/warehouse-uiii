@@ -15,7 +15,7 @@ class ExportDocumentHistory implements Fromview, WithEvents
     */
     public function view() : View
     {
-      $response = json_decode(http_request('get', '/invoice-detail', array_merge(['include' => 'invoice.user.mapping_employee_user.employee.position_history.position,warehouse', 'get_all' => 'true'])));
+      $response = json_decode(http_request('get', '/invoice-detail', array_merge(['include' => 'invoice.user.mapping_employee_user.employee.position_history.position,warehouse'], request()->all())));
       return view('content.document-history.export', compact('response'));
     }
 

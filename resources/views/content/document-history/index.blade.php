@@ -3,9 +3,11 @@
 @section('title', 'Document History')
 
 @section('vendor-style')
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
 @endsection
 
 @section('vendor-script')
+<script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
 @endsection
 
 @section('page-style')
@@ -25,29 +27,36 @@
             <div>
               <h5>
                   Document History
+                  <a href="{{ route('document-history.index') }}" data-bs-toggle="tooltip" title="Refresh"><i class="fa-solid fa-arrows-rotate"></i></a>
               </h5>
+              <div>
+                <div class="input-group">
+                  <a class="btn btn-secondary" href="{{ route('document-history.export', request()->all()) }}" target="_blank">Excel</a>
+                  <a class="btn btn-secondary" href="{{ route('document-history.print',request()->all()) }}" target="_blank">PDF</a>
+                  <a class="btn btn-secondary" href="{{ route('document-history.word',request()->all()) }}" target="_blank">Word</a>
+                </div>
+              </div>
             </div>
             <div>
-              <label class="form-label">Export</label>
-              <div class="input-group">
-                <a class="btn btn-secondary" href="{{ route('document-history.export') }}" target="_blank">Excel</a>
-                <a class="btn btn-secondary" href="{{ route('document-history.print') }}" target="_blank">PDF</a>
-                <a class="btn btn-secondary" href="{{ route('document-history.word') }}" target="_blank">Word</a>
-              </div>
+              <form>
+                <div class="input-group">
+                  <input type="text" class="form-control" name="q" placeholder="Search" value="{{ request('q')}}">
+                  <button class="btn btn-outline-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                </form>
             </div>
         </div>
         <div class="card-body table-responsive">
           <table class="table table-bordered">
             <thead>
-              <tr>
-                <th><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
-                <th><a class="th-link" href="#" data-sort="">No. Invoice</a></th>
-                <th><a class="th-link" href="#" data-sort="">Name</a></th>
-                <th><a class="th-link" href="#" data-sort="">Unit</a></th>
-                <th><a class="th-link" href="#" data-sort="">Item Name</a></th>
-                <th><a class="th-link" href="#" data-sort="">Total Item</a></th>
-                <th><a class="th-link" href="#" data-sort="">Description</a></th>
-                <th><a class="th-link" href="#" data-sort="">Note</a></th>
+              <tr class="text-center">
+                <th class="align-middle"><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
+                <th class="align-middle"><a class="th-link">No. Invoice</a></th>
+                <th class="align-middle"><a class="th-link">Name</a></th>
+                <th class="align-middle"><a class="th-link">Unit</a></th>
+                <th class="align-middle"><a class="th-link">Item Name</a></th>
+                <th class="align-middle"><a class="th-link">Total Item</a></th>
+                <th class="align-middle"><a class="th-link">Description</a></th>
               </tr>
             </thead>
             <tbody>
@@ -58,9 +67,8 @@
                 <td>{{ $item->invoice->user->name ?? '' }}</td>
                 <td>{{ $item->invoice->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}</td>
                 <td>{{ $item->warehouse->product_name ?? '' }}</td>
-                <td>{{ $item->quantity }}</td>
+                <td class="text-center">{{ $item->quantity }}</td>
                 <td>{{ $item->invoice->reason ?? '' }}</td>
-                <td></td>
               </tr>
               @endforeach
             </tbody>
