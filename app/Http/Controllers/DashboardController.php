@@ -8,10 +8,6 @@ use Illuminate\Support\Facades\Http;
 
 class DashboardController extends Controller
 {
-    function __construct()
-    {
-        $this->middleware('user_permission:logistic', ['only' => ['index']]);
-    }
     public function index()
     {
         $logistik = json_decode(http_request('get', '/warehouse/total', request()->all()));

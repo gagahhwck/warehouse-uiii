@@ -12,6 +12,11 @@
 @endsection
 
 @section('page-script')
+<script>
+  $(document).ready(function(){
+    sort_table();
+  })
+</script>
 @endsection
 
 @section('content')
@@ -35,14 +40,14 @@
           <table class="table table-bordered">
             <thead>
               <tr>
-                <th>Checkout Date</th>
-                <th>No. Invoice</th>
-                <th>Name</th>
-                <th>Unit</th>
-                <th>Item Name</th>
-                <th>Total Item</th>
-                <th>Description</th>
-                <th>Note</th>
+                <th><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
+                <th><a class="th-link" href="#" data-sort="">No. Invoice</a></th>
+                <th><a class="th-link" href="#" data-sort="">Name</a></th>
+                <th><a class="th-link" href="#" data-sort="">Unit</a></th>
+                <th><a class="th-link" href="#" data-sort="">Item Name</a></th>
+                <th><a class="th-link" href="#" data-sort="">Total Item</a></th>
+                <th><a class="th-link" href="#" data-sort="">Description</a></th>
+                <th><a class="th-link" href="#" data-sort="">Note</a></th>
               </tr>
             </thead>
             <tbody>
@@ -60,6 +65,9 @@
               @endforeach
             </tbody>
           </table>
+          <div class="card-footer">
+            @include('_partials.pagination', ['paginator' => $response])
+          </div>
         </div>
     </div>
 
