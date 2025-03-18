@@ -27,7 +27,7 @@ class SAMLController extends Controller
       session(['token' => $response->json()['token']], $response->json()['expires_in']);
       $response = json_decode(http_request('get', '/profile'));
       session(['user' => $response->data]);
-      if (hasRole('Admin Logistic|Super Admin')) {
+      if (!hasRole('Admin Logistic') || !hasRole('Super Admin')) {
         http_request('post', '/logout');
         session()->flush();
         return redirect('/')->with('error', 'You not Authorizate');
