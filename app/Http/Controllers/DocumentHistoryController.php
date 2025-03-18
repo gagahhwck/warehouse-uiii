@@ -17,7 +17,6 @@ class DocumentHistoryController extends Controller
     private function getInvoiceDetail()
     {
       ini_set('memory_limit', '-1');
-
       $response = json_decode(http_request('get', '/invoice-detail', array_merge(['include' => 'invoice.user.mapping_employee_user.employee.position_history.position,warehouse'],request()->all())));
       return $response;
     }
