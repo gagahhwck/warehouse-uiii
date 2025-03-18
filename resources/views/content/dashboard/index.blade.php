@@ -27,7 +27,7 @@
         <div class="card-body">
             <div class="row align-items-end">
             <div class="col-6">
-                <h4 class="display-6 text-primary mb-2 pt-4 pb-1">{{ $logistik ? $logistik->TotalInvoices .' Invoices' : '' }}</h4>
+                <h5 class="display-6 text-primary mb-2 pt-4 pb-1">{{ $logistik ? $logistik->TotalInvoices .' Invoices' : '' }}</h5>
             </div>
             <div class="col-6">
                 <img
