@@ -131,7 +131,7 @@
                     </div>
                     <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
-                        <p class="mb-0 lh-1">Total Revenue</p>
+                        <p class="mb-0 lh-1">Total Non Active Products</p>
                     </div>
                     <div class="item-progress">0</div>
                     </div>
