@@ -13,9 +13,8 @@ class WarehouseController extends Controller
    */
   public function index()
   {
-    $response = json_decode(http_request('get', '/warehouse', array_merge([
-      'include' => 'category,type,units,quartal,year'
-    ], request()->all())));
+    $response = json_decode(http_request('get', '/warehouse', array_merge(['include' => 'units,stocks'], request()->all())));
+    dd($response);
     return view('content.warehouse.index', compact('response'));
   }
 

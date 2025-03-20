@@ -84,19 +84,22 @@
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
+                            <th>No Inventory</th>
                             <th>Nama Barang</th>
                             <th>Kategori Barang</th>
                             <th>Stok</th>
                             <th>Satuan</th>
-                            <th>Quartal</th>
-                            <th>Tahun</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($response->data as $item)
-                            <tr>
+                        <tr>
+                          <td>{{ $item->no_inventory }}</td>
+                          <td></td>
+                        </tr>
+                            {{-- <tr>
                                 <td>{{ $item->product_name }}</td>
                                 <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
                                 <td>{{ $item->quantity }}</td>
@@ -117,7 +120,7 @@
                                     </button>
                                     @endpermission
                                 </td>
-                            </tr>
+                            </tr> --}}
                         @empty
                             <tr>
                                 <td colspan="10" class="text-center">Data Not Found</td>
