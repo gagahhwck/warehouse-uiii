@@ -106,24 +106,14 @@
                         @forelse ($response->data as $item)
                             <tr>
                                 <td>{{ ($response->current_page - 1) * $response->per_page + $loop->index + 1 }}</td>
-                                <td><img class="img-fluid" src="{{ minio_url($item->image) }}" alt="{{ $item->image }}"
-                                        style="max-width: 500px"></td>
+                                <td><img class="img-fluid" src="{{ minio_url($item->image) }}" alt="{{ $item->image }}" style="max-width: 500px"></td>
                                 <td>
-                                    {{-- <button
-                                    type="button" class="btn edit"
-                                    data-id="{{ $item->id }}"
-                                    data-link="{{ $item->link }}"
-                                    data-image="{{ $item->image }}"
-                                    data-status="{{ $item->active }}"
-                                    data-bs-toggle="modal" data-bs-target="#bannerModal">
-                                    <i class="text-warning fas fa-pen"></i>
-                                </button> --}}
-                                    @permission('content-warehouse-delete')
-                                        <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                            data-url="{{ api_url('/content-warehouse/' . $item->id) }}">
-                                            <i class="text-danger fas fa-trash"></i>
-                                        </button>
-                                    @endpermission
+                                  @permission('content-warehouse-delete')
+                                      <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                          data-url="{{ api_url('/content-warehouse/' . $item->id) }}">
+                                          <i class="text-danger fas fa-trash"></i>
+                                      </button>
+                                  @endpermission
                                 </td>
                             </tr>
                         @empty
