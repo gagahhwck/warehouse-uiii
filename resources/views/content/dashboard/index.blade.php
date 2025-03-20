@@ -133,7 +133,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Non Active Products</p>
                     </div>
-                    <div class="item-progress">0</div>
+                    <div class="item-progress">{{ $total->totalInactiveProduct }}</div>
                     </div>
                 </li>
                 <li class="d-flex">
