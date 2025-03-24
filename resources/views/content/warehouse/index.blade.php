@@ -84,22 +84,21 @@
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
+                            <th>No Inventory</th>
                             <th>Nama Barang</th>
                             <th>Kategori Barang</th>
                             <th>Stok</th>
                             <th>Satuan</th>
-                            <th>Quartal</th>
-                            <th>Tahun</th>
                             <th>Status</th>
-                            {{-- <th>HPS</th>
-                            <th>HPS Total</th>
-                            <th>Profit 10%</th>
-                            <th>HPS + Profit</th> --}}
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($response->data as $item)
+                        <tr>
+                          <td>{{ $item->no_inventory }}</td>
+                          <td></td>
+                        </tr>
                             <tr>
                                 <td>{{ $item->product_name }}</td>
                                 <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
@@ -108,10 +107,6 @@
                                 <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
                                 <td>{{ isset($item->year) ? $item->year->year_name : '' }}</td>
                                 <td>{!! $item->status_display !!}</td>
-                                {{-- <td>@IDR($item->hps)</td>
-                            <td>@IDR($item->hps_total)</td>
-                            <td>@IDR($item->profit)</td>
-                            <td>@IDR($item->hps_profit)</td> --}}
                                 <td>
                                     @permission('logistic-edit')
                                         <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">

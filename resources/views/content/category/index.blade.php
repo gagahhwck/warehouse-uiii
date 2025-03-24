@@ -73,12 +73,10 @@
                             <button class="btn btn-outline-secondary" type="submit">
                                 <i class="fas fa-search"></i>
                             </button>
-                            @permission('kategori-barang-create')
                             <button
                                 type="button" class="btn btn-primary" id="detail-create" data-bs-toggle="modal" data-bs-target="#detailModal">
                                 <i class="fas fa-plus"></i>
                             </button>
-                            @endpermission
                         </div>
                     </div>
                 </form>
@@ -100,7 +98,6 @@
                             <td>{{ $item->category_code }}</td>
                             <td>{{ $item->category_name }}</td>
                             <td>
-                                @permission('kategori-barang-edit')
                                 <button
                                     type="button" class="btn edit"
                                     data-id="{{ $item->category_code }}"
@@ -109,13 +106,10 @@
                                     data-bs-toggle="modal" data-bs-target="#detailModal">
                                     <i class="text-warning fas fa-pen"></i>
                                 </button>
-                                @endpermission
-                                @permission('kategori-barang-delete')
-                                    <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                        data-url="{{ route('category.destroy', $item->category_code) }}">
-                                        <i class="text-danger fas fa-trash"></i>
-                                    </button>
-                                @endpermission
+                                {{-- <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                    data-url="{{ route('category.destroy', $item->category_code) }}">
+                                    <i class="text-danger fas fa-trash"></i>
+                                </button> --}}
                             </td>
                         </tr>
                         @empty

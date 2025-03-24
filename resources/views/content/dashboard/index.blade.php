@@ -21,16 +21,13 @@
     <div class="col-lg-4 col-md-6 col-12 mb-4">
         <div class="card h-100">
         <div class="card-header">
-            <h3 class="card-title mb-2">Congratulations John!</h3>
-            <span class="d-block mb-4 text-nowrap">Best seller of the month</span>
+            <h3 class="card-title mb-2">{{ $logistik ? 'Congratulations '. $logistik->user->name : 'No Best Buyer Yet!' }}</h3>
+            <span class="d-block mb-4 text-nowrap">{{ $logistik ? 'Best buyer of the month' : 'No Buyer checkout this month' }}</span>
         </div>
         <div class="card-body">
             <div class="row align-items-end">
             <div class="col-6">
-                <h1 class="display-6 text-primary mb-2 pt-4 pb-1">$89k</h1>
-                <small class="d-block mb-3">You have done 57.6% <br />more sales today.</small>
-
-                <a href="javascript:;" class="btn btn-sm btn-primary">View sales</a>
+                <h3 class="text-primary mb-2 pt-4 pb-1">{{ $logistik ? $logistik->TotalInvoices .' Invoices' : '' }}</h3>
             </div>
             <div class="col-6">
                 <img
@@ -105,29 +102,25 @@
                 <li class="d-flex mb-4">
                     <div class="avatar avatar-sm flex-shrink-0 me-3">
                     <span class="avatar-initial rounded-circle bg-label-primary"
-                        ><i class="bx bx-cube"></i
-                    ></span>
+                        ><i class="bx bx-cube"></i></span>
                     </div>
                     <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Products</p>
-                        {{-- <small class="text-muted">2k New Products</small> --}}
                     </div>
-                    {{-- <div class="item-progress">@TOTAL($logistik)</div> --}}
+                    <div class="item-progress">{{ $total->totalProduct }}</div>
                     </div>
                 </li>
                 <li class="d-flex mb-4">
                     <div class="avatar avatar-sm flex-shrink-0 me-3">
                     <span class="avatar-initial rounded-circle bg-label-info"
-                        ><i class="bx bx-pie-chart-alt"></i
-                    ></span>
+                    ><i class="bx bx-cube"></i></span>
                     </div>
                     <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
-                        <p class="mb-0 lh-1">Total Sales</p>
-                        <small class="text-muted">39k New Sales</small>
+                        <p class="mb-0 lh-1">Total Active Products</p>
                     </div>
-                    <div class="item-progress">26M</div>
+                    <div class="item-progress">{{ $total->totalActiveProduct }}</div>
                     </div>
                 </li>
                 <li class="d-flex mb-4">
@@ -138,10 +131,9 @@
                     </div>
                     <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
-                        <p class="mb-0 lh-1">Total Revenue</p>
-                        <small class="text-muted">43k New Revenue</small>
+                        <p class="mb-0 lh-1">Total Non Active Products</p>
                     </div>
-                    <div class="item-progress">15M</div>
+                    <div class="item-progress">{{ $total->totalInactiveProduct }}</div>
                     </div>
                 </li>
                 <li class="d-flex">
@@ -153,9 +145,8 @@
                     <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Cost</p>
-                        <small class="text-muted">Total Expenses</small>
                     </div>
-                    <div class="item-progress">2B</div>
+                    <div class="item-progress">{{ number_format($total->totalCost, 0, ',', '.') }} IDR</div>
                     </div>
                 </li>
                 </ul>

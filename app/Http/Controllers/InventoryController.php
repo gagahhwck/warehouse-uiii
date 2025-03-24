@@ -74,6 +74,7 @@ class InventoryController extends Controller
 
     public function import(Request $request)
     {
-        return Excel::import(new InventoryImport, $request->file('file'));
+      ini_set('memory_limit', '-1');
+      return Excel::import(new InventoryImport, $request->file('file'));
     }
 }

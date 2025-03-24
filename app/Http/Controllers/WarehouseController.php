@@ -13,9 +13,8 @@ class WarehouseController extends Controller
    */
   public function index()
   {
-    $response = json_decode(http_request('get', '/warehouse', array_merge([
-      'include' => 'category,type,units,quartal,year'
-    ], request()->all())));
+    $response = json_decode(http_request('get', '/warehouse', array_merge(['include' => 'units,stocks'], request()->all())));
+    dd($response);
     return view('content.warehouse.index', compact('response'));
   }
 
@@ -50,7 +49,8 @@ class WarehouseController extends Controller
    */
   public function show($id)
   {
-    //
+    $data = json_decode(http_request('get', '/warehouse/' . $id, request()->all()))->data;
+    return view('content.warehouse.card', compact('data'));
   }
 
   /**
@@ -59,10 +59,9 @@ class WarehouseController extends Controller
    * @param  int  $id
    * @return \Illuminate\Http\Response
    */
-  public function edit($product_code)
+  public function edit($id)
   {
-    $warehouse = json_decode(http_request('get', '/warehouse/' . $product_code, request()->all()))->data;
-    // dd($warehouse->images);
+    $warehouse = json_decode(http_request('get', '/warehouse/' . $id, request()->all()))->data;
     return view('content.warehouse.edit', compact('warehouse'));
   }
 

@@ -19,6 +19,7 @@ use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\SourceincomeController;
 use App\Http\Controllers\NewsWarehouseController;
 use App\Http\Controllers\WarehouseCodeController;
+use App\Http\Controllers\DocumentHistoryController;
 use App\Http\Controllers\ReportWarehouseController;
 
 /*
@@ -52,7 +53,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('item-detail', DetailitemController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('item-type', TypeitemController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('category', CategoryController::class)->except('create', 'show', 'edit', 'update');
-  Route::resource('warehouse', WarehouseController::class)->except('store', 'show', 'update');
+  Route::resource('warehouse', WarehouseController::class)->except('store', 'update');
   Route::resource('unit', UnitsController::class)->except('create', 'show', 'edit', 'update');
   Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
   Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
@@ -62,4 +63,8 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
   Route::get('/report-detail/{id}', [ReportWarehouseController::class, 'detail'])->name('report.detail');
+  Route::get('/document-history', [DocumentHistoryController::class, 'index'])->name('document-history.index');
+  Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
+  Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
+  Route::get('/document-history/word', [DocumentHistoryController::class, 'word'])->name('document-history.word');
 });

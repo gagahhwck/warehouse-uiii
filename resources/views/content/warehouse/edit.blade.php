@@ -191,13 +191,13 @@
                 <div class="row">
                   <div class="col">
                     <div class="mb-1">
-                        <label class="form-label">Nama Barang</label>
+                        <label class="form-label">Nama Barang <span style="color: red;">*</span></label></label>
                         <input type="text" class="form-control" id="product_name" name="product_name"
                             value="{{ $warehouse->product_name }}">
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label">Stock Barang</label>
+                        <label class="form-label">Stock Barang <span style="color: red;">*</span></label></label>
                         <div class="row">
                             <div class="col">
                                 <input type="number" class="form-control" id="quantity" name="quantity"
@@ -213,6 +213,16 @@
                             </div>
                         </div>
                         <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                      <label for="select2Basic" class="form-label">Harga Satuan</label>
+                      <input type="number" class="form-control" name="hps" id="hps" value="{{ $warehouse->hps }}">
+                      <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                      <label class="form-label">Tanggal Pembelian</label>
+                      <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date }}">
+                      <span class="invalid-feedback"></span>
                     </div>
                     @if ($warehouse->images)
                     <div class="card mb-3">
@@ -248,13 +258,24 @@
                       <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label">Detil Barang</label>
+                        <label class="form-label">Detail Barang</label>
                         <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
                     </div>
                   </div>
                   <div class="col">
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">kategori Barang</label>
+                      <label for="select2Basic" class="form-label">Kode FA</label>
+                      <select id="warehouse_code_id" name="warehouse_code_id" class="select2 form-select">
+                        @if ($warehouse->warehouse_code_id)
+                            <option value="{{ $warehouse->warehouse_code_id }}">
+                                {{ $warehouse->warehouse_code->code }} - {{ $warehouse->warehouse_code->name }}
+                            </option>
+                        @endif
+                      </select>
+                      <span class="invalid-feedback"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label for="select2Basic" class="form-label">kategori Barang <span style="color: red;">*</span></label></label>
                         <select id="category_code" name="category_code" class="select2 form-select">
                             @if ($warehouse->category_code)
                                 <option value="{{ $warehouse->category_code }}">
@@ -264,7 +285,7 @@
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Tipe Barang</label>
+                        <label for="select2Basic" class="form-label">Tipe Barang <span style="color: red;">*</span></label></label>
                         <select id="type_code" name="type_code" class="select2 form-select">
                             @if ($warehouse->type_code)
                                 <option value="{{ $warehouse->type_code }}">{{ $warehouse->type->type_name }}</option>
@@ -273,7 +294,7 @@
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Quartal</label>
+                        <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
                         <select id="quartal_code" name="quartal_code" class="select2 form-select">
                             @if ($warehouse->quartal_code)
                                 <option value="{{ $warehouse->quartal_code }}">{{ $warehouse->quartal->quartal_name }}
@@ -283,7 +304,7 @@
                         <span class="invalid-feedback"></span>
                     </div>
                     <div class="mb-1">
-                        <label for="select2Basic" class="form-label">Tahun</label>
+                        <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
                         <select id="year" name="year_code" class="select2 form-select">
                             @if ($warehouse->year_code)
                                 <option value="{{ $warehouse->year_code }}">{{ $warehouse->year->year_name }}
@@ -303,10 +324,15 @@
                     </div>
                   </div>
                 </div>
-                <div class="card-footer text-end">
+                <div class="mt-4 d-flex justify-content-lg-between">
+                  <div>
+                    <a class="btn btn-secondary" href="{{ route('warehouse.show', $warehouse->id) }}">Kartu Barang</a>
+                  </div>
+                  <div>
                     <button class="btn btn-warning" type="submit">Update</button>
                     <a class="btn btn-outline-dark" href="{{ url()->previous() }}">Back</a>
-                </div>
+                  </div>
+              </div>
             </form>
         </div>
     </div>
