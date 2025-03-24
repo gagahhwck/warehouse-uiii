@@ -99,7 +99,7 @@
                           <td>{{ $item->no_inventory }}</td>
                           <td></td>
                         </tr>
-                            {{-- <tr>
+                            <tr>
                                 <td>{{ $item->product_name }}</td>
                                 <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
                                 <td>{{ $item->quantity }}</td>
@@ -120,7 +120,7 @@
                                     </button>
                                     @endpermission
                                 </td>
-                            </tr> --}}
+                            </tr>
                         @empty
                             <tr>
                                 <td colspan="10" class="text-center">Data Not Found</td>
