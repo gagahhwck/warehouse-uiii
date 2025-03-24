@@ -108,7 +108,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Products</p>
                     </div>
-                    <div class="item-progress">{{ $total->totalProduct }}</div>
+                    <div class="item-progress">{{ $total->totalProduct ?? 0 }}</div>
                     </div>
                 </li>
                 <li class="d-flex mb-4">
@@ -120,7 +120,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Active Products</p>
                     </div>
-                    <div class="item-progress">{{ $total->totalActiveProduct }}</div>
+                    <div class="item-progress">{{ $total->totalActiveProduct ?? 0 }}</div>
                     </div>
                 </li>
                 <li class="d-flex mb-4">
@@ -133,7 +133,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Non Active Products</p>
                     </div>
-                    <div class="item-progress">{{ $total->totalInactiveProduct }}</div>
+                    <div class="item-progress">{{ $total->totalInactiveProduct ?? 0 }}</div>
                     </div>
                 </li>
                 <li class="d-flex">
@@ -146,7 +146,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Cost</p>
                     </div>
-                    <div class="item-progress">{{ number_format($total->totalCost, 0, ',', '.') }} IDR</div>
+                    {{-- <div class="item-progress">{{ $total ? number_format($total->totalCost, 0, ',', '.') : '' }}</div> --}}0
                     </div>
                 </li>
                 </ul>
