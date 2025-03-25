@@ -62,9 +62,10 @@ class OrderController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($invoice_number)
     {
-        //
+        $data = json_decode(http_request('get', '/order/' . $invoice_number))->data;
+        return view('content.order.edit', compact('data'));
     }
 
     /**
