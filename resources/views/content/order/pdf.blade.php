@@ -185,7 +185,7 @@
 			/** RTL **/
 			.invoice-box.rtl {
 				direction: rtl;
-				font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+				font-family: "Halyard Text";
 			}
 
 			.invoice-box.rtl table {
