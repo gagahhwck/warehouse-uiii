@@ -243,7 +243,7 @@
               </div>
               <div>
                 <div class="input-group">
-                  <button type="button" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i></button>
+                  <a href="{{ route('order.pdf', $data->invoice_number) }}" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i></a>
                   <a class="btn btn-secondary" href="{{ route('order.index') }}">Back</a>
                 </div>
               </div>

@@ -112,7 +112,6 @@ class OrderController extends Controller
 
     public function decline(Request $request, $id)
     {
-      dd($request);
       $response = http_request('post', '/decline/' . $id, $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
