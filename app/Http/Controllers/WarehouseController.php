@@ -14,7 +14,6 @@ class WarehouseController extends Controller
   public function index()
   {
     $response = json_decode(http_request('get', '/warehouse', array_merge(['include' => 'units,stocks'], request()->all())));
-    dd($response);
     return view('content.warehouse.index', compact('response'));
   }
 
@@ -36,9 +35,7 @@ class WarehouseController extends Controller
    */
   public function store(Request $request)
   {
-    // $response = http_request('post', '/warehouse', $request->all(), ['image' => $request->image]);
-    // $result = json_decode($response->getBody());
-    // return response()->json($result, $response->status());
+    //
   }
 
   /**

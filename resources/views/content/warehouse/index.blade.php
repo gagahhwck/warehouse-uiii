@@ -15,13 +15,6 @@
 @endsection
 
 @section('page-style')
-    <style>
-        .pdf-body {
-            background-image: url('/assets/img/loading.gif');
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-    </style>
 @endsection
 
 @section('page-script')
@@ -84,48 +77,43 @@
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
-                            <th>No Inventory</th>
-                            <th>Nama Barang</th>
-                            <th>Kategori Barang</th>
-                            <th>Stok</th>
-                            <th>Satuan</th>
-                            <th>Status</th>
-                            <th>Action</th>
+                          <th>No Inventory</th>
+                          <th>Nama Barang</th>
+                          <th>Kategori Barang</th>
+                          <th>Stok</th>
+                          <th>Satuan</th>
+                          <th>Status</th>
+                          <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($response->data as $item)
+                      @forelse ($response->data as $item)
                         <tr>
-                          <td>{{ $item->no_inventory }}</td>
-                          <td></td>
+                          <td>{{ $item->no_inventory ?? 'Not Registered' }}</td>
+                          <td>{{ $item->product_name }}</td>
+                          <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
+                          <td>{{ $item->quantity }}</td>
+                          <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
+                          <td>{!! $item->status_display !!}</td>
+                          <td>
+                              @permission('logistic-edit')
+                                  <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">
+                                      <i class="text-secondary fa-solid fa-pen m-0"></i>
+                                  </a>
+                              @endpermission
+                              @permission('logistic-delete')
+                              <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                data-url="{{ route('warehouse.destroy', $item->id) }}">
+                                <i class="text-secondary fas fa-trash"></i>
+                              </button>
+                              @endpermission
+                          </td>
                         </tr>
-                            <tr>
-                                <td>{{ $item->product_name }}</td>
-                                <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
-                                <td>{{ $item->quantity }}</td>
-                                <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
-                                <td>{{ isset($item->quartal) ? $item->quartal->quartal_name : '' }}</td>
-                                <td>{{ isset($item->year) ? $item->year->year_name : '' }}</td>
-                                <td>{!! $item->status_display !!}</td>
-                                <td>
-                                    @permission('logistic-edit')
-                                        <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">
-                                            <i class="text-secondary fa-solid fa-pen m-0"></i>
-                                        </a>
-                                    @endpermission
-                                    @permission('logistic-delete')
-                                    <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                      data-url="{{ route('warehouse.destroy', $item->id) }}">
-                                      <i class="text-secondary fas fa-trash"></i>
-                                    </button>
-                                    @endpermission
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="10" class="text-center">Data Not Found</td>
-                            </tr>
-                        @endforelse
+                      @empty
+                        <tr>
+                            <td colspan="10" class="text-center">Data Not Found</td>
+                        </tr>
+                      @endforelse
                     </tbody>
                 </table>
             </div>
