@@ -12,25 +12,25 @@
 
         @font-face {
             font-family: "Halyard Text";
-            src: url({{ storage_path("fonts/halyard/HalyardText-Reg 2.otf") }}) format("truetype");
+            src: url({{ storage_path("fonts/HalyardText-Reg 2.otf") }}) format("truetype");
         }
 
 
         @font-face {
           font-family: "Halyard Text";
-          src: url({{ storage_path("fonts/halyard/HalyardText-Bd 2.otf") }}) format("truetype");
+          src: url({{ storage_path("fonts/HalyardText-Bd 2.otf") }}) format("truetype");
           font-weight: bold;
         }
 
         @font-face {
           font-family: "Halyard Text";
-          src: url({{ storage_path("fonts/halyard/HalyardText-It 2.otf") }}) format("truetype");
+          src: url({{ storage_path("fonts/HalyardText-It 2.otf") }}) format("truetype");
           font-style: italic, oblique;
         }
 
         @font-face {
           font-family: "Halyard Text";
-          src: url({{ storage_path("fonts/halyard/HalyardText-Bd-It 2.otf") }}) format("truetype");
+          src: url({{ storage_path("fonts/HalyardText-Bd-It 2.otf") }}) format("truetype");
           font-weight: bold;
           font-style: italic, oblique;
         }
