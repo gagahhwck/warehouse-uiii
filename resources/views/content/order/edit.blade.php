@@ -29,7 +29,7 @@
 <script>
   $(document).ready(function(){
     ajax_remove('.order_remove', (response) => location.reload());
-    ajax_submit('#logistic', (response) => location.reload());
+    ajax_submit('#logistic');
 
     $("#add-item").click(function () {
       console.log('add item');
@@ -132,7 +132,6 @@
             $("#next-order").prop("disabled", true); // Pastikan tombol disabled jika tidak ada next
         }
     }
-
   });
 </script>
 @endsection
@@ -202,7 +201,7 @@
 
         <hr class="mx-n4" />
 
-        <form class="source-item py-sm-3" action="{{ api_url('/order/') }}" method="POST" id="logistic">
+        <form class="source-item py-sm-3" action="{{ api_url('/order/'. $data->id .'/update') }}" method="POST" id="logistic">
           <div class="mb-3">
             @foreach ($data->detail as $item)
             <div class="mb-3 pt-0 pt-md-4">
@@ -221,7 +220,7 @@
                   </div>
                   <div class="col-md-2 col-12 mb-md-0 mb-3">
                     <p class="mb-2 repeater-title">Qty</p>
-                    <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" placeholder="1" min="1" max="50" />
+                    <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" />
                   </div>
                   <div class="col-md-1 col-12 pe-0">
                     <p class="mb-2 repeater-title">Stock</p>
@@ -234,8 +233,8 @@
               </div>
             </div>
             @endforeach
-            <label class="form-label">Reason</label>
-            <textarea class="form-control" name="" id="" placeholder="Example: Barang Kopi saya hapus karena..."></textarea>
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="reason" placeholder="Example: Barang Kopi saya hapus karena...">{!! $data->reason !!}</textarea>
           </div>
           <div class="row">
             <div class="d-flex justify-content-between col-12">
