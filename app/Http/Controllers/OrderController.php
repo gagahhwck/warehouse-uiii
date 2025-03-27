@@ -94,7 +94,7 @@ class OrderController extends Controller
       return response()->json($response->json(), $response->status());
     }
 
-    public function pdf($invoice_number)
+    public function pdf($invoice_number) //revisi ikutin seperti slip gaji
     {
       $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
       $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
