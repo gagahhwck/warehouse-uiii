@@ -202,7 +202,7 @@
 
         <hr class="mx-n4" />
 
-        <form class="source-item py-sm-3" action="" method="POST" id="logistic">
+        <form class="source-item py-sm-3" action="{{ api_url('/order/') }}" method="POST" id="logistic">
           <div class="mb-3">
             @foreach ($data->detail as $item)
             <div class="mb-3 pt-0 pt-md-4">
@@ -240,7 +240,7 @@
           <div class="row">
             <div class="d-flex justify-content-between col-12">
               <div>
-                <button type="submit" class="btn btn-warning" id="update-cart">Update</button>
+                <button type="submit" class="btn btn-warning">Update</button>
               </div>
               <div>
                 <div class="input-group">
