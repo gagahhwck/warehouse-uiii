@@ -122,7 +122,7 @@
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.generate_code,
-                        text: item.name,
+                        text: item.name + ' - ' + item.generate_code,
                     }
                 })
             }));
@@ -202,10 +202,9 @@
 @section('content')
 <div class="card mb-3">
     <div class="card-body">
-        <form id="warehouse" action="{{ api_url('/warehouse') }}" method="post" enctype="multipart/form-data">
+        <form id="warehouse" action="{{ api_url('/warehouse/'.$warehouse->id) }}" method="post" enctype="multipart/form-data">
             @csrf
             @method('post')
-            <input type="hidden" name="id" value="{{ $warehouse->id }}">
             <div class="row">
               <div class="col">
                 <div class="mb-1">
@@ -233,8 +232,14 @@
                     <span class="invalid-feedback"></span>
                 </div>
                 <div class="mb-1">
-                  <label class="form-label">Detail Barang</label>
-                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
+                  <label for="select2Basic" class="form-label">Harga Satuan</label>
+                  <input type="number" class="form-control" name="hps">
+                  <span class="invalid-feedback"></span>
+                </div>
+                <div class="mb-1">
+                  <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
+                  <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date }}">
+                  <span class="invalid-feedback"></span>
                 </div>
                 <div class="mb-1">
                   <label class="form-label">Upload Gambar</label>
@@ -261,6 +266,10 @@
                   <p>No Image</p>
                   @endif
                 </div>
+                <div class="mb-1">
+                  <label class="form-label">Detail Barang</label>
+                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
+                </div>
               </div>
               <div class="col">
                 <div class="mb-2">
@@ -275,7 +284,7 @@
                   <label for="sourceIncomeWarehouse" class="form-label">Source Income <span class="text-danger">*</span></label>
                   <select class="form-select" name="source_id" id="sourceIncomeWarehouse">
                     @if ($warehouse->source_id)
-                    <option value="{{ $warehouse->source_id }}" selected>{{ $warehouse->source->sources_name }}</option>
+                    <option value="{{ $warehouse->source_id }}" selected>{{ $warehouse->source_income->sources_name }}</option>
                     @endif
                   </select>
                 </div>

@@ -78,7 +78,7 @@
                     <thead>
                         <tr>
                           <th>No Inventory</th>
-                          <th>Nama Barang</th>
+                          <th style="width:20%;">Nama Barang</th>
                           <th>Kategori Barang</th>
                           <th>Stok</th>
                           <th>Satuan</th>
@@ -91,9 +91,9 @@
                         <tr>
                           <td>{{ $item->no_inventory ?? 'Not Registered' }}</td>
                           <td>{{ $item->product_name }}</td>
-                          <td>{{ isset($item->category) ? $item->category->category_name : '' }}</td>
+                          <td>{{ isset($item->item_code) ? $item->item_code->name : '-' }}</td>
                           <td>{{ $item->quantity }}</td>
-                          <td>{{ isset($item->units) ? $item->units->unit_name : '' }}</td>
+                          <td>{{ isset($item->units) ? $item->units->unit_name : '-' }}</td>
                           <td>{!! $item->status_display !!}</td>
                           <td>
                               @permission('logistic-edit')
