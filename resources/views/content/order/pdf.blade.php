@@ -185,7 +185,7 @@
 			/** RTL **/
 			.invoice-box.rtl {
 				direction: rtl;
-				font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+				font-family: "Halyard Text";
 			}
 
 			.invoice-box.rtl table {
@@ -250,7 +250,7 @@
 				@foreach ($response[0]->detail as $item)
                 <tr class="item">
                     <td><b>{{ $item->warehouse->product_name }} </b><br /> <small>{{ $item->warehouse->product_detail }}</small></td>
-                    <td style="text-align: center">{{ $item->warehouse->category->category_name }}</td>
+                    <td style="text-align: center">{{ $item->warehouse->item_code->name ?? '-' }}</td>
                     <td style="text-align: center">{{ $item->quantity }} {{ $item->warehouse->units->unit_name ?? '-'}}</td>
                 </tr>
                 @endforeach

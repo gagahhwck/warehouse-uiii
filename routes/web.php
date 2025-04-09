@@ -58,7 +58,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('quartal', QuartalController::class)->except('create', 'show', 'edit', 'update');
   Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
   Route::post('/order/{id}', [OrderController::class, 'approved'])->name('approved');
-  Route::resource('order', OrderController::class)->except('create', 'store', 'edit');
+  Route::resource('order', OrderController::class)->except('create', 'store');
   Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');

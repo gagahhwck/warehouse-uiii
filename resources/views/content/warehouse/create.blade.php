@@ -23,22 +23,25 @@
                 }
             });
 
-            $('#generate').click(function() {
-                $('#product_code').val('UIII' + ($('#category_code').val() == null ? '' : $(
-                    '#category_code').val()) + ($('#quartal_code').val() == null ? '' : $(
-                    '#quartal_code').val()) + ($('#type_code').val() == null ? '' : $('#type_code')
-                    .val()) + $("#acquisition_date").val().substring(2, 4));
-            });
-
-            // kategori barang
-            $('#category_code').select2(data_select2({
-                placeholder: 'Pilih Kategori Barang',
-                url: apiUrl + '/category',
+            $('#categoryWarehouse').select2(data_select2({
+                placeholder: 'Select',
+                url: apiUrl + '/code-item?sub_category=1',
                 callback: (response) => response.data.map(function(item) {
                     return {
-                        id: item.category_code,
-                        text: item.category_name,
+                        id: item.generate_code,
+                        text: item.name + ' - ' + item.generate_code,
                     }
+                })
+            }));
+
+            $('#sourceIncomeWarehouse').select2(data_select2({
+              placeholder: 'Select',
+              url: apiUrl + '/sourceincome',
+              callback: (response) => response.data.map(function(item) {
+                  return {
+                      id: item.id,
+                      text: item.sources_name,
+                  }
                 })
             }));
 
@@ -172,16 +175,13 @@
                           <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                          <label class="form-label">Tanggal Pembelian</label>
+                          <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
                           <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
                           <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
                             <label class="form-label">Upload Gambar</label>
-                            <input class="form-control" type="file" name="attachments[0][file][]" id="image"
-                                accept="image/jpeg, image/png, image/jpg" multiple>
-                              <input type="hidden" name="attachments[0][name]" value="image">
-                              <input type="hidden" name="attachments[0][path]" value="/logistic/item">
+                            <input class="form-control" type="file" name="image[]" id="imageWarehouse" multiple>
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
@@ -190,49 +190,32 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="mb-1">
-                          <label for="select2Basic" class="form-label">Kode FA</label>
-                          <select id="warehouse_code_id" name="warehouse_code_id" class="select2 form-select">
+                      <div class="mb-2">
+                        <label for="categoryWarehouse" class="form-label">Category <span class="text-danger">*</span></label>
+                        <select class="form-select" name="item_code" id="categoryWarehouse"></select>
+                      </div>
+                      <div class="mb-2">
+                        <label for="sourceIncomeWarehouse" class="form-label">Source Income <span class="text-danger">*</span></label>
+                        <select class="form-select" name="source_id" id="sourceIncomeWarehouse"></select>
+                      </div>
+                      <div class="mb-1">
+                          <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
+                          <select id="quartal_code" name="quartal_code" class="select2 form-select"></select>
+                          <span class="invalid-feedback"></span>
+                      </div>
+                      <div class="mb-1">
+                          <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
+                          <select id="year" name="year_code" class="select2 form-select"></select>
+                          <span class="invalid-feedback"></span>
+                      </div>
+                      <div class="mb-1">
+                          <label class="form-label">Status <span style="color: red;">*</span></label>
+                          <select class="form-control" name="status" id="status">
+                              <option value="0">Tidak Aktif</option>
+                              <option value="1">Aktif</option>
                           </select>
                           <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">kategori Barang <span
-                                    style="color: red;">*</span></label></label>
-                            <select id="category_code" name="category_code" class="select2 form-select">
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Tipe Barang <span
-                                    style="color: red;">*</span></label>
-                            <select id="type_code" name="type_code" class="select2 form-select">
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Quartal <span
-                                    style="color: red;">*</span></label>
-                            <select id="quartal_code" name="quartal_code" class="select2 form-select">
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label for="select2Basic" class="form-label">Tahun <span
-                                    style="color: red;">*</span></label>
-                            <select id="year" name="year_code" class="select2 form-select">
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Status <span style="color: red;">*</span></label>
-                            <select class="form-control" name="status" id="status">
-                                <option value="" selected>Select Status</option>
-                                <option value="0">Tidak Aktif</option>
-                                <option value="1">Aktif</option>
-                            </select>
-                            <span class="invalid-feedback"></span>
-                        </div>
+                      </div>
                     </div>
                 </div>
                 <div class="card-footer text-end">

@@ -18,106 +18,29 @@
 @endsection
 
 @section('page-script')
-    <script>
-        $(document).ready(function() {
-            ajax_submit('#logistic', function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            });
-
-            ajax_submit('#logistic-approved', function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            });
-
-            ajax_submit('#logistic-decline', function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            });
-
-            ajax_remove('.remove', (response) => location.reload());
-
-            $('.show').click(function() {
-                $('#logistic').attr('action', $(this).data('action'));
-                get_data($(this))
-            });
-        });
-        function get_data(element){
-          $.ajax({
-            url: $(element).data("url"),
-            type: 'get',
-            beforeSend: function() {
-                Swal.fire({
-                    title: 'Sabar !',
-                    html: 'Tunggu lagi ngambil data...',
-                    allowOutsideClick: false,
-                    allowEscapeKey: false,
-                    didOpen: () => {
-                        Swal.showLoading();
-                    },
-                });
-            },
-            success: function(response) {
-                Swal.close();
-                $('#orderModal').modal('show');
-                $('#invoice_number').html(response.data.invoice_number)
-                $('#tanggal_pesan').html(response.data.created_at_frmtd)
-                $('#status').html(response.data.status_display)
-                $('#user_name').html(response.data.user.name);
-                $('#nrp').html(response.data.user.mapping_employee_user ? response.data.user.mapping_employee_user.employment_status_history.employee_identify_number : '-');
-                $('#unit').html(response.data.user.mapping_employee_user ?  (response.data.user.mapping_employee_user.employee ? response.data.user.mapping_employee_user.employee.position_history.position.detail_name : '-') : '-');
-                $('#reason').val(response.data.reason);
-                let item ='';
-                $.each(response.data.detail,function (key,value) {
-                  item +=`<tr>`;
-                      item +=`<td class="text-nowrap">${value.warehouse.product_name}</td>`;
-                      item +=`<td class="text-nowrap">${value.warehouse.category.category_name}</td>`;
-                      item +=`<td class="text-nowrap">${value.warehouse.type.type_name}</td>`;
-                      item +=`<td class="text-nowrap"><input style="width:40px;" class="text-center" type="text" name="qty[${value.id}]" value="${value.quantity}" >/of ${value.warehouse.quantity}</td>`;
-                      item +=`<td class="text-nowrap">${value.warehouse.units ? value.warehouse.units.unit_name : '-'}</td>`;
-                      item +=`<td class="text-nowrap"><button class="btn decline_btn" data-id="${value.id}" ${response.data.status != 0 ? 'disabled' : ''} type="button" title="decline order"><i class=" text-danger fas fa-ban"></i></button></td>`;
-                  item += `</tr>`;
-                });
-                $('#items').html(item);
-                $('.decline_btn').on('click', function(){
-                  let button = $(this);
-                  $.ajax({
-                    url : apiUrl + "/order-decline/" + $(this).data('id'),
-                    type: 'DELETE',
-                    beforeSend: function() {
-                        Swal.fire({
-                            title: 'Please Wait !',
-                            html: 'Deleting...',
-                            allowOutsideClick: false,
-                            allowEscapeKey: false,
-                            didOpen: () => {
-                                Swal.showLoading();
-                            },
-                        });
-                    },
-                    success: function(response) {
-                        Swal.close();
-                        if (response.success) {
-                            toastr.success(response.message);
-                            get_data(element);
-                        } else {
-                            toastr.error(response.message);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        Swal.close();
-                        toastr.error(xhr.message);
-                    },
-                  });
-                });
-                $('#print').attr('href', baseUrl + '/order/' + response.data.invoice_number + '/pdf')
+<script>
+    $(document).ready(function() {
+        ajax_submit('#logistic', function(response) {
+            if (response.success) {
+                location.reload();
             }
-          });
-        }
-    </script>
+        });
+
+        ajax_submit('#logistic-approved', function(response) {
+            if (response.success) {
+                location.reload();
+            }
+        });
+
+        ajax_submit('#logistic-decline', function(response) {
+            if (response.success) {
+                location.reload();
+            }
+        });
+
+        ajax_remove('.remove', (response) => location.reload());
+    });
+</script>
 @endsection
 
 @section('content')
@@ -164,19 +87,9 @@
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
-                                <a class="btn show" href="#orderModal" data-action="{{ api_url('/order/'. $item->id .'/update') }}" data-url="{{ route('order.show', $item->invoice_number) }}" title="Show Invoice">
-                                        <i class="text-info fas fa-info-circle"></i>
+                                <a class="btn" href="{{ route('order.edit', $item->invoice_number) }}" title="Show Invoice">
+                                        <i class="text-warning fas fa-pen"></i>
                                 </a>
-                                @if ($item->status == 1)
-                                    @permission('order-edit')
-                                    <form class="d-inline" action="{{ route('order.update', $item->id) }}" method="post" id="logistic-approved">
-                                        @csrf
-                                        <button class="btn" type="submit" title="confirm status">
-                                            <i class="text-success far fa-check-circle"></i>
-                                        </button>
-                                    </form>
-                                    @endpermission
-                                @endif
                                 <button type="button" class="btn remove" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
                                   <i class="text-danger fas fa-trash"></i>
                                 </button>

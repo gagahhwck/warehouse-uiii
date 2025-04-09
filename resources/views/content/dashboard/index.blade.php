@@ -15,6 +15,7 @@
 @endsection
 
 @section('content')
+<h3 class="card-title">Welcome to {{ config('variables.templateDescription') }}</h3>
 @permission('logistic')
 <div class="row">
     <!-- Gamification Card -->
@@ -146,7 +147,7 @@
                     <div class="me-2">
                         <p class="mb-0 lh-1">Total Cost</p>
                     </div>
-                    {{-- <div class="item-progress">{{ $total ? number_format($total->totalCost, 0, ',', '.') : '' }}</div> --}}0
+                    <div class="item-progress">0</div>
                     </div>
                 </li>
                 </ul>

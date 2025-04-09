@@ -24,7 +24,7 @@
 <div class="card">
   <div class="card-header">
     <div class="input-group shadow-none">
-      <a class="btn btn-outline-secondary" href="">Return to edit</a>
+      <a class="btn btn-outline-secondary" href="{{ route('warehouse.edit', $data->id) }}">Return to edit</a>
       <a class="btn btn-secondary" href="{{ route('warehouse.index', $data->id) }}">Return to warehouse</a>
     </div>
   </div>
@@ -32,7 +32,7 @@
     <table class="table table-bordered table-striped">
       <thead>
         <tr>
-          <th colspan="11" class="text-center"> {{ 'KARTU STOK '.$data->category->category_name.' TAHUN '.$data->year->year_name }}</th>
+          <th colspan="11" class="text-center"> {{ 'KARTU STOK '.$data->item_code->name.' TAHUN '.$data->year->year_name }}</th>
         </tr>
         <tr>
           <th>Nama Barang</th>
@@ -71,13 +71,8 @@
           <td></td>
           <td></td>
           <td>{{ $data->quantity }}</td>
-          <td class="text-end">{{ $data->hps ?? 0 }}</td>
-          <td class="text-end">
-            @php
-            $total = $data->quantity * $data->hps;
-            echo $total;
-            @endphp
-          </td>
+          <td class="text-end"></td>
+          <td class="text-end"></td>
           <td></td>
         </tr>
         @foreach ($data->invoice_detail as $invoice_detail)
@@ -89,12 +84,7 @@
           <td>{{ $invoice_detail->quantity }}</td>
           <td class="text-end">0</td>
           <td class="text-end">0</td>
-          <td>
-            @php
-            $total = $data->quantity - $invoice_detail->quantity;
-            echo $total;
-            @endphp
-          </td>
+          <td></td>
           <td class="text-end">0</td>
           <td class="text-end">0</td>
           <td>{{ $invoice_detail->invoice->user->name ?? '' }}</td>

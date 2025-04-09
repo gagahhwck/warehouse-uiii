@@ -44,24 +44,9 @@
       "permission": "peripheral-list",
       "submenu" : [
         {
-          "name" : "Product Code",
-          "slug" : "warehouse-code.index",
-          "url" : "/warehouse-codes"
-        },
-        {
           "name" : "Banner",
           "slug" : "banner.index",
           "url" : "/banner"
-        },
-        {
-          "name" : "Tipe Barang",
-          "slug" : "item-type.index",
-          "url" : "/item-type"
-        },
-        {
-          "name" : "Kategori Barang",
-          "slug" : "category.index",
-          "url" : "/category"
         }
       ]
     }

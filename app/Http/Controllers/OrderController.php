@@ -62,9 +62,10 @@ class OrderController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($invoice_number)
     {
-        //
+        $data = json_decode(http_request('get', '/order/' . $invoice_number))->data;
+        return view('content.order.edit', compact('data'));
     }
 
     /**
@@ -93,7 +94,7 @@ class OrderController extends Controller
       return response()->json($response->json(), $response->status());
     }
 
-    public function pdf($invoice_number)
+    public function pdf($invoice_number) //revisi ikutin seperti slip gaji
     {
       $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
       $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
@@ -111,7 +112,6 @@ class OrderController extends Controller
 
     public function decline(Request $request, $id)
     {
-      dd($request);
       $response = http_request('post', '/decline/' . $id, $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
