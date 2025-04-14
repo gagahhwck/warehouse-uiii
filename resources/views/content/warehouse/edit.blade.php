@@ -15,82 +15,19 @@
 @endsection
 
 @section('page-style')
-    <link rel="stylesheet" href="{{asset('assets/vendor/css/pages/ui-carousel.css')}}" />
-    <style>
-        .container-image {
-            position: relative;
-        }
-
-        .image {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .overlay {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 100%;
-            width: 100%;
-            opacity: 0;
-            transition: .5s ease;
-            background-color: #92000085;
-        }
-
-        .container-image:hover .overlay {
-            opacity: 1;
-        }
-
-        .text {
-            color: white;
-            font-size: 20px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            -webkit-transform: translate(-50%, -50%);
-            -ms-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-            text-align: center;
-        }
-
-        .swiper-slide {
-      position: relative;
-        }
-
-        .hover-button {
-            display: none;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: red;
-            border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            color: white;
-            font-size: 24px;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .swiper-slide:hover .hover-button {
-            display: flex;
-        }
-    </style>
-
 @endsection
 
 @section('page-script')
     <script>
         $(document).ready(function() {
             ajax_submit('#warehouse', (response) => location.reload());
+            ajax_submit('#warehouse-image', (response) => location.reload());
 
-            ajax_remove('.hover-button', (response) => location.reload());
+            ajax_remove('.remove-image', (response) => location.reload());
+
+            $('#add-image').click(function() {
+                $('#imageModal').modal('show');
+            });
 
             //qurtal barang
             $('#quartal_code').select2(data_select2({
@@ -202,7 +139,7 @@
 @section('content')
 <div class="card mb-3">
     <div class="card-body">
-        <form id="warehouse" action="{{ api_url('/warehouse/'.$warehouse->id) }}" method="post" enctype="multipart/form-data">
+        <form id="warehouse" action="{{ api_url('/warehouse/'.$warehouse->id) }}" method="post">
             @csrf
             @method('post')
             <div class="row">
@@ -242,29 +179,8 @@
                   <span class="invalid-feedback"></span>
                 </div>
                 <div class="mb-2">
-                  <label class="form-label">Upload Gambar</label>
-                  <input class="form-control" type="file" name="images[]" id="imageWarehouse" multiple>
-                  <span class="invalid-feedback"></span>
-                </div>
-                <div class="mb-2">
-                  <label class="form-label">Images</label>
-                  @if ($warehouse->images)
-                  <div class="swiper-container" id="swiper-3d-coverflow-effect" style="background-color: white;">
-                    <div class="swiper-wrapper">
-                        @foreach ($warehouse->images as $image)
-                        <div class="swiper-slide" style="background-color: white; position: relative;">
-                          <img src="{{ minio_url($image->name) }}" alt="{{ $image->name }}" style="width: 100%; height: auto;">
-                          <button class="hover-button" data-url="{{ api_url('/warehouse-image/'.$image->id) }}" type="button">
-                              <i class="fas fa-times"></i>
-                          </button>
-                        </div>
-                        @endforeach
-                      </div>
-                    <div class="swiper-pagination"></div>
-                  </div>
-                  @else
-                  <p>No Image</p>
-                  @endif
+                  <label class="form-label">Detail Barang</label>
+                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
                 </div>
               </div>
               <div class="col">
@@ -313,10 +229,6 @@
                     </select>
                     <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-2">
-                  <label class="form-label">Detail Barang</label>
-                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
-                </div>
               </div>
             </div>
             <div class="mt-4 d-flex justify-content-lg-between">
@@ -332,11 +244,47 @@
         <div>
           <ul class="nav nav-tabs tabs-line" role="tablist">
             <li class="nav-item">
-                <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#history-asset">Stock History</button>
+              <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#image-warehouse">Images</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#stock-history">Stock History</button>
             </li>
           </ul>
           <div class="tab-content px-0">
-            <div class="tab-pane fade show active" id="history-asset" role="tabpanel">
+            <div class="tab-pane fade show active" id="image-warehouse" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-baseline">
+                <h5>Images</h5>
+                <button class="btn btn-primary" id="add-image"><i class="fas fa-plus"></i></button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                  <thead class="text-center">
+                    <tr>
+                      <th class="w-50">Image</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @forelse ($warehouse->images as $image)
+                    <tr class="text-center">
+                      <td><img class="w-25" src="{{ $image->name }}" alt="{{ $image->name }}"></td>
+                      <td>
+                        <button type="button" class="mb-1 btn btn-icon remove-image" title="Delete"
+                          data-url="{{ api_url('/warehouse-image/'. $image->id) }}">
+                          <i class="text-danger fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    @empty
+                    <tr>
+                      <td class="text-center" colspan="11">No Image Data</td>
+                    </tr>
+                    @endforelse
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="stock-history" role="tabpanel">
               <div class="d-flex justify-content-between align-items-baseline">
                 <h5>Stock History</h5>
                 <button class="btn btn-primary" id="add-stock"><i class="fas fa-plus"></i></button>
@@ -386,4 +334,31 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content bg-body">
+          <div class="modal-body">
+              <div class="text-center mb-2">
+                  <h3>Add Image</h3>
+              </div>
+              <form id="warehouse-image" action="{{ api_url('/warehouse-image') }}" method="post" enctype="multipart/form-data">
+                  @csrf
+                  @method('post')
+                  <input type="text" value="{{ $warehouse->id }}" name="id_warehouse" hidden>
+                  <div class="mb-1">
+                      <label class="form-label">Upload Image</label>
+                      <input class="form-control" type="file" name="name" id="name" accept="image/jpeg, image/png, image/jpg">
+                      <span class="invalid-feedback"></span>
+                  </div>
+                  <div class="text-end">
+                      <button class="btn btn-primary" id="button" type="submit">Save</button>
+                      <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
 @endsection
