@@ -88,9 +88,9 @@
 @section('page-script')
     <script>
         $(document).ready(function() {
-            ajax_submit('#warehouse', (response) => location.href = '{{ url()->previous() }}');
+            ajax_submit('#warehouse', (response) => location.reload());
 
-            ajax_remove('.remove-image', (response) => location.reload());
+            ajax_remove('.hover-button', (response) => location.reload());
 
             //qurtal barang
             $('#quartal_code').select2(data_select2({
@@ -118,7 +118,7 @@
 
             $('#categoryWarehouse').select2(data_select2({
                 placeholder: 'Select',
-                url: apiUrl + '/code-item?sub_category=1',
+                url: apiUrl + '/code-item?filters[class]=1',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.generate_code,
@@ -176,7 +176,7 @@
                         reader.onload = function(event) {
                             $(placeToInsertImagePreview).append(`
                                 <div class="col-lg-4 col-md-6">
-                                    <div class="mb-1">
+                                    <div class="mb-2">
                                         <img class="img-fluid" src="${event.target.result}"
                                             alt="">
                                     </div>
@@ -207,13 +207,13 @@
             @method('post')
             <div class="row">
               <div class="col">
-                <div class="mb-1">
+                <div class="mb-2">
                     <label class="form-label">Nama Barang <span style="color: red;">*</span></label></label>
                     <input type="text" class="form-control" id="product_name" name="product_name"
                         value="{{ $warehouse->product_name }}">
                     <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                     <label class="form-label">Stock Barang <span style="color: red;">*</span></label></label>
                     <div class="row">
                         <div class="col">
@@ -231,19 +231,19 @@
                     </div>
                     <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                   <label for="select2Basic" class="form-label">Harga Satuan</label>
                   <input type="number" class="form-control" name="hps">
                   <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                   <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
                   <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date }}">
                   <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                   <label class="form-label">Upload Gambar</label>
-                  <input class="form-control" type="file" name="image[]" id="imageWarehouse" multiple>
+                  <input class="form-control" type="file" name="images[]" id="imageWarehouse" multiple>
                   <span class="invalid-feedback"></span>
                 </div>
                 <div class="mb-2">
@@ -253,8 +253,8 @@
                     <div class="swiper-wrapper">
                         @foreach ($warehouse->images as $image)
                         <div class="swiper-slide" style="background-color: white; position: relative;">
-                          <img src="{{ $image->name }}" alt="Image" style="width: 100%; height: auto;">
-                          <button class="hover-button" data-image_id="{{ $image->id }}" type="button">
+                          <img src="{{ minio_url($image->name) }}" alt="{{ $image->name }}" style="width: 100%; height: auto;">
+                          <button class="hover-button" data-url="{{ api_url('/warehouse-image/'.$image->id) }}" type="button">
                               <i class="fas fa-times"></i>
                           </button>
                         </div>
@@ -265,10 +265,6 @@
                   @else
                   <p>No Image</p>
                   @endif
-                </div>
-                <div class="mb-1">
-                  <label class="form-label">Detail Barang</label>
-                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
                 </div>
               </div>
               <div class="col">
@@ -288,7 +284,7 @@
                     @endif
                   </select>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                     <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
                     <select id="quartal_code" name="quartal_code" class="select2 form-select">
                         @if ($warehouse->quartal_code)
@@ -298,7 +294,7 @@
                     </select>
                     <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                     <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
                     <select id="year" name="year_code" class="select2 form-select">
                         @if ($warehouse->year_code)
@@ -308,7 +304,7 @@
                     </select>
                     <span class="invalid-feedback"></span>
                 </div>
-                <div class="mb-1">
+                <div class="mb-2">
                     <label class="form-label">Status <span style="color: red;">*</span></label>
                     <select class="form-control" name="status" id="status">
                         <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>Tidak Aktif
@@ -316,6 +312,10 @@
                         <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>Aktif</option>
                     </select>
                     <span class="invalid-feedback"></span>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label">Detail Barang</label>
+                  <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
                 </div>
               </div>
             </div>
