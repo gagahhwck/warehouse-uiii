@@ -18,14 +18,28 @@
     <script>
         $(document).ready(function() {
             ajax_submit('#warehouse', function(response) {
+              console.log('id=' ,response);
                 if (response.success) {
-                    location.href = baseUrl + '/warehouse';
+                    Swal.fire({
+                      title: 'Success',
+                      text: 'Do you want to edit this item?',
+                      icon: 'success',
+                      showCancelButton: true,
+                      confirmButtonText: 'Yes',
+                      cancelButtonText: 'No'
+                    }).then((result) => {
+                      if (result.isConfirmed) {
+                      window.location.href = baseUrl + '/warehouse/' + response.data.id + '/edit';
+                      } else {
+                      window.location.href = baseUrl + '/warehouse';
+                      }
+                    });
                 }
             });
 
             $('#categoryWarehouse').select2(data_select2({
                 placeholder: 'Select',
-                url: apiUrl + '/code-item?sub_category=1',
+                url: apiUrl + '/code-item?filters[class]=1',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.generate_code,
@@ -178,11 +192,6 @@
                           <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
                           <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
                           <span class="invalid-feedback"></span>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label">Upload Gambar</label>
-                            <input class="form-control" type="file" name="image[]" id="imageWarehouse" multiple>
-                            <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
                             <label class="form-label">Detail Barang <span style="color: red;">*</span></label>
