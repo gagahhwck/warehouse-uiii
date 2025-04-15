@@ -290,7 +290,7 @@
             <div class="d-flex justify-content-between col-12">
               <div>
                 <button type="submit" class="btn btn-warning {{ $data->status == 0 ? '' : 'disabled' }}">Submit</button>
-                <button type="button" class="btn btn-danger order-decline {{ $data->status != 2 ? '' : 'disabled' }}" data-inv="{{ $data->invoice_number }}">Decline</button>
+                <button type="button" class="btn btn-danger order-decline {{ $data->status == 2 ? 'disabled' : '' }}" data-inv="{{ $data->invoice_number }}">Decline</button>
               </div>
               <div>
                 <div class="input-group">
