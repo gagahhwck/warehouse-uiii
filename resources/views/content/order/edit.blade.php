@@ -229,7 +229,6 @@
               </dt>
               <dd class="col-sm-6">
                 <div>
-                  {{-- <input type="text" class="form-control" disabled value="" /> --}}
                   {!! $data->status_display !!}
                 </div>
               </dd>
