@@ -29,7 +29,7 @@
 <script>
   $(document).ready(function(){
     ajax_remove('.order_remove', (response) => location.reload());
-    ajax_submit('#logistic');
+    ajax_submit('#logistic', (response) => location.reload());
 
     $("#add-item").click(function () {
       console.log('add item');
