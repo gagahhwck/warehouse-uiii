@@ -29,7 +29,80 @@
 <script>
   $(document).ready(function(){
     ajax_remove('.order_remove', (response) => location.reload());
-    ajax_submit('#logistic');
+    ajax_submit('#logistic', (response) => location.reload());
+    $('.order-decline').click(function(){
+      let invoice_number = $(this).data('inv');
+      Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, decline it!'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          $.ajax({
+            url: apiUrl + '/order-decline/' + invoice_number,
+            data: {
+              reason: $('#order-reason').val(),
+            },
+            type: 'POST',
+            success: function(response){
+              Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: response.message,
+                showConfirmButton: false,
+                timer: 1500
+              })
+              location.reload();
+            },
+            error: function(response){
+              $.each(JSON.parse(response.responseText).errors, function(key, value) {
+                $.each(value, function(i, e) {
+                    toastr.error(e);
+                    if (!$('#logistic').find("[name='" + i + "']").hasClass(
+                            'is-invalid')) {
+                        $('#logistic').find("[name='" + i + "']").addClass(
+                            'is-invalid');
+                        $('#logistic').find("[name='" + i + "']").siblings(
+                            '.invalid-feedback').html(e);
+                        if ($('#logistic').find("[name='" + i + "']").is(
+                                ':radio')) {
+                            $('#logistic').find("[name='" + i + "']").parent()
+                                .parent()
+                                .siblings(
+                                    '.invalid-feedback').html(e);
+                        }
+                        if ($('#logistic').find("[name='" + i + "']").is(
+                                ':checkbox')) {
+                            $('#logistic').find("[name='" + i + "']").parent()
+                                .parent()
+                                .siblings(
+                                    '.invalid-feedback').html(e);
+                        }
+                        if ($('#logistic').find("[name='" + i + "']").is(
+                                'select')) {
+                            $('#logistic').find("[name='" + i + "']").siblings(
+                                    '.select2')
+                                .children(
+                                    '.selection').children(
+                                    '.select2-selection').css(
+                                    'border-color', '#FF5370');
+                        }
+                        if (focus) {
+                            $('#logistic').find("[name='" + i + "']").focus();
+                            focus = false;
+                        }
+                    }
+                });
+            });
+            }
+          })
+        }
+      })
+    })
 
     $("#add-item").click(function () {
       console.log('add item');
@@ -56,25 +129,6 @@
     $(document).on("click", ".remove-item", function () {
         $(this).closest(".repeater-wrapper").remove();
     });
-
-    $('#statusInvoice').change(function(){
-      $.ajax({
-        url:  apiUrl + '/approved/' + $(this).data('inv'),
-        type: 'POST',
-        data: {
-          status: $(this).val()
-        },
-        success: function(response){
-          Swal.fire({
-            icon: 'success',
-            title: 'Success',
-            text: response.message,
-            showConfirmButton: false,
-            timer: 1500
-          })
-        },
-      })
-    })
 
     let currentInvoiceNumber = '{{ $data->invoice_number }}';
     let orders = [];
@@ -157,31 +211,25 @@
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
                 <span class="h4 text-capitalize mb-0 text-nowrap">Invoice #</span>
               </dt>
-              <dd class="col-sm-6 d-flex justify-content-md-end">
-                <div class="w-px-150">
+              <dd class="col-sm-6">
+                <div>
                   <input type="text" class="form-control" disabled value="{{ $data->invoice_number }}" id="invoiceId" />
                 </div>
               </dd>
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
                 <span class="fw-normal">Order Date:</span>
               </dt>
-              <dd class="col-sm-6 d-flex justify-content-md-end">
-                <div class="w-px-150">
+              <dd class="col-sm-6">
+                <div>
                   <input type="text" class="form-control" disabled value="{{ date('d M Y', strtotime($data->created_at)) }}" />
                 </div>
               </dd>
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
                 <span class="fw-normal">Status:</span>
               </dt>
-              <dd class="col-sm-6 d-flex justify-content-md-end">
-                <div class="w-px-150">
-                  <select class="form-select" name="status" id="statusInvoice" data-inv="{{ $data->invoice_number }}">
-                    <option value="0"></option>
-                    <option value="0" {{ $data->status == '0' ? 'selected' : '' }}>Waiting Confirm Admin</option>
-                    <option value="1" {{ $data->status == '1' ? 'selected' : '' }}>Waiting picup item</option>
-                    <option value="2" {{ $data->status == '2' ? 'selected' : '' }}>Finish</option>
-                    <option value="3" {{ $data->status == '3' ? 'selected' : '' }}>Decline</option>
-                  </select>
+              <dd class="col-sm-6">
+                <div>
+                  {!! $data->status_display !!}
                 </div>
               </dd>
             </dl>
@@ -220,7 +268,7 @@
                   </div>
                   <div class="col-md-2 col-12 mb-md-0 mb-3">
                     <p class="mb-2 repeater-title">Qty</p>
-                    <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" />
+                    <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ $data->status == 0 ? '' : 'readonly' }} />
                   </div>
                   <div class="col-md-1 col-12 pe-0">
                     <p class="mb-2 repeater-title">Stock</p>
@@ -234,12 +282,14 @@
             </div>
             @endforeach
             <label class="form-label">Description</label>
-            <textarea class="form-control" name="reason" placeholder="Example: Barang Kopi saya hapus karena...">{!! $data->reason !!}</textarea>
+            <textarea class="form-control" name="reason" id="order-reason" placeholder="Example: Barang Kopi saya hapus karena...">{!! $data->reason !!}</textarea>
+            <div class="is-invalid"></div>
           </div>
           <div class="row">
             <div class="d-flex justify-content-between col-12">
               <div>
-                <button type="submit" class="btn btn-warning">Update</button>
+                <button type="submit" class="btn btn-warning {{ $data->status == 0 ? '' : 'disabled' }}">Submit</button>
+                <button type="button" class="btn btn-danger order-decline {{ in_array($data->status, [2, 3]) ? 'disabled' : '' }}" data-inv="{{ $data->invoice_number }}">Decline</button>
               </div>
               <div>
                 <div class="input-group">
