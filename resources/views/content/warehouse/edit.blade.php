@@ -214,7 +214,7 @@
           </div>
           <div class="mb-2">
             <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
-            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ date('Y-m-d', strtotime($warehouse->acquisition_date ?? '')) }}">
+            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
