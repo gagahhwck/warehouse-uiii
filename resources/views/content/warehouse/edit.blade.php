@@ -14,6 +14,7 @@
     <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
     <script src="{{asset('assets/vendor/libs/swiper/swiper.js')}}"></script>
+    <script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
 @endsection
 
 @section('page-style')
@@ -51,7 +52,14 @@
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
         $(document).ready(function() {
-            ajax_submit('#warehouse', (response) => location.reload());
+            $.each($('.thousand'), function(i, e){
+              new Cleave(e, {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+              });
+            });
+
+            ajax_submit('#warehouse', (response) => location.href = baseUrl + '/warehouse');
             ajax_submit('#warehouse-image', (response) => location.reload());
 
             ajax_remove('.remove-image', (response) => location.reload());
@@ -201,7 +209,7 @@
           </div>
           <div class="mb-2">
             <label for="select2Basic" class="form-label">Harga Satuan</label>
-            <input type="number" class="form-control" name="hps">
+            <input type="text" class="form-control thousand" name="acquisition_value" value="{{ $warehouse->acquisition_value }}" id="acquisition_value" >
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">

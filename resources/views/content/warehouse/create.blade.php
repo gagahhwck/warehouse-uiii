@@ -12,11 +12,19 @@
     <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+    <script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
 @endsection
 
 @section('page-script')
     <script>
         $(document).ready(function() {
+          $.each($('.thousand'), function(i, e){
+            new Cleave(e, {
+              numeral: true,
+              numeralThousandsGroupStyle: 'thousand'
+            });
+          });
+
             ajax_submit('#warehouse', function(response) {
               console.log('id=' ,response);
                 if (response.success) {
@@ -185,7 +193,7 @@
                         </div>
                         <div class="mb-1">
                           <label for="select2Basic" class="form-label">Harga Satuan</label>
-                          <input type="number" class="form-control" name="hps">
+                          <input type="number" class="form-control thousand" name="acquisition_value">
                           <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
