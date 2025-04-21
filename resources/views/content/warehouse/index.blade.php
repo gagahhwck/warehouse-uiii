@@ -82,7 +82,6 @@
                           <th>Kategori Barang</th>
                           <th>Stok</th>
                           <th>Satuan</th>
-                          <th>Harga</th>
                           <th>Status</th>
                           <th>Action</th>
                         </tr>
@@ -94,7 +93,6 @@
                           <td>{{ $item->product_name }}</td>
                           <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
                           <td>{{ $item->quantity }}</td>
-                          <td>{{ number_format($item->acquisition_value, 0, ',', '.') }}</td>
                           <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
                           <td>{!! $item->status_display !!}</td>
                           <td>
