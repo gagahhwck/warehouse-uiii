@@ -196,10 +196,10 @@
   <div class="col-lg-12 col-12 mb-lg-0 mb-4">
     <div class="card invoice-preview-card">
       <div class="card-body">
-        <div class="d-flex justify-content-between">
+        {{-- <div class="d-flex justify-content-between">
           <button id="prev-order" class="btn btn-light shadow-none">< Previous</button>
           <button id="next-order" class="btn btn-light shadow-none">Next ></button>
-        </div>
+        </div> --}}
         <div class="row p-sm-3 p-0">
           <div class="col-md-6 mb-md-0 mb-4">
             <div class="d-flex svg-illustration mb-4 gap-2">
