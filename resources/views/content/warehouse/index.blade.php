@@ -94,8 +94,8 @@
                           <td>{{ $item->product_name }}</td>
                           <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
                           <td>{{ $item->quantity }}</td>
-                          <td>{{ $item->acquisition_value ? number_format($item->acquisition_value, 0, ',', '.') : '' }}</td>
                           <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
+                          <td>{{ $item->acquisition_value ? number_format($item->acquisition_value, 0, ',', '.') : '' }}</td>
                           <td>{!! $item->status_display !!}</td>
                           <td>
                               @permission('logistic-edit')
