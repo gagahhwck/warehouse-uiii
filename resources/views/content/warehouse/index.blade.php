@@ -82,6 +82,7 @@
                           <th>Kategori Barang</th>
                           <th>Stok</th>
                           <th>Satuan</th>
+                          <th>Harga</th>
                           <th>Status</th>
                           <th>Action</th>
                         </tr>
