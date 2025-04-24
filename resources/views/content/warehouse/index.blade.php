@@ -84,7 +84,6 @@
                           <th>Satuan</th>
                           <th>Harga</th>
                           <th>Status</th>
-                          <th>Created At</th>
                           <th>Action</th>
                         </tr>
                     </thead>
@@ -98,7 +97,6 @@
                           <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
                           <td class="text-end">{{ $item->acquisition_value ?  : '0' }}</td>
                           <td>{!! $item->status_display !!}</td>
-                          <td>{{ date('d M Y', strtotime($item->created_at))}}</td>
                           <td>
                               @permission('logistic-edit')
                                   <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">
