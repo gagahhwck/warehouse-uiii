@@ -6,7 +6,7 @@
           <option value="25" @if($paginator->per_page == 25) selected @endif>25</option>
           <option value="50" @if($paginator->per_page == 50) selected @endif>50</option>
           <option value="100" @if($paginator->per_page == 100) selected @endif>100</option>
-          <option value="all" @if(request('get_all') == 'true') selected @endif>All</option>
+          {{-- <option value="all" @if(request('get_all') == 'true') selected @endif>All</option> --}}
       </select>
   </div>
   <div class="my-2 col-lg-4 col-6 align-self-md-center d-flex justify-content-lg-center justify-content-end">

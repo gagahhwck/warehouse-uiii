@@ -19,11 +19,11 @@
     <script>
         $(document).ready(function() {
           $.each($('.thousand'), function(i, e){
-            new Cleave(e, {
-              numeral: true,
-              numeralThousandsGroupStyle: 'thousand'
+              new Cleave(e, {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+              });
             });
-          });
 
             ajax_submit('#warehouse', function(response) {
               console.log('id=' ,response);
@@ -193,7 +193,7 @@
                         </div>
                         <div class="mb-1">
                           <label for="select2Basic" class="form-label">Harga Satuan</label>
-                          <input type="number" class="form-control thousand" name="acquisition_value">
+                          <input type="text" class="form-control thousand" name="acquisition_value">
                           <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
@@ -228,8 +228,8 @@
                       <div class="mb-1">
                           <label class="form-label">Status <span style="color: red;">*</span></label>
                           <select class="form-control" name="status" id="status">
+                            <option value="1">Aktif</option>
                               <option value="0">Tidak Aktif</option>
-                              <option value="1">Aktif</option>
                           </select>
                           <span class="invalid-feedback"></span>
                       </div>
