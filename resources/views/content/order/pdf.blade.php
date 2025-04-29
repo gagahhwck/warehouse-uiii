@@ -248,12 +248,12 @@
 					<td>Jumlah Barang</td>
 				</tr>
 				@foreach ($response[0]->detail as $item)
-                <tr class="item">
-                    <td><b>{{ $item->warehouse->product_name }} </b><br /> <small>{{ $item->warehouse->product_detail }}</small></td>
-                    <td style="text-align: center">{{ $item->warehouse->item_code->name ?? '-' }}</td>
-                    <td style="text-align: center">{{ $item->quantity }} {{ $item->warehouse->units->unit_name ?? '-'}}</td>
-                </tr>
-                @endforeach
+          <tr class="item">
+              <td><b>{{ $item->warehouse->product_name }} </b><br /> <small>{{ $item->warehouse->product_detail }}</small></td>
+              <td style="text-align: center">{{ $item->warehouse->item_code->name ?? '-' }}</td>
+              <td style="text-align: center">{{ $item->quantity }} {{ $item->warehouse->units->unit_name ?? '-'}}</td>
+          </tr>
+        @endforeach
 			</table>
       <table width="100%">
           <tbody>
