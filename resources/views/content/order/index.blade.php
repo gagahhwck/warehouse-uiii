@@ -54,7 +54,7 @@
             <div>
                 <form>
                     <div class="input-group text-end">
-                      <input type="text" class="form-control" name="search" placeholder="q" value="{{ request()->q }}">
+                      <input type="text" class="form-control" name="q" placeholder="Search" value="{{ request()->q }}">
                       <button class="btn btn-outline-secondary" type="submit">
                           <i class="fas fa-search"></i>
                       </button>
