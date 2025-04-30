@@ -52,12 +52,12 @@
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
         $(document).ready(function() {
-            $.each($('.thousand'), function(i, e){
-              new Cleave(e, {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-              });
+          $.each($('.thousand'), function(i, e){
+            new Cleave(e, {
+              numeral: true,
+              numeralThousandsGroupStyle: 'thousand'
             });
+          });
 
             ajax_submit('#warehouse', (response) => location.href = baseUrl + '/warehouse');
             ajax_submit('#warehouse-image', (response) => location.reload());
@@ -209,7 +209,7 @@
           </div>
           <div class="mb-2">
             <label for="select2Basic" class="form-label">Harga Satuan</label>
-            <input type="text" class="form-control thousand" name="acquisition_value" value="{{ $warehouse->acquisition_value }}" id="acquisition_value" >
+            <input type="text" name="acquisition_value" id="acquisition_value" class="form-control thousand" value="{{ $warehouse->acquisition_value }}">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">

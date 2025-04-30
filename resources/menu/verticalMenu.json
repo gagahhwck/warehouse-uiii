@@ -14,41 +14,29 @@
       "url" : "/order"
     },
     {
-      "name": "Logistic",
-      "icon": "menu-icon tf-icons fas fa-warehouse",
-      "slug": "logistic",
-      "permission": "logistic-list",
-      "submenu" : [
-        {
-          "name" : "Warehouse",
-          "slug" : "warehouse.index",
-          "permission" : "warehouse-list",
-          "url" : "/warehouse"
-        },
-        {
-          "name" : "Document History",
-          "slug" : "document-history.index",
-          "url" : "/document-history"
-        },
-        {
-          "name" : "Reports",
-          "slug" : "report.index",
-          "url" : "/reports"
-        }
-      ]
+      "name" : "Warehouse",
+      "icon": "menu-icon tf-icons bx bx-store",
+      "slug" : "warehouse.index",
+      "permission" : "warehouse-list",
+      "url" : "/warehouse"
     },
     {
-      "name": "peripherals",
-      "icon": "menu-icon tf-icons fas fa-cogs",
-      "slug": "peripheral.index",
-      "permission": "peripheral-list",
-      "submenu" : [
-        {
-          "name" : "Banner",
-          "slug" : "banner.index",
-          "url" : "/banner"
-        }
-      ]
+      "name" : "Document History",
+      "icon": "menu-icon tf-icons bx bx-history",
+      "slug" : "document-history.index",
+      "url" : "/document-history"
+    },
+    {
+      "name" : "Reports",
+      "icon": "menu-icon tf-icons bx bx-file",
+      "slug" : "report.index",
+      "url" : "/reports"
+    },
+    {
+      "name" : "Banner",
+      "icon": "menu-icon tf-icons bx bx-image",
+      "slug" : "banner.index",
+      "url" : "/banner"
     }
   ]
 }

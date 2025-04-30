@@ -32,7 +32,7 @@
     <table class="table table-bordered table-striped">
       <thead>
         <tr>
-          <th colspan="11" class="text-center"> {{ 'KARTU STOK '.$data->item_code->name.' TAHUN '.$data->year->year_name }}</th>
+          <th colspan="11" class="text-center"> {{ $data->item_code && $data->year ? 'KARTU STOK '.$data->item_code->name.' TAHUN '.$data->year->year_name : 'KARTU STOK .... TAHUN ....' }}</th>
         </tr>
         <tr>
           <th>Nama Barang</th>
@@ -61,9 +61,13 @@
           <th>Jumlah (Rp)</th>
         </tr>
       </thead>
+        @php
+            $total_pembelian = $data->quantity * $data->acquisition_value;
+            $total_pengeluaran = 0;
+        @endphp
       <tbody>
-        <tr>
-          <td class="fw-bold">Saldo Awal</td>
+        <tr  class="fw-bold">
+          <td>Saldo Awal</td>
           <td></td>
           <td></td>
           <td></td>
@@ -71,23 +75,26 @@
           <td></td>
           <td></td>
           <td>{{ $data->quantity }}</td>
-          <td class="text-end"></td>
-          <td class="text-end"></td>
+          <td class="text-end">{{ number_format($data->acquisition_value, 0, ',', '.') }}</td>
+          <td class="text-end">{{ number_format($total_pembelian,0,',','.') }}</td>
           <td></td>
         </tr>
-        @foreach ($data->invoice_detail as $invoice_detail)
+        @foreach ($data->invoice_detail as $item)
+        @php
+            $total_pengeluaran = $data->acquisition_value * $item->quantity;
+        @endphp
         <tr>
-          <td>{{ date('d M Y', strtotime($invoice_detail->created_at)) }}</td>
+          <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
           <td></td>
           <td></td>
           <td></td>
-          <td>{{ $invoice_detail->quantity }}</td>
-          <td class="text-end">0</td>
-          <td class="text-end">0</td>
+          <td>{{ $item->quantity }}</td>
+            <td class="text-end">{{ number_format($data->acquisition_value, 0, ',', '.') }}</td>
+          <td class="text-end">{{ number_format($total_pengeluaran,0,',','.') }}</td>
           <td></td>
           <td class="text-end">0</td>
           <td class="text-end">0</td>
-          <td>{{ $invoice_detail->invoice->user->name ?? '' }}</td>
+          <td>{{ $item->invoice->user->name ?? '' }}</td>
         </tr>
         @endforeach
       </tbody>
