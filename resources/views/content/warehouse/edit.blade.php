@@ -52,12 +52,12 @@
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
         $(document).ready(function() {
-            $.each($('.thousand'), function(i, e){
-              new Cleave(e, {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-              });
+          $.each($('.thousand'), function(i, e){
+            new Cleave(e, {
+              numeral: true,
+              numeralThousandsGroupStyle: 'thousand'
             });
+          });
 
             ajax_submit('#warehouse', (response) => location.href = baseUrl + '/warehouse');
             ajax_submit('#warehouse-image', (response) => location.reload());
@@ -66,6 +66,11 @@
 
             $('#add-image').click(function() {
                 $('#imageModal').modal('show');
+            });
+
+            $('#add-stock').click(function() {
+                $('#stockModal').find('.modal-title').text('Add Stock');
+                $('#stockModal').modal('show');
             });
 
             //qurtal barang
@@ -209,7 +214,7 @@
           </div>
           <div class="mb-2">
             <label for="select2Basic" class="form-label">Harga Satuan</label>
-            <input type="text" class="form-control thousand" name="acquisition_value" value="{{ $warehouse->acquisition_value }}" id="acquisition_value" >
+            <input type="text" name="acquisition_value" id="acquisition_value" class="form-control thousand" value="{{ $warehouse->acquisition_value }}">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
@@ -285,7 +290,7 @@
         <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-gallery" aria-controls="warehouse-gallery" aria-selected="true">Gallery</button>
       </li>
       <li class="nav-item">
-        <button type="button" class="nav-link disabled" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">Stock History</button>
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">Stock History</button>
       </li>
     </ul>
     <div class="tab-content">
@@ -322,13 +327,9 @@
           <table class="table table-bordered table-striped">
             <thead>
               <tr>
-                <th>No</th>
                 <th>Quartal</th>
-                <th>Year</th>
+                <th>Tahun</th>
                 <th>Stock</th>
-                <th>Stock In</th>
-                <th>Stock Out</th>
-                <th>Remaining Stock</th>
                 <th>Price</th>
                 <th>Price Total</th>
                 <th>Status</th>
@@ -336,19 +337,28 @@
               </tr>
             </thead>
             <tbody>
-              @forelse ($warehouse->stocks as $stock)
+              @php
+                $total_stock = 0;
+                $total_price = 0;
+                $total_price_total = 0;
+              @endphp
+              @forelse ($warehouse->stocks as $item)
+              @php
+                  $total_stock += $item->stock;
+                  $total_price_total += $item->total_price;
+              @endphp
               <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td>{{ $item->quartal }}</td>
+                <td>{{ $item->year }}</td>
+                <td>{{ $item->stock }}</td>
+                <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
+                <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
+                <td>{!! $item->status == '1' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-danger">Passive</span>' !!}</td>
+                <td>
+                  <button class="btn edit-stock" data-id="{{ $item->id }}">
+                    <i class="text-secondary fa-solid fa-pen m-0"></i>
+                  </button>
+                </td>
               </tr>
               @empty
               <tr>
@@ -356,6 +366,14 @@
               </tr>
               @endforelse
             </tbody>
+            <thead>
+              <tr class="fw-bold">
+                <td colspan="2">Available Stock</td>
+                <td>{{ $total_stock }}</td>
+                <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
+                <td colspan="2"></td>
+              </tr>
+            </thead>
           </table>
         </div>
       </div>
@@ -377,6 +395,43 @@
           <div class="mb-1">
               <label class="form-label">Upload Image</label>
               <input class="form-control" type="file" name="name" id="name" accept="image/jpeg, image/png, image/jpg">
+              <span class="invalid-feedback"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="button" type="submit">Save</button>
+            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="stockModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="warehouse-stock" action="{{ api_url('/warehouse-stock') }}" method="post">
+        @csrf
+        @method('post')
+        <div class="modal-body">
+          <input type="text" value="{{ $warehouse->id }}" name="warehouse_id" hidden>
+          <div class="mb-2">
+            <label class="form-label">Quartal <span style="color: red;">*</span></label></label>
+            <select id="quartal_code" name="quartal_code" class="select2 form-select"></select>
+            <span class="invalid-feedback"></span>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Tahun <span style="color: red;">*</span></label></label>
+            <select id="year" name="year_code" class="select2 form-select"></select>
+            <span class="invalid-feedback"></span>
+          </div>
+          <div class="mb-1">
+              <label class="form-label">Quantity</label>
+              <input type="text" class="form-control" >
               <span class="invalid-feedback"></span>
           </div>
         </div>
