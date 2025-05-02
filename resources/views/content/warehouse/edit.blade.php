@@ -365,7 +365,7 @@
                 <td class="text-center" colspan="11">No Stock Data</td>
               </tr>
               @endforelse
-            </tbody> --}}
+            </tbody>
             <thead>
               <tr class="fw-bold">
                 <td colspan="2">Available Stock</td>
@@ -373,7 +373,7 @@
                 <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
                 <td colspan="2"></td>
               </tr>
-            </thead>
+            </thead> --}}
           </table>
         </div>
       </div>
