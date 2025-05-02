@@ -336,7 +336,7 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody>
+            {{-- <tbody>
               @php
                 $total_stock = 0;
                 $total_price = 0;
@@ -365,7 +365,7 @@
                 <td class="text-center" colspan="11">No Stock Data</td>
               </tr>
               @endforelse
-            </tbody>
+            </tbody> --}}
             <thead>
               <tr class="fw-bold">
                 <td colspan="2">Available Stock</td>
