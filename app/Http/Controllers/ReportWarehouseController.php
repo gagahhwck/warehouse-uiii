@@ -11,7 +11,6 @@ class ReportWarehouseController extends Controller
     $response = json_decode(http_request('get', '/warehouse-code', array_merge([
       'include' => 'warehouses'
     ], request()->all())));
-    // dd($response);
     return view('content.Report.index', compact('response'));
   }
 

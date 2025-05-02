@@ -290,7 +290,7 @@
         <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-gallery" aria-controls="warehouse-gallery" aria-selected="true">Gallery</button>
       </li>
       <li class="nav-item">
-        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">Stock History</button>
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">Stock Opname</button>
       </li>
     </ul>
     <div class="tab-content">
@@ -320,7 +320,7 @@
       </div>
       <div class="tab-pane fade" id="warehouse-stock" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
-          <h5>Stock History</h5>
+          <h5>Stock Opname</h5>
           <button class="btn btn-primary" id="add-stock"><i class="fas fa-plus"></i></button>
         </div>
         <div class="table-responsive">
@@ -330,30 +330,32 @@
                 <th>Quartal</th>
                 <th>Tahun</th>
                 <th>Stock</th>
+                <th>Remaining Stock</th>
                 <th>Price</th>
                 <th>Price Total</th>
-                <th>Status</th>
+                <th>Updated At</th>
                 <th>Action</th>
               </tr>
             </thead>
-            {{-- <tbody>
+            <tbody>
               @php
                 $total_stock = 0;
                 $total_price = 0;
                 $total_price_total = 0;
               @endphp
-              @forelse ($warehouse->stocks as $item)
+              @forelse ($warehouse->warehouse_batches as $item)
               @php
-                  $total_stock += $item->stock;
+                  $total_stock += $item->quantity;
                   $total_price_total += $item->total_price;
               @endphp
               <tr>
-                <td>{{ $item->quartal }}</td>
+                <td>Q{{ $item->quartal }}</td>
                 <td>{{ $item->year }}</td>
-                <td>{{ $item->stock }}</td>
+                <td>{{ $item->quantity }}</td>
+                <td>{{ $item->remaining_quantity }}</td>
                 <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
                 <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
-                <td>{!! $item->status == '1' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-danger">Passive</span>' !!}</td>
+                <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
                 <td>
                   <button class="btn edit-stock" data-id="{{ $item->id }}">
                     <i class="text-secondary fa-solid fa-pen m-0"></i>
@@ -370,10 +372,10 @@
               <tr class="fw-bold">
                 <td colspan="2">Available Stock</td>
                 <td>{{ $total_stock }}</td>
-                <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
+                <td colspan="3" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
                 <td colspan="2"></td>
               </tr>
-            </thead> --}}
+            </thead>
           </table>
         </div>
       </div>
@@ -421,7 +423,12 @@
           <input type="text" value="{{ $warehouse->id }}" name="warehouse_id" hidden>
           <div class="mb-2">
             <label class="form-label">Quartal <span style="color: red;">*</span></label></label>
-            <select id="quartal_code" name="quartal_code" class="select2 form-select"></select>
+            <select name="quartal" class="form-select">
+              <option value="1">Q1</option>
+              <option value="2">Q2</option>
+              <option value="3">Q3</option>
+              <option value="4">Q4</option>
+            </select>
             <span class="invalid-feedback"></span>
         </div>
         <div class="mb-2">

@@ -102,3 +102,44 @@
   </div>
 </div>
 @endsection
+
+<table border="1" cellpadding="4" cellspacing="0">
+  <thead>
+      <tr>
+          <th>Tanggal</th>
+          <th>Keterangan</th>
+          <th>Masuk Qty</th>
+          <th>Masuk Harga</th>
+          <th>Masuk Total</th>
+          <th>Keluar Qty</th>
+          <th>Keluar Harga</th>
+          <th>Keluar Total</th>
+          <th>Saldo Qty</th>
+          <th>Avg Harga</th>
+          <th>Saldo Total</th>
+      </tr>
+  </thead>
+  <tbody>
+      @foreach ($transactions as $trx)
+      <tr>
+          <td>{{ \Carbon\Carbon::parse($trx['date'])->format('d-m-Y') }}</td>
+          <td>{{ $trx['description'] }}</td>
+
+          {{-- IN --}}
+          <td>{{ $trx['type'] === 'IN' ? $trx['quantity'] : '' }}</td>
+          <td>{{ $trx['type'] === 'IN' ? number_format($trx['price'], 2) : '' }}</td>
+          <td>{{ $trx['type'] === 'IN' ? number_format($trx['total'], 2) : '' }}</td>
+
+          {{-- OUT --}}
+          <td>{{ $trx['type'] === 'OUT' ? $trx['quantity'] : '' }}</td>
+          <td>{{ $trx['type'] === 'OUT' ? number_format($trx['price'], 2) : '' }}</td>
+          <td>{{ $trx['type'] === 'OUT' ? number_format($trx['total'], 2) : '' }}</td>
+
+          {{-- Saldo --}}
+          <td>{{ $trx['saldo_quantity'] }}</td>
+          <td>{{ number_format($trx['saldo_avg_price'], 2) }}</td>
+          <td>{{ number_format($trx['saldo_total'], 2) }}</td>
+      </tr>
+      @endforeach
+  </tbody>
+</table>
