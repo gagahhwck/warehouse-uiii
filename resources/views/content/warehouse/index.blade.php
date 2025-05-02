@@ -82,7 +82,7 @@
                           <th>Kategori Barang</th>
                           <th>Stok</th>
                           <th>Satuan</th>
-                          <th>Harga</th>
+                          {{-- <th>Harga</th> --}}
                           <th>Status</th>
                           <th>Action</th>
                         </tr>
@@ -95,7 +95,7 @@
                           <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
                           <td>{{ $item->quantity }}</td>
                           <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
-                            <td class="text-end">{{ number_format($item->acquisition_value, 0, ',', '.') }}</td>
+                          {{-- <td class="text-end">{{ number_format($item->acquisition_value, 0, ',', '.') }}</td> --}}
                           <td>{!! $item->status_display !!}</td>
                           <td>
                               @permission('logistic-edit')
