@@ -93,7 +93,7 @@
                           <td>{{ $item->no_inventory ?? 'Not Registered' }}</td>
                           <td>{{ $item->product_name }}</td>
                           <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
-                          <td>{{ $item->quantity }}</td>
+                          <td>{{ $item->available_quantity ?? '0' }}</td>
                           <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
                           {{-- <td class="text-end">{{ number_format($item->acquisition_value, 0, ',', '.') }}</td> --}}
                           <td>{!! $item->status_display !!}</td>

@@ -51,98 +51,110 @@
 @section('page-script')
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
-        $(document).ready(function() {
-          $.each($('.thousand'), function(i, e){
-            new Cleave(e, {
-              numeral: true,
-              numeralThousandsGroupStyle: 'thousand'
-            });
+      $(document).ready(function() {
+        $.each($('.thousand'), function(i, e){
+          new Cleave(e, {
+            numeral: true,
+            numeralThousandsGroupStyle: 'thousand'
+          });
+        });
+
+          ajax_submit('#warehouse', (response) => location.reload());
+          ajax_submit('#warehouse-image', (response) => location.reload());
+          ajax_submit('#warehouseStock', (response) => location.reload());
+
+          ajax_remove('.remove-image', (response) => location.reload());
+          ajax_remove('.delete-stock', (response) => location.reload());
+
+          $('#add-image').click(function() {
+              $('#imageModal').modal('show');
           });
 
-            ajax_submit('#warehouse', (response) => location.href = baseUrl + '/warehouse');
-            ajax_submit('#warehouse-image', (response) => location.reload());
+          $('#add-stock').click(function() {
+              $('#stockModal').find('.modal-title').text('Add Stock');
+              $('#stockModal').modal('show');
+          });
 
-            ajax_remove('.remove-image', (response) => location.reload());
+          $('.edit-stock').click(function(){
+              loading();
+              const id = $(this).data('id');
+              $.ajax({
+                  url: apiUrl + '/stock-history/' + id,
+                  type: 'GET',
+                  success: function(response) {
+                    Swal.close();
+                    $('#stockModal').find('.modal-title').text('Edit Stock');
+                    $('#stockModal').modal('show');
+                    const data = response.data;
+                    $('#stockId').val(data.id);
+                    $('#stockModal select[name="quartal"]').val(data.quartal);
+                    $('#stockModal select[name="year"]').val(data.year);
+                    $('#stockModal input[name="quantity"]').val(data.quantity);
+                    $('#stockModal input[name="price"]').val(data.price);
+                  }
+              });
+          });
 
-            $('#add-image').click(function() {
-                $('#imageModal').modal('show');
-            });
-
-            $('#add-stock').click(function() {
-                $('#stockModal').find('.modal-title').text('Add Stock');
-                $('#stockModal').modal('show');
-            });
-
-            //qurtal barang
-            $('#quartal_code').select2(data_select2({
-                placeholder: 'Pilih Quartal',
-                url: apiUrl + '/quartal',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.quartal_code,
-                        text: item.quartal_name,
-                    }
-                })
-            }));
-
-            // satuan barang
-            $('#unit_id').select2(data_select2({
-                placeholder: 'Pilih Satuan Barang',
-                url: apiUrl + '/units',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.id,
-                        text: item.unit_name,
-                    }
-                })
-            }));
-
-            $('#categoryWarehouse').select2(data_select2({
-                placeholder: 'Select',
-                url: apiUrl + '/code-item?filters[class]=1',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.generate_code,
-                        text: item.name + ' - ' + item.generate_code,
-                    }
-                })
-            }));
-
-            $('#sourceIncomeWarehouse').select2(data_select2({
-              placeholder: 'Select',
-              url: apiUrl + '/sourceincome',
+          // satuan barang
+          $('#unit_id').select2(data_select2({
+              placeholder: 'Pilih Satuan Barang',
+              url: apiUrl + '/units',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,
-                      text: item.sources_name,
+                      text: item.unit_name,
                   }
-                })
-            }));
+              })
+          }));
 
-            // tahun quartal
-            $('#year').select2(data_select2({
-                placeholder: 'Pilih Tahun',
-                url: apiUrl + '/year',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.year_code,
-                        text: item.year_name,
-                    }
-                })
-            }));
+          $('#categoryWarehouse').select2(data_select2({
+              placeholder: 'Select',
+              url: apiUrl + '/code-item?filters[class]=1',
+              callback: (response) => response.data.map(function(item) {
+                  return {
+                      id: item.generate_code,
+                      text: item.name + ' - ' + item.generate_code,
+                  }
+              })
+          }));
 
-            // Code
-            $('#warehouse_code_id').select2(data_select2({
-                placeholder: 'Pilih Kode Barang',
-                url: apiUrl + '/warehouse-code',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.id,
-                        text: item.code + '-' + item.name,
-                    }
-                })
-            }));
-        });
+          $('#sourceIncomeWarehouse').select2(data_select2({
+            placeholder: 'Select',
+            url: apiUrl + '/sourceincome',
+            callback: (response) => response.data.map(function(item) {
+                return {
+                    id: item.id,
+                    text: item.sources_name,
+                }
+              })
+          }));
+
+          // Code
+          $('#warehouse_code_id').select2(data_select2({
+              placeholder: 'Pilih Kode Barang',
+              url: apiUrl + '/warehouse-code',
+              callback: (response) => response.data.map(function(item) {
+                  return {
+                      id: item.id,
+                      text: item.code + '-' + item.name,
+                  }
+              })
+          }));
+
+          generateYearOptions();
+      });
+
+      function generateYearOptions(startYear = 2021) {
+          const currentYear = new Date().getFullYear();
+          const $select = $('#yearSelect');
+
+          for (let year = startYear; year <= currentYear; year++) {
+              $select.append($('<option>', {
+                  value: year,
+                  text: year
+              }));
+          }
+      }
 
         $(function() {
             // Multiple images preview in browser
@@ -195,12 +207,12 @@
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-              <label class="form-label">Stock Barang <span style="color: red;">*</span></label></label>
+              <label class="form-label">Satuan Barang <span style="color: red;">*</span></label></label>
               <div class="row">
-                  <div class="col">
+                  {{-- <div class="col">
                       <input type="number" class="form-control" id="quantity" name="quantity"
                           value="{{ $warehouse->quantity }}">
-                  </div>
+                  </div> --}}
                   <div class="col">
                       <select id="unit_id" name="unit_id" class="select2 form-select">
                           @if ($warehouse->unit_id)
@@ -213,11 +225,6 @@
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label for="select2Basic" class="form-label">Harga Satuan</label>
-            <input type="text" name="acquisition_value" id="acquisition_value" class="form-control thousand" value="{{ $warehouse->acquisition_value }}">
-            <span class="invalid-feedback"></span>
-          </div>
-          <div class="mb-2">
             <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
             <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}">
             <span class="invalid-feedback"></span>
@@ -226,6 +233,11 @@
             <label class="form-label">Detail Barang</label>
             <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
           </div>
+          {{-- <div class="mb-2">
+            <label for="select2Basic" class="form-label">Harga Satuan</label>
+            <input type="text" name="acquisition_value" id="acquisition_value" class="form-control thousand" value="{{ $warehouse->acquisition_value }}">
+            <span class="invalid-feedback"></span>
+          </div> --}}
         </div>
         <div class="col">
           <div class="mb-2">
@@ -244,7 +256,7 @@
               @endif
             </select>
           </div>
-          <div class="mb-2">
+          {{-- <div class="mb-2">
               <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
               <select id="quartal_code" name="quartal_code" class="select2 form-select">
                   @if ($warehouse->quartal_code)
@@ -253,8 +265,8 @@
                   @endif
               </select>
               <span class="invalid-feedback"></span>
-          </div>
-          <div class="mb-2">
+          </div> --}}
+          {{-- <div class="mb-2">
               <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
               <select id="year" name="year_code" class="select2 form-select">
                   @if ($warehouse->year_code)
@@ -263,7 +275,7 @@
                   @endif
               </select>
               <span class="invalid-feedback"></span>
-          </div>
+          </div> --}}
           <div class="mb-2">
               <label class="form-label">Status <span style="color: red;">*</span></label>
               <select class="form-control" name="status" id="status">
@@ -358,7 +370,10 @@
                 <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
                 <td>
                   <button class="btn edit-stock" data-id="{{ $item->id }}">
-                    <i class="text-secondary fa-solid fa-pen m-0"></i>
+                    <i class="text-warning fa-solid fa-pen m-0"></i>
+                  </button>
+                  <button type="button" class="btn delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
+                    <i class="text-danger fa-solid fa-trash m-0"></i>
                   </button>
                 </td>
               </tr>
@@ -416,13 +431,14 @@
         <h5 class="modal-title"></h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form id="warehouse-stock" action="{{ api_url('/warehouse-stock') }}" method="post">
+      <form id="warehouseStock" action="{{ api_url('/stock-history') }}" method="post">
         @csrf
         @method('post')
         <div class="modal-body">
           <input type="text" value="{{ $warehouse->id }}" name="warehouse_id" hidden>
+          <input type="text" name="id" id="stockId" hidden>
           <div class="mb-2">
-            <label class="form-label">Quartal <span style="color: red;">*</span></label></label>
+            <label class="form-label">Quartal <span style="color: red;">*</span></label>
             <select name="quartal" class="form-select">
               <option value="1">Q1</option>
               <option value="2">Q2</option>
@@ -430,16 +446,21 @@
               <option value="4">Q4</option>
             </select>
             <span class="invalid-feedback"></span>
-        </div>
-        <div class="mb-2">
-            <label class="form-label">Tahun <span style="color: red;">*</span></label></label>
-            <select id="year" name="year_code" class="select2 form-select"></select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Tahun <span style="color: red;">*</span></label>
+            <select id="yearSelect" name="year" class="select2 form-select"></select>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-1">
               <label class="form-label">Quantity</label>
-              <input type="text" class="form-control" >
+              <input type="number" class="form-control" name="quantity">
               <span class="invalid-feedback"></span>
+          </div>
+          <div class="mb-1">
+            <label class="form-label">Harga</label>
+            <input type="text" class="form-control thousand" name="price">
+            <span class="invalid-feedback"></span>
           </div>
         </div>
         <div class="modal-footer">

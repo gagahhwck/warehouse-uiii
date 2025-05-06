@@ -47,7 +47,6 @@ class WarehouseController extends Controller
   public function show($id)
   {
     $data = json_decode(http_request('get', '/warehouse/' . $id .'/show', request()->all()))->data;
-    dd($data);
     return view('content.warehouse.card', compact('data'));
   }
 
