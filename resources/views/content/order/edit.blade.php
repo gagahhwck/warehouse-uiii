@@ -276,7 +276,7 @@
                   </div>
                 </div>
                 <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                  <button class="btn p-0 order_remove" data-url="{{ api_url('/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                  <button class="btn p-0 {{ $data->status == 0 ? 'order_remove' : '' }}" data-url="{{ api_url('/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
                 </div>
               </div>
             </div>
