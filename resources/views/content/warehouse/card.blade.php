@@ -85,7 +85,7 @@
           <td class="text-end">{{ $item->saldo_qty }}</td>
           <td class="text-end">{{ number_format($item->saldo_harga,0,'','.') }}</td>
           <td class="text-end">{{ number_format($item->saldo_jumlah,0,'','.') }}</td>
-          <td>{{ $item->pengguna->fullname }}</td>
+          <td>{{ $item->pengguna->fullname ?? '' }}</td>
         </tr>
         @endforeach
       </tbody>
