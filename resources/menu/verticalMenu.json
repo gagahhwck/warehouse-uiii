@@ -27,12 +27,6 @@
       "url" : "/document-history"
     },
     {
-      "name" : "Reports",
-      "icon": "menu-icon tf-icons bx bx-file",
-      "slug" : "report.index",
-      "url" : "/reports"
-    },
-    {
       "name" : "Banner",
       "icon": "menu-icon tf-icons bx bx-image",
       "slug" : "banner.index",

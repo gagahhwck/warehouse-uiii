@@ -24,30 +24,28 @@
 <div class="card">
   <div class="card-header">
     <div class="input-group shadow-none">
-      <a class="btn btn-outline-secondary" href="{{ route('warehouse.edit', $data->id) }}">Return to edit</a>
-      <a class="btn btn-secondary" href="{{ route('warehouse.index', $data->id) }}">Return to warehouse</a>
+      <a class="btn btn-outline-secondary" href="{{ route('warehouse.edit', $data->warehouse->id) }}">Return to edit</a>
+      <a class="btn btn-secondary" href="{{ route('warehouse.index', $data->warehouse->id) }}">Return to warehouse</a>
     </div>
   </div>
   <div class="card-body table-responsive">
-    <table class="table table-bordered table-striped">
+    <table class="table table-bordered">
       <thead>
         <tr>
-          <th colspan="11" class="text-center"> {{ $data->item_code && $data->year ? 'KARTU STOK '.$data->item_code->name.' TAHUN '.$data->year->year_name : 'KARTU STOK .... TAHUN ....' }}</th>
+          <th colspan="11" class="text-center">{{ 'KARTU STOK '.$data->warehouse->category.' TAHUN '.$data->warehouse->tahun }}</th>
         </tr>
         <tr>
-          <th>Nama Barang</th>
-          <th colspan="10">{{ $data->product_name }}</th>
-        </tr>
-        <tr>
-          <th>Satuan</th>
-          <th colspan="10">{{ $data->units->unit_name }}</th>
+          <th colspan="11">
+            <p class="mb-0">Nama Barang : {{ $data->warehouse->name }}</p>
+            <p class="mb-0">Satuan      : {{ $data->warehouse->satuan }}</p>
+          </th>
         </tr>
         <tr class="text-center">
-          <th rowspan="2" class="align-middle">Tanggal</th>
+          <th rowspan="2" class="align-content-around">Tanggal</th>
           <th colspan="3">Pembelian</th>
           <th colspan="3">Pengeluaran</th>
           <th colspan="3">Saldo</th>
-          <th rowspan="2" class="align-middle">Nama Pengguna</th>
+          <th rowspan="2" class="align-content-around">Pengguna</th>
         </tr>
         <tr>
           <th>Unit</th>
@@ -61,40 +59,33 @@
           <th>Jumlah (Rp)</th>
         </tr>
       </thead>
-        @php
-            $total_pembelian = $data->quantity * $data->acquisition_value;
-            $total_pengeluaran = 0;
-        @endphp
       <tbody>
-        <tr  class="fw-bold">
-          <td>Saldo Awal</td>
+        <tr>
           <td></td>
           <td></td>
           <td></td>
           <td></td>
           <td></td>
           <td></td>
-          <td>{{ $data->quantity }}</td>
-          <td class="text-end">{{ number_format($data->acquisition_value, 0, ',', '.') }}</td>
-          <td class="text-end">{{ number_format($total_pembelian,0,',','.') }}</td>
+          <td></td>
+          <td class="text-end">{{ $data->warehouse->quantity }}</td>
+          <td class="text-end">{{ $data->warehouse->harga }}</td>
+          <td class="text-end">{{ $data->warehouse->jumlah }}</td>
           <td></td>
         </tr>
-        @foreach ($data->invoice_detail as $item)
-        @php
-            $total_pengeluaran = $data->acquisition_value * $item->quantity;
-        @endphp
+        @foreach ($data->stock_card as $item)
         <tr>
-          <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td>{{ $item->quantity }}</td>
-            <td class="text-end">{{ number_format($data->acquisition_value, 0, ',', '.') }}</td>
-          <td class="text-end">{{ number_format($total_pengeluaran,0,',','.') }}</td>
-          <td></td>
-          <td class="text-end">0</td>
-          <td class="text-end">0</td>
-          <td>{{ $item->invoice->user->name ?? '' }}</td>
+          <td>{{ date('j F Y', strtotime($item->tanggal)) }}</td>
+          <td class="text-end">{{ $item->pembelian_qty }}</td>
+          <td class="text-end">{{ number_format($item->pembelian_harga,0,'','.') }}</td>
+          <td class="text-end">{{ number_format($item->pembelian_jumlah,0,'','.') }}</td>
+          <td class="text-end">{{ $item->pengeluaran_qty }}</td>
+          <td class="text-end">{{ number_format($item->pengeluaran_harga,0,'','.') }}</td>
+          <td class="text-end">{{ number_format($item->pengeluaran_jumlah,0,'','.') }}</td>
+          <td class="text-end">{{ $item->saldo_qty }}</td>
+          <td class="text-end">{{ number_format($item->saldo_harga,0,'','.') }}</td>
+          <td class="text-end">{{ number_format($item->saldo_jumlah,0,'','.') }}</td>
+          <td>{{ $item->pengguna->fullname }}</td>
         </tr>
         @endforeach
       </tbody>
@@ -102,44 +93,3 @@
   </div>
 </div>
 @endsection
-
-<table border="1" cellpadding="4" cellspacing="0">
-  <thead>
-      <tr>
-          <th>Tanggal</th>
-          <th>Keterangan</th>
-          <th>Masuk Qty</th>
-          <th>Masuk Harga</th>
-          <th>Masuk Total</th>
-          <th>Keluar Qty</th>
-          <th>Keluar Harga</th>
-          <th>Keluar Total</th>
-          <th>Saldo Qty</th>
-          <th>Avg Harga</th>
-          <th>Saldo Total</th>
-      </tr>
-  </thead>
-  <tbody>
-      @foreach ($transactions as $trx)
-      <tr>
-          <td>{{ \Carbon\Carbon::parse($trx['date'])->format('d-m-Y') }}</td>
-          <td>{{ $trx['description'] }}</td>
-
-          {{-- IN --}}
-          <td>{{ $trx['type'] === 'IN' ? $trx['quantity'] : '' }}</td>
-          <td>{{ $trx['type'] === 'IN' ? number_format($trx['price'], 2) : '' }}</td>
-          <td>{{ $trx['type'] === 'IN' ? number_format($trx['total'], 2) : '' }}</td>
-
-          {{-- OUT --}}
-          <td>{{ $trx['type'] === 'OUT' ? $trx['quantity'] : '' }}</td>
-          <td>{{ $trx['type'] === 'OUT' ? number_format($trx['price'], 2) : '' }}</td>
-          <td>{{ $trx['type'] === 'OUT' ? number_format($trx['total'], 2) : '' }}</td>
-
-          {{-- Saldo --}}
-          <td>{{ $trx['saldo_quantity'] }}</td>
-          <td>{{ number_format($trx['saldo_avg_price'], 2) }}</td>
-          <td>{{ number_format($trx['saldo_total'], 2) }}</td>
-      </tr>
-      @endforeach
-  </tbody>
-</table>
