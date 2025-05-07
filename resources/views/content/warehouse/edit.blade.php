@@ -71,7 +71,7 @@
           });
 
           $('#add-stock').click(function() {
-              $('#stockModal').find('.modal-title').text('Add Stock');
+              $('#stockModal').find('.modal-title').text('Tambah Stock');
               $('#stockModal').modal('show');
           });
 
@@ -338,15 +338,15 @@
         <div class="table-responsive">
           <table class="table table-bordered table-striped">
             <thead>
-              <tr>
+              <tr class="text-center">
                 <th>Quartal</th>
                 <th>Tahun</th>
-                <th>Stock</th>
-                <th>Remaining Stock</th>
-                <th>Price</th>
-                <th>Price Total</th>
-                <th>Updated At</th>
-                <th>Action</th>
+                <th>Restock</th>
+                <th>Stock Tersedia</th>
+                <th>Harga Satuan</th>
+                <th>Total Harga</th>
+                <th>Dibuat Pada</th>
+                {{-- <th>Aksi</th> --}}
               </tr>
             </thead>
             <tbody>
@@ -357,38 +357,38 @@
               @endphp
               @forelse ($warehouse->warehouse_batches as $item)
               @php
-                  $total_stock += $item->quantity;
+                  $total_stock += $item->remaining_quantity;
                   $total_price_total += $item->total_price;
               @endphp
               <tr>
                 <td>Q{{ $item->quartal }}</td>
                 <td>{{ $item->year }}</td>
-                <td>{{ $item->quantity }}</td>
-                <td>{{ $item->remaining_quantity }}</td>
+                <td class="text-end">{{ $item->quantity }}</td>
+                <td class="text-end">{{ $item->remaining_quantity }}</td>
                 <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
                 <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
                 <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
-                <td>
+                {{-- <td>
                   <button class="btn edit-stock" data-id="{{ $item->id }}">
                     <i class="text-warning fa-solid fa-pen m-0"></i>
                   </button>
                   <button type="button" class="btn delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
                     <i class="text-danger fa-solid fa-trash m-0"></i>
                   </button>
-                </td>
+                </td> --}}
               </tr>
               @empty
               <tr>
-                <td class="text-center" colspan="11">No Stock Data</td>
+                <td class="text-center" colspan="11">Stock Kosong</td>
               </tr>
               @endforelse
             </tbody>
             <thead>
               <tr class="fw-bold">
-                <td colspan="2">Available Stock</td>
-                <td>{{ $total_stock }}</td>
-                <td colspan="3" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
-                <td colspan="2"></td>
+                <td colspan="3">Stock Tersedia</td>
+                <td class="text-end">{{ $total_stock }}</td>
+                <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
+                <td></td>
               </tr>
             </thead>
           </table>

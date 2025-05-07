@@ -4,6 +4,16 @@
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{asset('assets/vendor/libs/flatpickr/flatpickr.css')}}" />
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
+@endsection
+
+@section('vendor-script')
+<script src="{{asset('assets/vendor/libs/flatpickr/flatpickr.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/cleavejs/cleave-phone.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js')}}"></script>
+<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
+<script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
 @endsection
 
 @section('page-style')
@@ -14,14 +24,6 @@
       display: none; /* Awalnya disembunyikan */
   }
 </style>
-@endsection
-
-@section('vendor-script')
-<script src="{{asset('assets/vendor/libs/flatpickr/flatpickr.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/cleavejs/cleave-phone.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
 @endsection
 
 @section('page-script')
@@ -246,9 +248,7 @@
             <p class="mb-1">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? 'No Unit' }}</p>
           </div>
         </div>
-
         <hr class="mx-n4" />
-
         <form class="source-item py-sm-3" action="{{ api_url('/order/'. $data->id .'/update') }}" method="POST" id="logistic">
           <div class="mb-3">
             @foreach ($data->detail as $item)
@@ -293,7 +293,7 @@
               </div>
               <div>
                 <div class="input-group">
-                  <a href="{{ route('order.pdf', $data->invoice_number) }}" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i></a>
+                  <a href="{{ minio_url($data->pdf) }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
                   <a class="btn btn-secondary" href="{{ route('order.index') }}">Back</a>
                 </div>
               </div>
