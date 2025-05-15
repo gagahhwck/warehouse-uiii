@@ -67,12 +67,12 @@
             <thead>
               <tr class="text-center">
                 <th class="align-middle"><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
-                <th class="align-middle"><a class="th-link">No. Invoice</a></th>
-                <th class="align-middle"><a class="th-link">Name</a></th>
-                <th class="align-middle"><a class="th-link">Unit</a></th>
-                <th class="align-middle"><a class="th-link">Item Name</a></th>
-                <th class="align-middle"><a class="th-link">Total Item</a></th>
-                <th class="align-middle"><a class="th-link">Description</a></th>
+                <th class="align-middle">No. Invoice</th>
+                <th class="align-middle">Name</th>
+                <th class="align-middle">Unit</th>
+                <th class="align-middle">Item Name</th>
+                <th class="align-middle">Total Item</th>
+                <th class="align-middle">Description</th>
               </tr>
             </thead>
             <tbody>

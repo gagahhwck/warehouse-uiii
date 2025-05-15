@@ -25,8 +25,9 @@
   <div class="card-header">
     <div class="input-group shadow-none">
       <a class="btn btn-outline-secondary" href="{{ route('warehouse.edit', $data->warehouse->id) }}">Return to edit</a>
-      <a class="btn btn-secondary" href="{{ route('warehouse.index', $data->warehouse->id) }}">Return to warehouse</a>
+      <a class="btn btn-secondary" href="{{ route('warehouse.index') }}">Return to warehouse</a>
     </div>
+    <a class="btn btn-success float-end" href="{{ route('export-warehouse-card', $data->warehouse->id) }}"><i class="fa-solid fa-file-excel"></i></a>
   </div>
   <div class="card-body table-responsive">
     <table class="table table-bordered">

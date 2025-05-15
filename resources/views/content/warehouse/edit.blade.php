@@ -289,7 +289,7 @@
       </div>
       <div class="mt-4 d-flex justify-content-lg-between">
         <div>
-          <a class="btn btn-secondary" href="{{ route('warehouse.show', $warehouse->id) }}">Kartu Barang</a>
+          <a class="btn btn-secondary {{ $warehouse->no_inventory == null ? 'disabled' : '' }}" href="{{ route('warehouse.show', $warehouse->id) }}">Kartu Barang</a>
         </div>
         <div>
           <button class="btn btn-warning" type="submit">Update</button>

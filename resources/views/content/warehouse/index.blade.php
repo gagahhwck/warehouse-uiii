@@ -61,12 +61,6 @@
                                     <i class="fas fa-plus"></i>
                                 </a>
                             @endpermission
-                            @permission('logistic-import')
-                                <button type="button" class="btn btn-success" data-bs-toggle="modal"
-                                    data-bs-target="#pricingModal">
-                                    <i class="fas fa-file-excel"></i>
-                                </button>
-                            @endpermission
                         </div>
                     </div>
                 </form>
