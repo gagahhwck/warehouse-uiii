@@ -243,9 +243,7 @@
         <div class="row p-sm-3 p-0">
           <div class="col-md-6 col-sm-5 col-12 mb-sm-0 mb-4">
             <h6 class="pb-2">Invoice From:</h6>
-            <p class="mb-1">
-              {{ $data->user->mapping_employee_user ? ($data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? 'No Name') : ($data->user->name ?? 'No Name') }}
-            </p>
+            <p class="mb-1">{{ $data->user && $data->user->mapping_employee_user ? ($data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? 'No Name') : ($data->user->name ?? 'No Name') }}</p>
             <p class="mb-1">{{ $data->user->mapping_employee_user->employment_status_history->employee_identify_number ?? 'No NRP' }}</p>
             <p class="mb-1">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? 'No Unit' }}</p>
           </div>
