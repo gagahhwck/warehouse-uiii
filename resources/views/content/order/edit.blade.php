@@ -258,7 +258,7 @@
                   <div class="col-md-6 col-12 mb-md-0 mb-3 ps-md-0">
                     <p class="mb-2 repeater-title">Item Name</p>
                     <input type="text" class="form-control invoice-item-name mb-2" disabled value="{{ $item->warehouse->product_name ??  'No Product Name' }}" />
-                    <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail !!}</textarea>
+                    <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail ?? '' !!}</textarea>
                   </div>
                   <div class="col-md-3 col-12 mb-md-0 mb-3">
                     <p class="mb-2 repeater-title">Item Category</p>
