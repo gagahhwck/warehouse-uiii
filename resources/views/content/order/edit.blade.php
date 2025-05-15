@@ -272,7 +272,7 @@
                   </div>
                   <div class="col-md-1 col-12 pe-0">
                     <p class="mb-2 repeater-title">Stock</p>
-                    <p class="mb-0">{{ $item->warehouse->available_quantity }}</p>
+                    <p class="mb-0">{{ $item->warehouse->available_quantity ?? '0' }}</p>
                   </div>
                 </div>
                 <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
