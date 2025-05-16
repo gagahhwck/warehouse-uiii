@@ -37,7 +37,6 @@
                 errorCallback(err);
             } else {
                 console.error("AJAX Error:", err);
-                alert("Terjadi kesalahan saat mengambil data.");
             }
         }
       });
