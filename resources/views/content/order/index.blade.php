@@ -90,9 +90,9 @@
                                 <a class="btn" href="{{ route('order.edit', $item->invoice_number) }}" title="Show Invoice">
                                         <i class="text-warning fas fa-pen"></i>
                                 </a>
-                                {{-- <button type="button" class="btn remove" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
+                                <button type="button" class="btn remove {{ $item->status != 0 ? 'disabled' : '' }}" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
                                   <i class="text-danger fas fa-trash"></i>
-                                </button> --}}
+                                </button>
                             </td>
                         </tr>
                         @empty

@@ -141,54 +141,58 @@
               })
           }));
 
-          generateYearOptions();
+          $('#restock_date').change(function() {
+              const restockDate = $(this).val();
+              if (!restockDate) return;
+              const date = new Date(restockDate);
+              const month = date.getMonth() + 1; // Bulan dimulai dari 0
+              const year = date.getFullYear();
+
+              let quartal = 1;
+              if (month >= 1 && month <= 3) quartal = 1;
+              else if (month >= 4 && month <= 6) quartal = 2;
+              else if (month >= 7 && month <= 9) quartal = 3;
+              else if (month >= 10 && month <= 12) quartal = 4;
+
+              $('#quartal').val(quartal);
+              $('#year').val(year);
+          });
       });
 
-      function generateYearOptions(startYear = 2021) {
-          const currentYear = new Date().getFullYear();
-          const $select = $('#yearSelect');
 
-          for (let year = startYear; year <= currentYear; year++) {
-              $select.append($('<option>', {
-                  value: year,
-                  text: year
-              }));
-          }
-      }
+      $(function() {
+          // Multiple images preview in browser
+          var imagesPreview = function(input, placeToInsertImagePreview) {
 
-        $(function() {
-            // Multiple images preview in browser
-            var imagesPreview = function(input, placeToInsertImagePreview) {
+              if (input.files) {
+                  var filesAmount = input.files.length;
 
-                if (input.files) {
-                    var filesAmount = input.files.length;
+                  for (i = 0; i < filesAmount; i++) {
+                      var reader = new FileReader();
 
-                    for (i = 0; i < filesAmount; i++) {
-                        var reader = new FileReader();
+                      reader.onload = function(event) {
+                          $(placeToInsertImagePreview).append(`
+                              <div class="col-lg-4 col-md-6">
+                                  <div class="mb-2">
+                                      <img class="img-fluid" src="${event.target.result}"
+                                          alt="">
+                                  </div>
+                              </div>
 
-                        reader.onload = function(event) {
-                            $(placeToInsertImagePreview).append(`
-                                <div class="col-lg-4 col-md-6">
-                                    <div class="mb-2">
-                                        <img class="img-fluid" src="${event.target.result}"
-                                            alt="">
-                                    </div>
-                                </div>
+                              `)
+                      }
 
-                                `)
-                        }
+                      reader.readAsDataURL(input.files[i]);
+                  }
+              }
 
-                        reader.readAsDataURL(input.files[i]);
-                    }
-                }
+          };
 
-            };
-
-            $('#image').on('change', function() {
-                imagesPreview(this, 'div.gallery');
-                $('.gallery').html('')
-            });
-        });
+          $('#image').on('change', function() {
+              imagesPreview(this, 'div.gallery');
+              $('.gallery').html('')
+          });
+      });
     </script>
 @endsection
 
@@ -339,13 +343,13 @@
           <table class="table table-bordered table-striped">
             <thead>
               <tr class="text-center">
+                <th>Tanggal Restock</th>
                 <th>Quartal</th>
                 <th>Tahun</th>
                 <th>Restock</th>
                 <th>Stock Tersedia</th>
                 <th>Harga Satuan</th>
                 <th>Total Harga</th>
-                <th>Dibuat Pada</th>
                 {{-- <th>Aksi</th> --}}
               </tr>
             </thead>
@@ -361,13 +365,13 @@
                   $total_price_total += $item->total_price;
               @endphp
               <tr>
-                <td>Q{{ $item->quartal }}</td>
-                <td>{{ $item->year }}</td>
+                <td class="text-center">{{ date('d M Y', strtotime($item->restock_date)) }}</td>
+                <td class="text-center">Q{{ $item->quartal }}</td>
+                <td class="text-center">{{ $item->year }}</td>
                 <td class="text-end">{{ $item->quantity }}</td>
                 <td class="text-end">{{ $item->remaining_quantity }}</td>
                 <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
                 <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
-                <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
                 {{-- <td>
                   <button class="btn edit-stock" data-id="{{ $item->id }}">
                     <i class="text-warning fa-solid fa-pen m-0"></i>
@@ -385,10 +389,9 @@
             </tbody>
             <thead>
               <tr class="fw-bold">
-                <td colspan="3">Stock Tersedia</td>
+                <td colspan="4">Stock Tersedia</td>
                 <td class="text-end">{{ $total_stock }}</td>
                 <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
-                <td></td>
               </tr>
             </thead>
           </table>
@@ -438,6 +441,13 @@
           <input type="text" value="{{ $warehouse->id }}" name="warehouse_id" hidden>
           <input type="text" name="id" id="stockId" hidden>
           <div class="mb-2">
+            <label class="form-label">Tahun <span style="color: red;">*</span></label>
+            <input type="date" class="form-control" name="restock_date" id="restock_date" >
+            <span class="invalid-feedback"></span>
+          </div>
+          <input type="text" name="quartal" id="quartal" hidden>
+          <input type="text" name="year" id="year" hidden>
+          {{-- <div class="mb-2">
             <label class="form-label">Quartal <span style="color: red;">*</span></label>
             <select name="quartal" class="form-select">
               <option value="1">Q1</option>
@@ -451,7 +461,7 @@
             <label class="form-label">Tahun <span style="color: red;">*</span></label>
             <select id="yearSelect" name="year" class="select2 form-select"></select>
             <span class="invalid-feedback"></span>
-          </div>
+          </div> --}}
           <div class="mb-1">
               <label class="form-label">Quantity</label>
               <input type="number" class="form-control" name="quantity">

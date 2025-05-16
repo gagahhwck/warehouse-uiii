@@ -61,32 +61,26 @@
         </tr>
       </thead>
       <tbody>
+        @foreach ($data->rekap as $row)
         <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td class="text-end">{{ $data->warehouse->quantity }}</td>
-          <td class="text-end">{{ $data->warehouse->harga }}</td>
-          <td class="text-end">{{ $data->warehouse->jumlah }}</td>
-          <td></td>
-        </tr>
-        @foreach ($data->stock_card as $item)
-        <tr>
-          <td>{{ date('j F Y', strtotime($item->tanggal)) }}</td>
-          <td class="text-end">{{ $item->pembelian_qty }}</td>
-          <td class="text-end">{{ number_format($item->pembelian_harga,0,'','.') }}</td>
-          <td class="text-end">{{ number_format($item->pembelian_jumlah,0,'','.') }}</td>
-          <td class="text-end">{{ $item->pengeluaran_qty }}</td>
-          <td class="text-end">{{ number_format($item->pengeluaran_harga,0,'','.') }}</td>
-          <td class="text-end">{{ number_format($item->pengeluaran_jumlah,0,'','.') }}</td>
-          <td class="text-end">{{ $item->saldo_qty }}</td>
-          <td class="text-end">{{ number_format($item->saldo_harga,0,'','.') }}</td>
-          <td class="text-end">{{ number_format($item->saldo_jumlah,0,'','.') }}</td>
-          <td>{{ $item->pengguna->fullname ?? '' }}</td>
+          <td class="text-center">{{ $row->tanggal }}</td>
+          {{-- Pembelian --}}
+          <td class="text-end">{{ $row->pembelian_unit }}</td>
+          <td class="text-end">{{ number_format($row->pembelian_harga, 0, ',', '.') }}</td>
+          <td class="text-end">{{ number_format($row->pembelian_jumlah, 0, ',', '.') }}</td>
+
+          {{-- Pengeluaran --}}
+          <td class="text-end">{{ $row->pengeluaran_unit }}</td>
+          <td class="text-end">{{ number_format($row->pengeluaran_harga, 0, ',', '.') }}</td>
+          <td class="text-end">{{ number_format($row->pengeluaran_jumlah, 0, ',', '.') }}</td>
+
+          {{-- Saldo --}}
+          <td class="text-end">{{ $row->saldo_unit }}</td>
+          <td class="text-end">{{ number_format($row->saldo_harga, 0, ',', '.') }}</td>
+          <td class="text-end">{{ number_format($row->saldo_jumlah, 0, ',', '.') }}</td>
+
+          {{-- Pengguna --}}
+          <td class="text-center">{{ $row->nama_pengguna }}</td>
         </tr>
         @endforeach
       </tbody>
