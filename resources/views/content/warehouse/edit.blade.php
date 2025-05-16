@@ -52,6 +52,9 @@
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
       $(document).ready(function() {
+        cost today = new Date().toISOString().split('T')[0];
+        $('#restock_date').attr('max', today);
+
         $.each($('.thousand'), function(i, e){
           new Cleave(e, {
             numeral: true,
