@@ -375,7 +375,7 @@
       <div class="row mb-3">
         <label class="col-sm-2 col-form-label">In Charge</label>
         <div class="col-sm-10">
-          <input type="text" readonly class="form-control-plaintext" id="exampleFormControlReadOnlyInputPlain1" value="{{ $status->person_in_charge?->mapping_employee_user?->employee?->fullname ?? $status->person_in_charge->user->username }}" />
+          <input type="text" readonly class="form-control-plaintext" id="exampleFormControlReadOnlyInputPlain1" value="{{ $status->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}" />
         </div>
       </div>
       <div class="row justify-content-end">
