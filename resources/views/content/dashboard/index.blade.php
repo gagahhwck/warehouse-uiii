@@ -200,6 +200,21 @@
 
   })();
 
+  $(document).ready(function() {
+    $('#mode').change(function() {
+      if ($(this).val() == 'auto') {
+        $('#operational-time').removeClass('d-none');
+        $('#store-status').addClass('d-none');
+      } else {
+        $('#operational-time').addClass('d-none');
+        $('#store-status').removeClass('d-none');
+      }
+    });
+
+    ajax_submit('#warehouse-setting', (response) => location.reload());
+  });
+
+
 </script>
 @endsection
 
@@ -321,6 +336,55 @@
     </div>
   </div>
   <!--/ Latest Update -->
+</div>
+
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between mb-3">
+    <h5 class="card-title mb-0">Warehouse Status</h5>
+  </div>
+  <div class="card-body">
+    <form id="warehouse-setting" action="{{ api_url('/warehouse-setting') }}" method="POST">
+      @csrf
+      <div class="row mb-3">
+        <label class="col-sm-2 col-form-label">Mode</label>
+        <div class="col-sm-10">
+          <select name="mode" id="mode" class="form-select">
+            <option value="auto" {{ $status->mode == 'auto' ? 'selected' : '' }}>Auto</option>
+            <option value="manual" {{ $status->mode == 'manual' ? 'selected' : '' }}>Manual</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-3 {{ $status->mode == 'auto' ? '' : 'd-none' }}" id="operational-time">
+        <label class="col-sm-2 col-form-label">Jam Operasional</label>
+        <div class="col-sm-10">
+          <div class="input-group">
+            <input type="time" name="open_time" class="form-control" value="{{ $status->open_time }}" />
+            <input type="time" name="close_time" class="form-control" value="{{ $status->close_time }}" />
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3 {{ $status->mode == 'auto' ? 'd-none' : '' }}" id="store-status">
+        <label class="col-sm-2 col-form-label">Status</label>
+        <div class="col-sm-10">
+          <select name="manual_status" class="form-select">
+            <option value="open" {{ $status->mode == 'open' ? 'selected' : '' }}>Buka</option>
+            <option value="close" {{ $status->mode == 'close' ? 'selected' : '' }}>Tutup</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-2 col-form-label">In Charge</label>
+        <div class="col-sm-10">
+          <input type="text" readonly class="form-control-plaintext" id="exampleFormControlReadOnlyInputPlain1" value="{{ $status->person_in_charge->mapping_employee_user->employee->fullname }}" />
+        </div>
+      </div>
+      <div class="row justify-content-end">
+        <div class="col-sm-10">
+          <button type="submit" class="btn btn-primary">Update</button>
+        </div>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div id="loading-indicator" style="display: none; position: fixed; top: 50%; left: 50%;

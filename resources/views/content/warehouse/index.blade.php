@@ -35,6 +35,8 @@
             });
 
             ajax_remove('.remove', (response) => location.reload());
+
+            sort_table();
         });
     </script>
 @endsection
@@ -44,7 +46,7 @@
         <div class="card-header d-flex justify-content-between align-items-baseline">
             <div>
                 <h5>
-                    Kelola Consumable
+                    Kelola Barang Gudang
                 </h5>
             </div>
             <div>
@@ -71,13 +73,13 @@
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
-                          <th>No Inventory</th>
-                          <th style="width:20%;">Nama Barang</th>
+                          <th><a class="th-link" href="" data-sort="no_inventory">No Inventory</a></th>
+                          <th style="width:20%;"><a class="th-link" href="" data-sort="product_name">Nama Barang</a></th>
                           <th>Kategori Barang</th>
-                          <th>Stok</th>
                           <th>Satuan</th>
-                          {{-- <th>Harga</th> --}}
-                          <th>Status</th>
+                          <th><a class="th-link" href="" data-sort="available_quantity">Stok</a></th>
+                          <th>Harga Tengah</th>
+                          <th><a class="th-link" href="" data-sort="status">Status</a></th>
                           <th>Action</th>
                         </tr>
                     </thead>
@@ -87,9 +89,9 @@
                           <td>{{ $item->no_inventory ?? 'Not Registered' }}</td>
                           <td>{{ $item->product_name }}</td>
                           <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
+                          <td>{{ isset($item->units) ? $item->units->unit_name : '-' }}</td>
                           <td>{{ $item->available_quantity ?? '0' }}</td>
-                          <td>{{ isset($item->unit) ? $item->unit->unit_name : '-' }}</td>
-                          {{-- <td class="text-end">{{ number_format($item->acquisition_value, 0, ',', '.') }}</td> --}}
+                          <td>{{ $item->averange_price }}</td>
                           <td>{!! $item->status_display !!}</td>
                           <td>
                               @permission('logistic-edit')

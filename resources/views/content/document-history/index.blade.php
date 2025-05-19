@@ -66,7 +66,7 @@
           <table class="table table-bordered">
             <thead>
               <tr class="text-center">
-                <th class="align-middle"><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
+                <th class="align-middle"><a class="th-link" href="" data-sort="created_at">Checkout Date</a></th>
                 <th class="align-middle">No. Invoice</th>
                 <th class="align-middle">Name</th>
                 <th class="align-middle">Unit</th>
