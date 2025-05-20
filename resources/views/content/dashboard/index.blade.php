@@ -11,66 +11,6 @@
 
 @section('page-script')
 <script>
-  function showLoading() {
-    $('#loading-indicator').fadeIn(200);
-  }
-
-  function hideLoading() {
-      $('#loading-indicator').fadeOut(200);
-  }
-
-  function fetchData(url, method = 'GET', data = {}, successCallback, errorCallback) {
-    showLoading();
-    console.time('AJAX Request');
-      $.ajax({
-          url: apiUrl + url,
-          method: method,
-          data: data,
-          success: function(response) {
-            console.timeEnd('AJAX Request');
-            hideLoading();
-            successCallback(response);
-          },
-          error: function(err) {
-            hideLoading();
-            if (errorCallback) {
-                errorCallback(err);
-            } else {
-                console.error("AJAX Error:", err);
-            }
-        }
-      });
-  }
-
-  fetchData('/warehouse?get_all=true', 'GET', {}, function(response){
-    warehouseData = response.data;
-    $('#total-product').html(warehouseData.length);
-  });
-
-  fetchData('/warehouse-invoices?include=detail.warehouse&get_all=true', 'GET', {}, function(response){
-    salesData = response.data;
-    $('#total-sales').html(salesData.length);
-    let totalRevenue = 0;
-    salesData.forEach(sale => {
-      if (Array.isArray(sale.detail)) {
-        sale.detail.forEach(detail => {
-          const quantity = parseFloat(detail.quantity) || 0;
-          const avgPrice = detail.warehouse && detail.warehouse.averange_price ? parseFloat(detail.warehouse.averange_price.toString().replace(/,/g, '')) : 0;
-          totalRevenue += quantity * avgPrice;
-        });
-      }
-    });
-    let formattedRevenue = totalRevenue.toLocaleString('id-ID', { style: 'currency', currency: 'IDR' }).replace(/,00$/, '');
-    $('#total-revenue').html(formattedRevenue);
-  });
-
-  fetchData('/warehouse-batches?get_all=true', 'GET', {}, function(response){
-    batchData = response.data;
-    let totalCost = batchData.reduce((sum, batch) => sum + (parseFloat(batch.total_price) || 0), 0);
-    let formattedCost = totalCost.toLocaleString('id-ID', { style: 'currency', currency: 'IDR' }).replace(/,00$/, '');
-    $('#total-cost').html(formattedCost);
-  });
-
   (function () {
     let cardColor, headingColor, axisColor, borderColor, shadeColor;
 
@@ -243,7 +183,7 @@
             <h6 class="mt-1">Last Week</h6>
             <p class="mb-4">Performance 45% 🤩 better compare to last month</p>
             <ul class="list-unstyled m-0 pt-0">
-              <li class="mb-4">
+              {{-- <li class="mb-4">
                 <div class="d-flex align-items-center mb-2">
                   <div class="avatar avatar-sm flex-shrink-0 me-2">
                     <span class="avatar-initial rounded bg-label-primary"><i class="bx bx-trending-up"></i></span>
@@ -254,9 +194,9 @@
                   </div>
                 </div>
                 <div class="progress" style="height:6px;">
-                  <div class="progress-bar bg-primary" style="width: 75%" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                  <div class="progress-bar bg-primary" style="width: {{ $slide_last_month }}%" role="progressbar" aria-valuenow="{{ $slide_last_month }}" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
-              </li>
+              </li> --}}
               <li>
                 <div class="d-flex align-items-center mb-2">
                   <div class="avatar avatar-sm flex-shrink-0 me-2">
@@ -264,11 +204,11 @@
                   </div>
                   <div>
                     <p class="mb-0 lh-1 text-muted text-nowrap">Average Daily Sales</p>
-                    <small class="fw-semibold text-nowrap">$12,398</small>
+                    <small class="fw-semibold text-nowrap">{{ $formattedSaleToday ?? 'Rp 0' }}</small>
                   </div>
                 </div>
                 <div class="progress" style="height:6px;">
-                  <div class="progress-bar bg-success" style="width: 75%" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                  <div class="progress-bar bg-success" style="width:{{ $slide_sale_today }}%" role="progressbar" aria-valuenow="{{ $slide_sale_today }}" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
               </li>
             </ul>
@@ -295,7 +235,7 @@
               <div class="me-2">
                 <p class="mb-0 lh-1">Total Products</p>
               </div>
-              <div class="item-progress" id="total-product"></div>
+              <div class="item-progress">{{ $total_warehouse ?? 0 }}</div>
             </div>
           </li>
           <li class="d-flex mb-4">
@@ -306,7 +246,7 @@
               <div class="me-2">
                 <p class="mb-0 lh-1">Total Sales</p>
               </div>
-              <div class="item-progress" id="total-sales"></div>
+              <div class="item-progress">{{ $total_sale ?? 0 }}</div>
             </div>
           </li>
           <li class="d-flex mb-4">
@@ -317,7 +257,7 @@
               <div class="me-2">
                 <p class="mb-0 lh-1">Total Revenue</p>
               </div>
-              <div class="item-progress" id="total-revenue"></div>
+              <div class="item-progress">{{ $formattedRevenue ?? 0 }}</div>
             </div>
           </li>
           <li class="d-flex">
@@ -328,7 +268,7 @@
               <div class="me-2">
                 <p class="mb-0 lh-1">Total Cost</p>
               </div>
-              <div class="item-progress" id="total-cost"></div>
+              <div class="item-progress">{{ $formattedCost ?? 0 }}</div>
             </div>
           </li>
         </ul>
@@ -375,7 +315,7 @@
       <div class="row mb-3">
         <label class="col-sm-2 col-form-label">In Charge</label>
         <div class="col-sm-10">
-          <input type="text" readonly class="form-control-plaintext" id="exampleFormControlReadOnlyInputPlain1" value="{{ $status->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}" />
+          <input type="text" readonly class="form-control-plaintext" value="{{ $status->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}" />
         </div>
       </div>
       <div class="row justify-content-end">
@@ -385,11 +325,5 @@
       </div>
     </form>
   </div>
-</div>
-
-<div id="loading-indicator" style="display: none; position: fixed; top: 50%; left: 50%;
-    transform: translate(-50%, -50%); z-index: 9999; padding: 20px; background: rgba(0,0,0,0.6);
-    color: white; border-radius: 10px; font-size: 16px;">
-    Loading...
 </div>
 @endsection
