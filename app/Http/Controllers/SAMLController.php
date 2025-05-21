@@ -30,7 +30,7 @@ class SAMLController extends Controller
       if (!hasRole('Admin Logistic')) {
         http_request('post', '/logout');
         session()->flush();
-        return redirect('/')->with('error', 'You not Authorizate');
+        return redirect(config('app_link.sso'))->with('error', 'You not Authorizate');
       }
       return redirect('/')->with('success', 'Welcome Back, ' . session('user')->name);
     }
