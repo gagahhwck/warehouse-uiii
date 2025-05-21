@@ -67,12 +67,13 @@
         </div>
         <div class="card-datatable table-responsive">
             <div class="table-responsive">
-                <table class="table table-striped table-hover border-top">
+                <table class="table table-striped table-hover border-top table-bordered">
                     <thead>
                         <tr>
                             <th>nomor faktur</th>
-                            <th>Nama Pembuat</th>
-                            <th>Unit Pembuat</th>
+                            <th>Pembuat</th>
+                            <th>Penanggung Jawab</th>
+                            <th>Unit Penanggung Jawab</th>
                             <th>Status</th>
                             <th>Tanggal Transaksi</th>
                             <th>Action</th>
@@ -82,15 +83,16 @@
                         @forelse ($response->data as $item)
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
-                            <td>{{ $item->user->name ?? '-' }}</td>
-                            <td>{{ $item->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}</td>
+                            <td>{{ $item->user?->name ?? '-' }}</td>
+                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '-' }}</td>
+                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->position_history?->position->detail_name ?? '-' }}</td>
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>
                                 <a class="btn" href="{{ route('order.edit', $item->invoice_number) }}" title="Show Invoice">
                                         <i class="text-warning fas fa-pen"></i>
                                 </a>
-                                <button type="button" class="btn remove" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
+                                <button type="button" class="btn remove {{ $item->status != 0 ? 'disabled' : '' }}" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
                                   <i class="text-danger fas fa-trash"></i>
                                 </button>
                             </td>

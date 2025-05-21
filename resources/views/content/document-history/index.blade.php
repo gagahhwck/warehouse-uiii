@@ -40,6 +40,22 @@
             <div>
               <form>
                 <div class="input-group">
+                  <select class="form-select" name="month">
+                    <option value="">Select Month</option>
+                    @foreach (range(1, 12) as $month)
+                      <option value="{{ $month }}" {{ request('month') == $month ? 'selected' : '' }}>
+                        {{ DateTime::createFromFormat('!m', $month)->format('F') }}
+                      </option>
+                    @endforeach
+                  </select>
+                  <select class="form-select" name="year">
+                    <option value="">Select Year</option>
+                    @foreach (range(date('Y') - 10, date('Y')) as $year)
+                      <option value="{{ $year }}" {{ request('year') == $year ? 'selected' : '' }}>
+                        {{ $year }}
+                      </option>
+                    @endforeach
+                  </select>
                   <input type="text" class="form-control" name="q" placeholder="Search" value="{{ request('q')}}">
                   <button class="btn btn-outline-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
@@ -50,27 +66,31 @@
           <table class="table table-bordered">
             <thead>
               <tr class="text-center">
-                <th class="align-middle"><a class="th-link" href="#" data-sort="created_at">Checkout Date</a></th>
-                <th class="align-middle"><a class="th-link">No. Invoice</a></th>
-                <th class="align-middle"><a class="th-link">Name</a></th>
-                <th class="align-middle"><a class="th-link">Unit</a></th>
-                <th class="align-middle"><a class="th-link">Item Name</a></th>
-                <th class="align-middle"><a class="th-link">Total Item</a></th>
-                <th class="align-middle"><a class="th-link">Description</a></th>
+                <th class="align-middle"><a class="th-link" href="" data-sort="created_at">Checkout Date</a></th>
+                <th class="align-middle">No. Invoice</th>
+                <th class="align-middle">Name</th>
+                <th class="align-middle">Unit</th>
+                <th class="align-middle">Item Name</th>
+                <th class="align-middle">Total Item</th>
+                <th class="align-middle">Description</th>
               </tr>
             </thead>
             <tbody>
-              @foreach ($response->data as $item)
+              @forelse ($response->data as $item)
               <tr>
                 <td>{{ date('d M Y', strtotime($item->created_at)) }}</td>
-                <td>{{ $item->invoice->invoice_number ?? '' }}</td>
+                <td><a href="{{ $item->invoice->invoice_number ? route('order.edit', $item->invoice->invoice_number) : 'javascript:void(0)' }}">{{ $item->invoice->invoice_number ?? '' }}</a></td>
                 <td>{{ $item->invoice->user->name ?? '' }}</td>
                 <td>{{ $item->invoice->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}</td>
                 <td>{{ $item->warehouse->product_name ?? '' }}</td>
                 <td class="text-center">{{ $item->quantity }}</td>
                 <td>{{ $item->invoice->reason ?? '' }}</td>
               </tr>
-              @endforeach
+              @empty
+              <tr>
+                <td colspan="7" class="text-center">No data available</td>
+              </tr>
+              @endforelse
             </tbody>
           </table>
           <div class="card-footer">

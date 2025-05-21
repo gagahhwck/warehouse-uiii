@@ -37,7 +37,7 @@
         <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
             <ul class="navbar-nav flex-row align-items-center ms-auto">
                 <!-- Language -->
-                <li class="nav-item dropdown me-2 me-xl-0">
+                {{-- <li class="nav-item dropdown me-2 me-xl-0">
                   <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                       <img height="30px" class="fs-3 me-1" src="{{ asset('image/flag/'. (session('locale') ?? 'en') .'.png') }}" alt="">
                   </a>
@@ -55,7 +55,7 @@
                           </a>
                       </li>
                   </ul>
-                </li>
+                </li> --}}
                 <!--/ Language -->
                 <!-- Notification -->
                 <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3 me-xl-2">

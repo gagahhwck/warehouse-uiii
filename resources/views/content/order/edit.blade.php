@@ -4,6 +4,18 @@
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{asset('assets/vendor/libs/flatpickr/flatpickr.css')}}" />
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
+@endsection
+
+@section('vendor-script')
+<script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+<script src="{{asset('assets/vendor/libs/flatpickr/flatpickr.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/cleavejs/cleave-phone.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js')}}"></script>
+<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
+<script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
 @endsection
 
 @section('page-style')
@@ -16,18 +28,24 @@
 </style>
 @endsection
 
-@section('vendor-script')
-<script src="{{asset('assets/vendor/libs/flatpickr/flatpickr.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/cleavejs/cleave-phone.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
-@endsection
-
 @section('page-script')
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
+    $('#inCharge').select2(data_select2({
+        placeholder: 'Pilih Penanggung Jawab',
+        url: apiUrl + '/employees?include=mapping_employee_user.user',
+        callback: (response) => response.data.map(function(item) {
+            return {
+                id: item.mapping_employee_user.user.username,
+                text: item.fullname,
+            }
+        })
+    }));
+
+    $('#inCharge').on('change', function() {
+        $('#inChargeValue').val($(this).val());
+    });
     ajax_remove('.order_remove', (response) => location.reload());
     ajax_submit('#logistic', (response) => location.reload());
     $('.order-decline').click(function(){
@@ -241,16 +259,24 @@
         <div class="row p-sm-3 p-0">
           <div class="col-md-6 col-sm-5 col-12 mb-sm-0 mb-4">
             <h6 class="pb-2">Invoice From:</h6>
-            <p class="mb-1">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name }}</p>
-            <p class="mb-1">{{ $data->user->mapping_employee_user->employment_status_history->employee_identify_number ?? 'No NRP' }}</p>
-            <p class="mb-1">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? 'No Unit' }}</p>
+            <p class="mb-1">{{ $data->user?->name ?? '' }}</p>
+            <div class="mb-1">
+                <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label>
+                <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
+                  @if ($data->person_in_charge)
+                    <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
+                  @endif
+                </select>
+                <span class="invalid-feedback"></span>
+            </div>
+            {{-- <p class="mb-1">{{ $data->user->mapping_employee_user->employment_status_history->employee_identify_number ?? 'No NRP' }}</p>
+            <p class="mb-1">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? 'No Unit' }}</p> --}}
           </div>
         </div>
-
         <hr class="mx-n4" />
-
         <form class="source-item py-sm-3" action="{{ api_url('/order/'. $data->id .'/update') }}" method="POST" id="logistic">
           <div class="mb-3">
+            <input type="text" id="inChargeValue" name="in_charge" value="{{ $data->person_in_charge?->username ?? '' }}" hidden>
             @foreach ($data->detail as $item)
             <div class="mb-3 pt-0 pt-md-4">
               <div class="d-flex border rounded position-relative pe-0">
@@ -258,7 +284,7 @@
                   <div class="col-md-6 col-12 mb-md-0 mb-3 ps-md-0">
                     <p class="mb-2 repeater-title">Item Name</p>
                     <input type="text" class="form-control invoice-item-name mb-2" disabled value="{{ $item->warehouse->product_name ??  'No Product Name' }}" />
-                    <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail !!}</textarea>
+                    <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail ?? 'No Product Detail' !!}</textarea>
                   </div>
                   <div class="col-md-3 col-12 mb-md-0 mb-3">
                     <p class="mb-2 repeater-title">Item Category</p>
@@ -272,11 +298,11 @@
                   </div>
                   <div class="col-md-1 col-12 pe-0">
                     <p class="mb-2 repeater-title">Stock</p>
-                    <p class="mb-0">{{ $item->warehouse->quantity }}</p>
+                    <p class="mb-0">{{ $item->warehouse->available_quantity ?? '0' }}</p>
                   </div>
                 </div>
                 <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                  <button class="btn p-0 order_remove" data-url="{{ api_url('/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                  <button class="btn p-0 {{ $data->status == 0 ? 'order_remove' : 'disabled' }}" data-url="{{ api_url('/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
                 </div>
               </div>
             </div>
@@ -293,7 +319,7 @@
               </div>
               <div>
                 <div class="input-group">
-                  <a href="{{ route('order.pdf', $data->invoice_number) }}" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i></a>
+                  <a href="{{ minio_url($data->pdf) }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
                   <a class="btn btn-secondary" href="{{ route('order.index') }}">Back</a>
                 </div>
               </div>

@@ -68,16 +68,16 @@
             }));
 
             //qurtal barang
-            $('#quartal_code').select2(data_select2({
-                placeholder: 'Pilih Quartal',
-                url: apiUrl + '/quartal',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.quartal_code,
-                        text: item.quartal_name,
-                    }
-                })
-            }));
+            // $('#quartal_code').select2(data_select2({
+            //     placeholder: 'Pilih Quartal',
+            //     url: apiUrl + '/quartal',
+            //     callback: (response) => response.data.map(function(item) {
+            //         return {
+            //             id: item.quartal_code,
+            //             text: item.quartal_name,
+            //         }
+            //     })
+            // }));
 
             // tipe barang
             $('#type_code').select2(data_select2({
@@ -104,16 +104,16 @@
             }));
 
             // tahun quartal
-            $('#year').select2(data_select2({
-                placeholder: 'Pilih Tahun',
-                url: apiUrl + '/year',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.year_code,
-                        text: item.year_name,
-                    }
-                })
-            }));
+            // $('#year').select2(data_select2({
+            //     placeholder: 'Pilih Tahun',
+            //     url: apiUrl + '/year',
+            //     callback: (response) => response.data.map(function(item) {
+            //         return {
+            //             id: item.year_code,
+            //             text: item.year_name,
+            //         }
+            //     })
+            // }));
 
             // Code
             $('#warehouse_code_id').select2(data_select2({
@@ -176,11 +176,11 @@
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                            <label class="form-label">Stock Barang <span style="color: red;">*</span></label></label>
+                            <label class="form-label">Satuan Barang <span style="color: red;">*</span></label></label>
                             <div class="row">
-                                <div class="col">
+                                {{-- <div class="col">
                                     <input type="number" class="form-control" id="quantity" name="quantity">
-                                </div>
+                                </div> --}}
                                 <div class="col">
                                     <select id="unit_id" name="unit_id" class="select2 form-select">
                                     </select>
@@ -191,11 +191,11 @@
                         <div class="mb-1">
                             <div class="gallery row"></div>
                         </div>
-                        <div class="mb-1">
+                        {{-- <div class="mb-1">
                           <label for="select2Basic" class="form-label">Harga Satuan</label>
                           <input type="text" class="form-control thousand" name="acquisition_value">
                           <span class="invalid-feedback"></span>
-                        </div>
+                        </div> --}}
                         <div class="mb-1">
                           <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
                           <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
@@ -215,7 +215,7 @@
                         <label for="sourceIncomeWarehouse" class="form-label">Source Income <span class="text-danger">*</span></label>
                         <select class="form-select" name="source_id" id="sourceIncomeWarehouse"></select>
                       </div>
-                      <div class="mb-1">
+                      {{-- <div class="mb-1">
                           <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
                           <select id="quartal_code" name="quartal_code" class="select2 form-select"></select>
                           <span class="invalid-feedback"></span>
@@ -224,7 +224,7 @@
                           <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
                           <select id="year" name="year_code" class="select2 form-select"></select>
                           <span class="invalid-feedback"></span>
-                      </div>
+                      </div> --}}
                       <div class="mb-1">
                           <label class="form-label">Status <span style="color: red;">*</span></label>
                           <select class="form-control" name="status" id="status">

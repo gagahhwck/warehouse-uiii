@@ -67,4 +67,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
   Route::get('/document-history/word', [DocumentHistoryController::class, 'word'])->name('document-history.word');
+  Route::get('/export-warehouse-card/{id}', [WarehouseController::class, 'export'])->name('export-warehouse-card');
 });
