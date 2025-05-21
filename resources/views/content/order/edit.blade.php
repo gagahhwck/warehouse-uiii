@@ -262,7 +262,7 @@
             <p class="mb-1">{{ $data->user?->name ?? '' }}</p>
             <div class="mb-1">
                 <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label>
-                <select class="form-select" id="inCharge">
+                <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
                   @if ($data->person_in_charge)
                     <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
                   @endif

@@ -73,7 +73,7 @@
                             <th>nomor faktur</th>
                             <th>Pembuat</th>
                             <th>Penanggung Jawab</th>
-                            <th>Unit PJ</th>
+                            <th>Unit Penanggung Jawab</th>
                             <th>Status</th>
                             <th>Tanggal Transaksi</th>
                             <th>Action</th>
@@ -84,7 +84,7 @@
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
                             <td>{{ $item->user?->name ?? '-' }}</td>
-                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</td>
+                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '-' }}</td>
                             <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->position_history?->position->detail_name ?? '-' }}</td>
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
