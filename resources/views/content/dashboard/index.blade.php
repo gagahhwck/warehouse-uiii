@@ -162,7 +162,7 @@
 <h3 class="card-title">Welcome to {{ config('variables.templateDescription') }}</h3>
 <div class="row">
   <!-- Weekly Order Summary -->
-  <div class="col-xl-8 col-12 mb-4">
+  {{-- <div class="col-xl-8 col-12 mb-4">
     <div class="card">
       <div class="row row-bordered m-0">
         <!-- Order Summary -->
@@ -183,20 +183,6 @@
             <h6 class="mt-1">Last Week</h6>
             <p class="mb-4">Performance 45% 🤩 better compare to last month</p>
             <ul class="list-unstyled m-0 pt-0">
-              {{-- <li class="mb-4">
-                <div class="d-flex align-items-center mb-2">
-                  <div class="avatar avatar-sm flex-shrink-0 me-2">
-                    <span class="avatar-initial rounded bg-label-primary"><i class="bx bx-trending-up"></i></span>
-                  </div>
-                  <div>
-                    <p class="mb-0 lh-1 text-muted text-nowrap">Earnings This Month</p>
-                    <small class="fw-semibold text-nowrap">$84,789</small>
-                  </div>
-                </div>
-                <div class="progress" style="height:6px;">
-                  <div class="progress-bar bg-primary" style="width: {{ $slide_last_month }}%" role="progressbar" aria-valuenow="{{ $slide_last_month }}" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </li> --}}
               <li>
                 <div class="d-flex align-items-center mb-2">
                   <div class="avatar avatar-sm flex-shrink-0 me-2">
@@ -216,11 +202,11 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> --}}
   <!--/ Weekly Order Summary -->
 
   <!-- Latest Update -->
-  <div class="col-md-6 col-lg-6 col-xl-4 col-xl-4 mb-4">
+  {{-- <div class="col-md-6 col-lg-6 col-xl-4 col-xl-4 mb-4">
     <div class="card">
       <div class="card-header d-flex align-items-center justify-content-between mb-3">
         <h5 class="card-title mb-0">Latest Update</h5>
@@ -274,7 +260,7 @@
         </ul>
       </div>
     </div>
-  </div>
+  </div> --}}
   <!--/ Latest Update -->
 </div>
 

@@ -45,6 +45,6 @@ class DashboardController extends Controller
       $formattedSaleToday = 'Rp ' . number_format($totalSaleToday, 0, ',', '.');
       $formattedCost = 'Rp ' . number_format($total_cost, 0, ',', '.');
       $formattedRevenue = 'Rp ' . number_format($totalRevenue, 0, ',', '.');
-      return view('content.dashboard.index', compact('status', 'total_warehouse', 'formattedRevenue','total_sale','formattedCost', 'formattedSaleToday', 'totalSaleToday', 'slide_sale_today', 'total_batches', 'warehouses'));
+      return view('content.dashboard.index', compact('status'));
     }
 }
