@@ -71,8 +71,9 @@
                     <thead>
                         <tr>
                             <th>nomor faktur</th>
-                            <th>Nama Pembuat</th>
-                            <th>Unit Pembuat</th>
+                            <th>Pembuat</th>
+                            <th>Penanggung Jawab</th>
+                            <th>Unit PJ</th>
                             <th>Status</th>
                             <th>Tanggal Transaksi</th>
                             <th>Action</th>
@@ -82,8 +83,9 @@
                         @forelse ($response->data as $item)
                         <tr>
                             <td>{{ $item->invoice_number }}</td>
-                            <td>{{ $item->user->name ?? '-' }}</td>
-                            <td>{{ $item->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}</td>
+                            <td>{{ $item->user?->name ?? '-' }}</td>
+                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</td>
+                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->position_history?->position->detail_name ?? '-' }}</td>
                             <td>{!! $item->status_display !!}</td>
                             <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
                             <td>

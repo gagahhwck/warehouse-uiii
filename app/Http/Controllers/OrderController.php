@@ -15,7 +15,7 @@ class OrderController extends Controller
     public function index()
     {
         $response = json_decode(http_request('get', '/order', array_merge([
-            'include'   => 'user.mapping_employee_user.employee.position_history.position.work_location',
+            'include'   => 'user,person_in_charge.mapping_employee_user.employee.position_history.position.work_location',
             'sort'      => 'created_at',
             'order'     => 'DESC'
         ], request()->all())));
