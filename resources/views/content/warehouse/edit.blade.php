@@ -90,6 +90,7 @@
                     $('#stockModal').modal('show');
                     const data = response.data;
                     $('#stockId').val(data.id);
+                    $('#stockModal input[name="restock_date"]').val(data.restock_date);
                     $('#stockModal select[name="quartal"]').val(data.quartal);
                     $('#stockModal select[name="year"]').val(data.year);
                     $('#stockModal input[name="quantity"]').val(data.quantity);
