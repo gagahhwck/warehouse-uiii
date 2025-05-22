@@ -353,7 +353,7 @@
                 <th>Stock Tersedia</th>
                 <th>Harga Satuan</th>
                 <th>Total Harga</th>
-                {{-- <th>Aksi</th> --}}
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -375,14 +375,14 @@
                 <td class="text-end">{{ $item->remaining_quantity }}</td>
                 <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
                 <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
-                {{-- <td>
+                <td>
                   <button class="btn edit-stock" data-id="{{ $item->id }}">
                     <i class="text-warning fa-solid fa-pen m-0"></i>
                   </button>
                   <button type="button" class="btn delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
                     <i class="text-danger fa-solid fa-trash m-0"></i>
                   </button>
-                </td> --}}
+                </td>
               </tr>
               @empty
               <tr>
