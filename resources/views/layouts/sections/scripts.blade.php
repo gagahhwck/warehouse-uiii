@@ -953,7 +953,7 @@
                     if (response.data.length > 0) {
                         let count_notification = 0;
                         $.each(response.data, function(key, item) {
-                          if (item.type == 'App\\Notifications\\WriteLetterNotification') {
+                          if (item.type == 'App\\Notifications\\LogisticNotification') {
                               count_notification++;
                               $('#list-notification').append(`
                                   <li class="list-group-item list-group-item-action dropdown-notifications-item">
