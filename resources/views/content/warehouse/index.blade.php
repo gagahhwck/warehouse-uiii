@@ -69,7 +69,7 @@
             </div>
         </div>
         <div class="card-datatable">
-            <div class="table-responsive-md">
+            <div class="table-responsive">
                 <table class="table table-striped table-hover border-top">
                     <thead>
                         <tr>
