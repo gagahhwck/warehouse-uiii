@@ -264,26 +264,6 @@
               @endif
             </select>
           </div>
-          {{-- <div class="mb-2">
-              <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
-              <select id="quartal_code" name="quartal_code" class="select2 form-select">
-                  @if ($warehouse->quartal_code)
-                      <option value="{{ $warehouse->quartal_code }}">{{ $warehouse->quartal->quartal_name }}
-                      </option>
-                  @endif
-              </select>
-              <span class="invalid-feedback"></span>
-          </div> --}}
-          {{-- <div class="mb-2">
-              <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
-              <select id="year" name="year_code" class="select2 form-select">
-                  @if ($warehouse->year_code)
-                      <option value="{{ $warehouse->year_code }}">{{ $warehouse->year->year_name }}
-                      </option>
-                  @endif
-              </select>
-              <span class="invalid-feedback"></span>
-          </div> --}}
           <div class="mb-2">
               <label class="form-label">Status <span style="color: red;">*</span></label>
               <select class="form-control" name="status" id="status">
