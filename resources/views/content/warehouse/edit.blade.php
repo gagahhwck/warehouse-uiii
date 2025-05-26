@@ -96,10 +96,8 @@
                     console.log(data);
                     if (data.invoice_batches.length > 0) {
                       $('#quantityData').attr('readonly', true);
-                      $('#priceData').attr('readonly', true)
                     } else {
                       $('#quantityData').attr('readonly', false);
-                      $('#priceData').attr('readonly', false)
                     }
                     $('#stockModal').find('.modal-title').text('Edit Stock');
                     $('#stockModal').modal('show');
