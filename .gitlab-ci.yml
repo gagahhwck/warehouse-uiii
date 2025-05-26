@@ -5,7 +5,7 @@ deploy_development:
   stage: development
   image: kroniak/ssh-client
   environment:
-    name: staging
+    name: development
     url: https://dev-logistic.uiii.ac.id
   script:
     - mkdir -p ~/.ssh
