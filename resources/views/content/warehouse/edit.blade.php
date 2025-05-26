@@ -76,6 +76,12 @@
           $('#add-stock').click(function() {
               $('#stockModal').find('.modal-title').text('Tambah Stock');
               $('#stockModal').modal('show');
+              $('#stockId').val('');
+              $('#restockDateData').val('');
+              $('#quartalData').val('');
+              $('#yearData').val('');
+              $('#quantityData').val('');
+              $('#priceData').val('')
           });
 
           $('.edit-stock').click(function(){
@@ -86,15 +92,23 @@
                   type: 'GET',
                   success: function(response) {
                     Swal.close();
+                    const data = response.data;
+                    console.log(data);
+                    if (data.invoice_batches.length > 0) {
+                      $('#quantityData').attr('readonly', true);
+                      $('#priceData').attr('readonly', true)
+                    } else {
+                      $('#quantityData').attr('readonly', false);
+                      $('#priceData').attr('readonly', false)
+                    }
                     $('#stockModal').find('.modal-title').text('Edit Stock');
                     $('#stockModal').modal('show');
-                    const data = response.data;
                     $('#stockId').val(data.id);
-                    $('#stockModal input[name="restock_date"]').val(data.restock_date);
-                    $('#stockModal select[name="quartal"]').val(data.quartal);
-                    $('#stockModal select[name="year"]').val(data.year);
-                    $('#stockModal input[name="quantity"]').val(data.quantity);
-                    $('#stockModal input[name="price"]').val(data.price);
+                    $('#restockDateData').val(data.restock_date);
+                    $('#quartalData').val(data.quartal);
+                    $('#yearData').val(data.year);
+                    $('#quantityData').val(data.quantity);
+                    $('#priceData').val(data.price);
                   }
               });
           });
@@ -145,7 +159,7 @@
               })
           }));
 
-          $('#restock_date').change(function() {
+          $('#restockDateData').change(function() {
               const restockDate = $(this).val();
               if (!restockDate) return;
               const date = new Date(restockDate);
@@ -158,8 +172,8 @@
               else if (month >= 7 && month <= 9) quartal = 3;
               else if (month >= 10 && month <= 12) quartal = 4;
 
-              $('#quartal').val(quartal);
-              $('#year').val(year);
+              $('#quartalData').val(quartal);
+              $('#yearData').val(year);
           });
       });
 
@@ -376,6 +390,7 @@
                 <td colspan="4">Stock Tersedia</td>
                 <td class="text-end">{{ $total_stock }}</td>
                 <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
+                <td></td>
               </tr>
             </thead>
           </table>
@@ -426,34 +441,27 @@
           <input type="text" name="id" id="stockId" hidden>
           <div class="mb-2">
             <label class="form-label">Tahun <span style="color: red;">*</span></label>
-            <input type="date" class="form-control" name="restock_date" id="restock_date" >
+            <input type="date" class="form-control" name="restock_date" id="restockDateData" >
             <span class="invalid-feedback"></span>
           </div>
-          <input type="text" name="quartal" id="quartal" hidden>
-          <input type="text" name="year" id="year" hidden>
-          {{-- <div class="mb-2">
+          <div class="mb-2">
             <label class="form-label">Quartal <span style="color: red;">*</span></label>
-            <select name="quartal" class="form-select">
-              <option value="1">Q1</option>
-              <option value="2">Q2</option>
-              <option value="3">Q3</option>
-              <option value="4">Q4</option>
-            </select>
+            <input class="form-control" type="text" id="quartalData" name="quartal" readonly>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
             <label class="form-label">Tahun <span style="color: red;">*</span></label>
-            <select id="yearSelect" name="year" class="select2 form-select"></select>
+            <input class="form-control" type="text" id="yearData" name="year" readonly>
             <span class="invalid-feedback"></span>
-          </div> --}}
+          </div>
           <div class="mb-1">
               <label class="form-label">Quantity</label>
-              <input type="number" class="form-control" name="quantity">
+              <input type="number" class="form-control" name="quantity" id="quantityData">
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-1">
             <label class="form-label">Harga</label>
-            <input type="text" class="form-control thousand" name="price">
+            <input type="text" class="form-control thousand" name="price" id="priceData">
             <span class="invalid-feedback"></span>
           </div>
         </div>

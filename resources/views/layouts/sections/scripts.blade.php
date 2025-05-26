@@ -567,7 +567,8 @@
                             }
                         },
                         error: function(xhr, status, error) {
-                            toastr.error(xhr.message);
+                          console.log(xhr);
+                            toastr.error(JSON.parse(xhr.responseText).message);
                         },
                         complete: function() {
                             Swal.close();
