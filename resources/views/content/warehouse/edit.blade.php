@@ -111,6 +111,41 @@
               });
           });
 
+          $('.show-stock').click(function(){
+            loading();
+            $.ajax({
+              url: apiUrl + '/stock-history/' + $(this).data('id'),
+              type: 'GET',
+              success: function(res){
+                Swal.close();
+                let data = res.data;
+                $("#batchTransactionModal").find('.modal-title').text('Batch Transaction');
+                $('#batchTransactionModal').modal('show');
+                $('#resultBatch').html('');
+                if (data.invoice_batches.length > 0) {
+                  data.invoice_batches.forEach(function(item) {
+                    console.log(item);
+                    $('#resultBatch').append(`
+                      <tr>
+                        <td><a href="${baseUrl}/order/${item.invoice_detail.invoice.invoice_number}/edit">${item.invoice_detail.invoice.invoice_number}</a></td>
+                        <td class="text-end">${item.quantity_used}</td>
+                      </tr>
+                    `);
+                  });
+                } else {
+                  $('#resultBatch').append(`
+                    <tr>
+                      <td colspan="2" class="text-center">No Batch Transaction</td>
+                    </tr>
+                  `);
+                }
+              },
+              error: function(res){
+
+              }
+            });
+          });
+
           // satuan barang
           $('#unit_id').select2(data_select2({
               placeholder: 'Pilih Satuan Barang',
@@ -194,7 +229,6 @@
                                           alt="">
                                   </div>
                               </div>
-
                               `)
                       }
 
@@ -253,11 +287,6 @@
             <label class="form-label">Detail Barang</label>
             <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
           </div>
-          {{-- <div class="mb-2">
-            <label for="select2Basic" class="form-label">Harga Satuan</label>
-            <input type="text" name="acquisition_value" id="acquisition_value" class="form-control thousand" value="{{ $warehouse->acquisition_value }}">
-            <span class="invalid-feedback"></span>
-          </div> --}}
         </div>
         <div class="col">
           <div class="mb-2">
@@ -369,10 +398,13 @@
                 <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
                 <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
                 <td>
-                  <button class="btn edit-stock" data-id="{{ $item->id }}">
+                  <button class="btn px-2 edit-stock" data-id="{{ $item->id }}">
                     <i class="text-warning fa-solid fa-pen m-0"></i>
                   </button>
-                  <button type="button" class="btn delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
+                  <button class="btn px-0 show-stock" data-id="{{ $item->id }}">
+                    <i class="text-primary fa-solid fa-info-circle m-0"></i>
+                  </button>
+                  <button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
                     <i class="text-danger fa-solid fa-trash m-0"></i>
                   </button>
                 </td>
@@ -468,6 +500,30 @@
             <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="batchTransactionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>No Invoice</th>
+                <th>Terpakai</th>
+              </tr>
+            </thead>
+            <tbody id="resultBatch"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </div>
