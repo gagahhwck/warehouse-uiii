@@ -24,7 +24,6 @@ class DocumentHistoryController extends Controller
     public function index()
     {
       $response = $this->getInvoiceDetail();
-      dd($response);
       return view('content.document-history.index', compact('response'));
     }
 
