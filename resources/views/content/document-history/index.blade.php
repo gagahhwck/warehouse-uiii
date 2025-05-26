@@ -66,13 +66,17 @@
           <table class="table table-bordered">
             <thead>
               <tr class="text-center">
-                <th class="align-middle"><a class="th-link" href="" data-sort="created_at">Checkout Date</a></th>
-                <th class="align-middle">No. Invoice</th>
-                <th class="align-middle">Name</th>
-                <th class="align-middle">Unit</th>
-                <th class="align-middle">Item Name</th>
-                <th class="align-middle">Total Item</th>
-                <th class="align-middle">Description</th>
+                <th class="align-middle"><a class="th-link" href="" data-sort="created_at">Tgl Checkout</a></th>
+                <th class="align-middle">No Invoice</th>
+                <th class="align-middle">Penanggung Jawab</th>
+                <th class="align-middle">Unit Penanggung Jawab</th>
+                <th class="align-middle">Nama Barang</th>
+                <th class="align-middle">Jumlah Barang</th>
+                <th class="align-middle">Harga Satuan</th>
+                <th class="align-middle">Total Harga</th>
+                <th class="align-middle">Kuartal</th>
+                <th class="align-middle">Tahun</th>
+                <th class="align-middle">Catatan</th>
               </tr>
             </thead>
             <tbody>
