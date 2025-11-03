@@ -267,7 +267,7 @@
                     <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
                   @endif
                 </select> --}}
-                <input type="text" class="form-control" id="inCharge" value="{{ $data->person_in_charge ?? 'Tidak Ada Penanggung Jawab' }}" disabled>
+                <input type="text" class="form-control" value="{{ $data->in_charge ?? 'Tidak Ada Penanggung Jawab' }}" disabled>
                 <span class="invalid-feedback"></span>
             </div>
           </div>

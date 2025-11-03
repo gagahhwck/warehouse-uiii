@@ -219,7 +219,7 @@
 						<table>
 							<tr>
 								<td>
-                                    <b>WSC</b> (warehouse system campus) <br>
+                                    <b>WSC</b> (Warehouse System Campus) <br>
 									Nomor Faktur :<b> {{ $response[0]->invoice_number }}</b><br />
 									Tanggal Pesan: <b>{{ tgl(date('Y-m-d',strtotime($response[0]->created_at))) }}</b><br />
 								</td>
@@ -235,7 +235,7 @@
 								<td>
                                     <b>DITUNJUKAN UNTUK</b><br />
 									{{ $response[0]->user->name }}<br />
-									{{ $response[0]->user->mapping_employee_user->employment_status_history->employee_identify_number ?? '-' }}<br />
+									{{ $response[0]->user->in_charge ?? '-' }}<br />
                   {{ $response[0]->user->mapping_employee_user->employee->position_history->position->detail_name ?? '-' }}
 								</td>
 							</tr>
