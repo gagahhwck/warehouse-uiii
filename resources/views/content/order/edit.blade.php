@@ -259,16 +259,15 @@
         <div class="row p-sm-3 p-0">
           <div class="col-md-6 col-sm-5 col-12 mb-sm-0 mb-4">
             <h6 class="pb-2">Invoice From:</h6>
-            <p class="mb-1">{{ $data->user?->name ?? '' }}</p>
+            {{-- <p class="mb-1">{{ $data->user?->name ?? '' }}</p> --}}
             <div class="mb-1">
-                <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label>
+                {{-- <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label> --}}
                 {{-- <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
                   @if ($data->person_in_charge)
                     <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
                   @endif
                 </select> --}}
                 <input type="text" class="form-control" value="{{ $data->in_charge ?? 'Tidak Ada Penanggung Jawab' }}" disabled>
-                <span class="invalid-feedback"></span>
             </div>
           </div>
         </div>
