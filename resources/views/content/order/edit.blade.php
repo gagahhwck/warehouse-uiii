@@ -262,15 +262,14 @@
             <p class="mb-1">{{ $data->user?->name ?? '' }}</p>
             <div class="mb-1">
                 <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label>
-                <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
+                {{-- <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
                   @if ($data->person_in_charge)
                     <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
                   @endif
-                </select>
+                </select> --}}
+                <input type="text" class="form-control" id="inCharge" value="{{ $data->person_in_charge ?? 'Tidak Ada Penanggung Jawab' }}" disabled>
                 <span class="invalid-feedback"></span>
             </div>
-            {{-- <p class="mb-1">{{ $data->user->mapping_employee_user->employment_status_history->employee_identify_number ?? 'No NRP' }}</p>
-            <p class="mb-1">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? 'No Unit' }}</p> --}}
           </div>
         </div>
         <hr class="mx-n4" />
