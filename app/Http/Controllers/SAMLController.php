@@ -12,11 +12,6 @@ class SAMLController extends Controller
 {
   public function acs(Request $request)
   {
-    $auth = new Auth(config('php-saml'));
-    $auth->processResponse($request->session()->get('requestId'));
-    if (count($auth->getErrors()) > 0 || !$auth->isAuthenticated()) {
-      return redirect('/login')->with('error', 'An error occurred processing SAML response');
-    }
     $response = Http::withOptions(['verify' => false])->withHeaders([
       'key'       => config('setting.api_key'),
       'user-agent' => request()->userAgent(),
