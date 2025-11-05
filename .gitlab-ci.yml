@@ -8,5 +8,6 @@ deploy-job:
     - git stash
     - git pull
     - docker exec logistic-uiii bash -c 'composer update'
+    - docker restart logistic-uiii
   tags:
     - runner-vm-102
