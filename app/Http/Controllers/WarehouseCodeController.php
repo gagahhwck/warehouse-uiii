@@ -13,7 +13,7 @@ class WarehouseCodeController extends Controller
      */
     public function index()
     {
-      $response = json_decode(http_request('get', '/warehouse-code', request()->all()));
+      $response = json_decode(http_request('get',config('api.lms'). '/warehouse-code', request()->all()));
       // dd($response);
       return view('content.warehouse-code.index', compact('response'));
     }
@@ -36,7 +36,7 @@ class WarehouseCodeController extends Controller
      */
     public function store(Request $request)
     {
-      $response = http_request('post', '/warehouse-code', $request->all());
+      $response = http_request('post',config('api.lms'). '/warehouse-code', $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
     }
@@ -83,7 +83,7 @@ class WarehouseCodeController extends Controller
      */
     public function destroy($id)
     {
-      $response = http_request('delete', '/warehouse-code/' . $id);
+      $response = http_request('delete',config('api.lms'). '/warehouse-code/' . $id);
       return response()->json($response->json(), $response->status());
     }
 }

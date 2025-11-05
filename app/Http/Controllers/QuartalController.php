@@ -20,21 +20,21 @@ class QuartalController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/quartal', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/quartal', request()->all()));
         // dd($response);
         return view('content.quartal.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/quartal', $request->all());
+        $response = http_request('post',config('api.lms'). '/quartal', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($quartal_code)
     {
-        $response = http_request('delete', '/quartal/' . $quartal_code);
+        $response = http_request('delete',config('api.lms'). '/quartal/' . $quartal_code);
         return response()->json($response->json(), $response->status());
     }
 }

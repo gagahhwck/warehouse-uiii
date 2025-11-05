@@ -20,20 +20,20 @@ class DetailitemController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/itemdetail', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/itemdetail', request()->all()));
         return view('content.item-detail.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/itemdetail', $request->all());
+        $response = http_request('post',config('api.lms'). '/itemdetail', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($id)
     {
-        $response = http_request('delete', '/itemdetail/' . $id);
+        $response = http_request('delete',config('api.lms'). '/itemdetail/' . $id);
         return response()->json($response->json(), $response->status());
     }
 }

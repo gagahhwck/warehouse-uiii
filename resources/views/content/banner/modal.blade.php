@@ -6,7 +6,7 @@
                     <h3 id="title-modal"></h3>
                     <p id="ket-modal"></p>
                 </div>
-                <form id="banner" action="{{ api_url('/content-warehouse') }}" method="post"
+                <form id="banner" action="{{ api_url('lms','/content-warehouse') }}" method="post"
                     enctype="multipart/form-data">
                     @csrf
                     @method('post')

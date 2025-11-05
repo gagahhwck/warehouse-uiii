@@ -13,7 +13,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/category', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/category', request()->all()));
         return view('content.category.index', compact('response'));
     }
 
@@ -81,7 +81,7 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-        $response = http_request('delete', '/category/' . $id);
+        $response = http_request('delete',config('api.lms'). '/category/' . $id);
         return response()->json($response->json(), $response->status());
     }
 }

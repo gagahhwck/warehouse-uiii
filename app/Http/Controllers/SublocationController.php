@@ -20,20 +20,20 @@ class SublocationController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/sub-location', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/sub-location', request()->all()));
         return view('content.sub-location.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/sub-location', $request->all());
+        $response = http_request('post',config('api.lms'). '/sub-location', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($code_sublocation)
     {
-        $response = http_request('delete', '/sub-location/' . $code_sublocation);
+        $response = http_request('delete',config('api.lms'). '/sub-location/' . $code_sublocation);
         return response()->json($response->json(), $response->status());
     }
 }

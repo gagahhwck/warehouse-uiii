@@ -165,7 +165,7 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            <form id="warehouse" action="{{ api_url('/warehouse') }}" method="post">
+            <form id="warehouse" action="{{ api_url('lms','/warehouse') }}" method="post">
                 @csrf
                 @method('post')
                 <div class="row">

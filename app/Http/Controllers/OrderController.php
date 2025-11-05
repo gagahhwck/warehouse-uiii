@@ -14,7 +14,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/order', array_merge([
+        $response = json_decode(http_request('get',config('api.lms'). '/order', array_merge([
             'include'   => 'user,person_in_charge.mapping_employee_user.employee.position_history.position.work_location',
             'sort'      => 'created_at',
             'order'     => 'DESC'
@@ -51,7 +51,7 @@ class OrderController extends Controller
      */
     public function show($invoice_number)
     {
-        $response = (http_request('get', '/order/' . $invoice_number, request()->all()));
+        $response = (http_request('get',config('api.lms'). '/order/' . $invoice_number, request()->all()));
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
@@ -64,7 +64,7 @@ class OrderController extends Controller
      */
     public function edit($invoice_number)
     {
-        $data = json_decode(http_request('get', '/order/' . $invoice_number))->data;
+        $data = json_decode(http_request('get',config('api.lms'). '/order/' . $invoice_number))->data;
         return view('content.order.edit', compact('data'));
     }
 
@@ -90,14 +90,14 @@ class OrderController extends Controller
      */
     public function destroy($id)
     {
-      $response = http_request('delete', '/order/' . $id);
+      $response = http_request('delete',config('api.lms'). '/order/' . $id);
       return response()->json($response->json(), $response->status());
     }
 
     public function pdf($invoice_number) //revisi ikutin seperti slip gaji
     {
-      $response = json_decode(http_request('get', '/pdf/' . $invoice_number, request()->all()))->data;
-      $qrcode = '<img src="data:image/png;base64,' . http_request('get', '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
+      $response = json_decode(http_request('get',config('api.lms'). '/pdf/' . $invoice_number, request()->all()))->data;
+      $qrcode = '<img src="data:image/png;base64,' . http_request('get',config('api.lms'). '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
       $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
 
       return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
@@ -105,14 +105,14 @@ class OrderController extends Controller
 
     public function approved(Request $request, $id)
     {
-      $response = http_request('post', '/approved/' . $id, $request->all());
+      $response = http_request('post',config('api.lms'). '/approved/' . $id, $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
     }
 
     public function decline(Request $request, $id)
     {
-      $response = http_request('post', '/decline/' . $id, $request->all());
+      $response = http_request('post',config('api.lms'). '/decline/' . $id, $request->all());
       $result = json_decode($response->getBody());
       return response()->json($result, $response->status());
     }

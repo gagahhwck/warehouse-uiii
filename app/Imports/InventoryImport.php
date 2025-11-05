@@ -44,7 +44,7 @@ class InventoryImport implements ToCollection
         unset($collection[2]);
         set_time_limit(0);
 
-        $response = http_request('post', '/inventory/import', ['data' => $collection]);
+        $response = http_request('post',config('api.lms'). '/inventory/import', ['data' => $collection]);
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }

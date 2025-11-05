@@ -119,7 +119,7 @@
                                   </button>
                                   @permission('content-warehouse-delete')
                                       <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                          data-url="{{ api_url('/content-warehouse/' . $item->id) }}">
+                                          data-url="{{ api_url('lms','content-warehouse/' . $item->id) }}">
                                           <i class="text-danger fas fa-trash"></i>
                                       </button>
                                   @endpermission

@@ -8,7 +8,7 @@ class ReportWarehouseController extends Controller
 {
   public function index()
   {
-    $response = json_decode(http_request('get', '/warehouse-code', array_merge([
+    $response = json_decode(http_request('get',config('api.lms'). '/warehouse-code', array_merge([
       'include' => 'warehouses'
     ], request()->all())));
     return view('content.Report.index', compact('response'));

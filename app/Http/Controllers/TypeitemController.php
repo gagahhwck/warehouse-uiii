@@ -20,20 +20,20 @@ class TypeitemController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/itemgroup', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/itemgroup', request()->all()));
         return view('content.item-type.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/itemgroup', $request->all());
+        $response = http_request('post',config('api.lms'). '/itemgroup', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($id)
     {
-        $response = http_request('delete', '/itemgroup/' . $id);
+        $response = http_request('delete',config('api.lms'). '/itemgroup/' . $id);
         return response()->json($response->json(), $response->status());
     }
 }

@@ -272,7 +272,7 @@
           </div>
         </div>
         <hr class="mx-n4" />
-        <form class="source-item py-sm-3" action="{{ api_url('/order/'. $data->id .'/update') }}" method="POST" id="logistic">
+        <form class="source-item py-sm-3" action="{{ api_url('lms','/order/'. $data->id .'/update') }}" method="POST" id="logistic">
           <div class="mb-3">
             <input type="text" id="inChargeValue" name="in_charge" value="{{ $data->person_in_charge?->username ?? '' }}" hidden>
             @foreach ($data->detail as $item)
@@ -300,7 +300,7 @@
                   </div>
                 </div>
                 <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                  <button class="btn p-0 {{ $data->status == 0 ? 'order_remove' : 'disabled' }}" data-url="{{ api_url('/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                  <button class="btn p-0 {{ $data->status == 0 ? 'order_remove' : 'disabled' }}" data-url="{{ api_url('lms','/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
                 </div>
               </div>
             </div>

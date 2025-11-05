@@ -191,17 +191,13 @@ if (!function_exists('tgl')) {
     );
     $pecahkan = explode('-', $tanggal);
 
-    // variabel pecahkan 0 = tanggal
-    // variabel pecahkan 1 = bulan
-    // variabel pecahkan 2 = tahun
-
     return $pecahkan[2] . ' ' . $bulan[(int)$pecahkan[1]] . ' ' . $pecahkan[0];
   }
 }
 if (!function_exists('setting')) {
   function setting()
   {
-    return json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->post(config('setting.api_url') . '/setting')->getBody())->data;
+    return json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->post(config('api.gw') . '/setting')->getBody())->data;
   }
 }
 if (!function_exists('sso')) {
@@ -217,15 +213,20 @@ if (!function_exists('minio_url')) {
   }
 }
 if (!function_exists('api_url')) {
-  function api_url($value)
+  function api_url($app, $value)
   {
-    return config('setting.api_url_js') . $value;
+    return config('api.' . $app) . (substr($value, 0, 1) == '/' ? $value : '/' . $value);
   }
 }
 if (!function_exists('http_request')) {
   function http_request($method, $url, $data = [], $file = [])
   {
-    $response = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')]);
+    $response = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders([
+      'key'       => config('setting.api_key'),
+      'user-agent'=> request()->userAgent(),
+      'ip'        => request()->ip(),
+      'log-name'  => config('app.name')
+    ])->timeout(30000);
     $file_names = [];
     foreach ($file as $key => $item) {
       if (is_array($item)) {
@@ -233,34 +234,37 @@ if (!function_exists('http_request')) {
           if ($item2 != null) {
             $data[$key][$key2] = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
               ->attach('attachment', file_get_contents($item2->getRealPath()), $item2->getClientOriginalName())
-              ->attach('path', config('app.name') . '/' . $key)
-              ->post(config('setting.api_url') . '/file')->json()['data'];
-            $file_names[] = $data[$key][$key2];
+              ->attach('path', config('app.name') . '/' . $key )
+              ->post(config('api.gw') . '/file')->json()['data'];
+              $file_names[] = $data[$key][$key2];
           }
         }
       } else {
         if ($item != null) {
           $data[$key] = Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
-            ->attach('attachment', file_get_contents($item->getRealPath()), $item->getClientOriginalName())
-            ->attach('path', config('app.name') . '/' . $key)
-            ->post(config('setting.api_url') . '/file')->json()['data'];
+              ->attach('attachment', file_get_contents($item->getRealPath()), $item->getClientOriginalName())
+              ->attach('path', config('app.name') . '/' . $key )
+              ->post(config('api.gw') . '/file')->json()['data'];
           $file_names[] = $data[$key];
         }
       }
     }
-    $response = $response->$method(config('setting.api_url') . $url, array_merge($data, ['log_name' => config('app.name'), 'ip_address' => request()->ip(), 'user_agent' => request()->userAgent()]));
-    // dd($response->json());
+    $response = $response->$method($url, $data);
     if ($response->failed()) {
-      foreach ($file_names as $key => $item) {
-        Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
-          ->delete(config('setting.api_url') . '/file', ['path' => $item])->json()['data'];
-      }
+        foreach ($file_names as $key => $item) {
+          Http::withOptions(['verify' => false])->withToken(session('token'))->withHeaders(['key' => config('setting.api_key')])
+              ->delete(config('api.gw') . '/file', ['path' => $item])->json()['data'];
+        }
+    }
+    if ($response->status() == 401) {
+      session()->flush();
+      return redirect('login');
     }
     if ($response->status() == 403) {
-      throw new HttpException(403, $response->json()['message']);
+      throw new HttpException(403, isset($response->json()['message']) ? $response->json()['message'] : '');
     }
     if ($response->status() == 404) {
-      throw new HttpException(404, $response->json()['message']);
+      throw new HttpException(404, isset($response->json()['message']) ? $response->json()['message'] : '');
     }
     return $response;
   }

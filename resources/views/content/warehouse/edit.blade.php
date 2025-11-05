@@ -249,7 +249,7 @@
 @section('content')
 <div class="card mb-3">
   <div class="card-body">
-    <form id="warehouse" action="{{ api_url('/warehouse/'.$warehouse->id) }}" method="post">
+    <form id="warehouse" action="{{ api_url('lms','/warehouse/'.$warehouse->id) }}" method="post">
       @csrf
       @method('post')
       <div class="row">
@@ -345,7 +345,7 @@
             <div class="swiper-wrapper">
               @foreach ($warehouse->images as $image)
               <div class="swiper-slide" style="background-image:url({{ $image->name }})">
-                <button class="btn close-btn remove-image" data-url="{{ api_url('/warehouse-image/'.$image->id) }}">
+                <button class="btn close-btn remove-image" data-url="{{ api_url('lms','/warehouse-image/'.$image->id) }}">
                   <i class="fa-solid fa-circle-xmark"></i>
                 </button>
               </div>
@@ -404,7 +404,7 @@
                   <button class="btn px-0 show-stock" data-id="{{ $item->id }}">
                     <i class="text-primary fa-solid fa-info-circle m-0"></i>
                   </button>
-                  <button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('/stock-history/'.$item->id) }}">
+                  <button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('lms','/stock-history/'.$item->id) }}">
                     <i class="text-danger fa-solid fa-trash m-0"></i>
                   </button>
                 </td>
@@ -433,7 +433,7 @@
 <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
-      <form id="warehouse-image" action="{{ api_url('/warehouse-image') }}" method="post" enctype="multipart/form-data">
+      <form id="warehouse-image" action="{{ api_url('lms','/warehouse-image') }}" method="post" enctype="multipart/form-data">
         @csrf
         @method('post')
         <div class="modal-body">
@@ -463,7 +463,7 @@
         <h5 class="modal-title"></h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form id="warehouseStock" action="{{ api_url('/stock-history') }}" method="post">
+      <form id="warehouseStock" action="{{ api_url('lms','/stock-history') }}" method="post">
         @csrf
         @method('post')
         <div class="modal-body">

@@ -49,6 +49,7 @@
 <script>
     const apiUrl = "{{ config('setting.api_url_js') }}";
     const apiKey = "{{ config('setting.api_key') }}";
+    const minioUrl = "{{ config('filesystems.disks.s3.endpoint') . '/' . config('filesystems.disks.s3.bucket') }}"
     const authorization = "{{ session('token') }}";
     const csrfToken = "{{ csrf_token() }}";
     $.ajaxSetup({

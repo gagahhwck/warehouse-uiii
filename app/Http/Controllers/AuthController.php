@@ -17,7 +17,7 @@ class AuthController extends Controller
 
   public function logout(Request $request)
   {
-    http_request('post', '/logout');
+    http_request('post',config('api.gw'). '/logout');
     session()->flush();
 
     $auth = new Auth(config('php-saml'));
