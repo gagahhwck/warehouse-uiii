@@ -22,7 +22,7 @@ class SAMLController extends Controller
       'user-agent' => request()->userAgent(),
       'ip'        => request()->ip(),
       'log-name'  => 'Logistic',
-    ])->post(config('setting.api_url') . '/saml/login', $request->all());
+    ])->post(config('api.gw') . '/saml/login', $request->all());
     if (isset($response->json()['token'])) {
       session(['token' => $response->json()['token']], $response->json()['expires_in']);
       $response = json_decode(http_request('get',config('api.gw'). '/profile'));
