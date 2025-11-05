@@ -1,7 +1,7 @@
 services:
   app:
     image: maulanakevinp/frankenphp82-sqlsrv:latest
-    container_name: logistic-development
+    container_name: logistic-uiii
     working_dir: /app
     volumes:
         - ../../:/app
@@ -9,4 +9,4 @@ services:
         - "${APP_PORT:-8310}:80"
     restart: always
 
-name: logistic-development
+name: logistic-uiii
