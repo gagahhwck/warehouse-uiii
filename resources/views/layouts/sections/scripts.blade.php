@@ -955,6 +955,8 @@
                 'key' : apiKey
             },
             success: function(response) {
+              console.log(response);
+
                 if (response.success) {
                     if (response.data.length > 0) {
                         let count_notification = 0;

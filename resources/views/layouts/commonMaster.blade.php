@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="{{ session()->get('locale') ?? app()->getLocale() }}"
-    class="{{ $configData['style'] }}-style {{ $navbarFixed ?? '' }} {{ $menuFixed ?? '' }} {{ $menuCollapsed ?? '' }} {{ $footerFixed ?? '' }} {{ $customizerHidden ?? '' }}"
-    dir="{{ $configData['textDirection'] }}"
-    data-theme="{{ $configData['theme'] === 'theme-semi-dark' ? ($configData['layout'] !== 'horizontal' ? $configData['theme'] : 'theme-default') : $configData['theme'] }}"
-    data-assets-path="{{ asset('/assets') . '/' }}" data-base-url="{{ url('/') }}" data-framework="laravel"
-    data-template="{{ $configData['layout'] . '-menu-' . $configData['theme'] . '-' . $configData['style'] }}">
+<html lang="{{ session()->get('locale') ?? app()->getLocale() }}" class="{{ $configData['style'] }}-style {{ $navbarFixed ?? '' }} {{ $menuFixed ?? '' }} {{ $menuCollapsed ?? '' }} {{ $footerFixed ?? '' }} {{ $customizerHidden ?? '' }}" dir="{{ $configData['textDirection'] }}" data-theme="{{ (($configData['theme'] === 'theme-semi-dark') ? (($configData['layout'] !== 'horizontal') ? $configData['theme'] : 'theme-default') :  $configData['theme']) }}" data-assets-path="{{ asset('/assets') . '/' }}" data-base-url="{{url('/')}}" {!! session('token') ? 'data-api-url="'. config('setting.api_url_js') .'"' : '' !!} {!! session('token') ? 'data-api-key="'. config('setting.api_key') .'"' : '' !!} data-csrf-token="{{ csrf_token() }}" data-framework="laravel" data-template="{{ $configData['layout'] . '-menu-' . $configData['theme'] . '-' . $configData['style'] }}">
 
 <head>
     <meta charset="utf-8" />
