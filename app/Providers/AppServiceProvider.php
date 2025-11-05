@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,8 +27,8 @@ class AppServiceProvider extends ServiceProvider
    */
   public function boot()
   {
-    if ($this->app->environment('production')) {
-      \URL::forceScheme('https');
+    if (config('app.env') !== 'local') {
+      URL::forceScheme('https');
     }
 
     Blade::if('permission', function ($permission) {
