@@ -4,7 +4,7 @@ services:
     container_name: logistic-uiii
     working_dir: /app
     volumes:
-        - ../../:/app
+        - ./:/app
     ports:
         - "${APP_PORT:-8310}:80"
     restart: always
