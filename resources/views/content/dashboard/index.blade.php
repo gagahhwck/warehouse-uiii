@@ -37,7 +37,9 @@
       const todaySales = orders.filter(o => o.status == '2' && o.created_at.startsWith(today)).length;
 
       // Total pengeluaran hari ini
-      const todayExpenses = orders.reduce((sum, o) => {
+      const todayExpenses = orders
+      .filter(o => o.created_at.startsWith(today)) // hanya order hari ini
+      .reduce((sum, o) => {
         const orderTotal = o.detail?.reduce((subtotal, d) => {
           const harga = parseFloat((d.warehouse?.averange_price || "0").replace(/,/g, ""));
           const qty = parseFloat(d.quantity || 0);
@@ -45,6 +47,7 @@
         }, 0);
         return sum + orderTotal;
       }, 0);
+
 
       // Update dashboard
       $('#totalTranscationToday').text(todayTransactions);
