@@ -47,7 +47,7 @@
 <script src="{{ asset(mix('assets/js/main.js')) }}"></script>
 @include('_partials.alerts')
 <script>
-    const "{{ config('api.lms') }}" = "{{ config('setting.api_url_js') }}";
+    const apiUrl = "{{ config('setting.api_url_js') }}";
     const apiKey = "{{ config('setting.api_key') }}";
     const minioUrl = "{{ config('filesystems.disks.s3.endpoint') . '/' . config('filesystems.disks.s3.bucket') }}"
     const authorization = "{{ session('token') }}";
@@ -264,6 +264,7 @@
             }]
         };
     }
+
 
     function tiny_editor(element) {
         var default_font = "Halyard Text"
@@ -942,8 +943,12 @@
 
 @if (session('token'))
     <script>
+        const notification = [
+          'App\\Notifications\\LogisticNotification',
+        ];
+
         $.ajax({
-            url: "{{ config('api.lms') }}" + '/notification',
+            url: "{{ config('api.gw') }}" + '/notification',
             type: 'GET',
             headers: {
                 'Authorization': 'Bearer ' + authorization,
@@ -954,7 +959,14 @@
                     if (response.data.length > 0) {
                         let count_notification = 0;
                         $.each(response.data, function(key, item) {
-                          if (item.type == 'App\\Notifications\\LogisticNotification') {
+                          if (notification.includes(item.type)) {
+                              var $name = item.data.name || 'User';
+                              if (typeof item.data.avatar === 'undefined' || !item.data.avatar) {
+                                var states = ['success','danger','warning','info','dark','primary','secondary'];
+                                var $state = states[Math.floor(Math.random() * states.length)];
+                                var initials = ($name.match(/\b\w/g) || []).join('').toUpperCase().slice(0,2);
+                                item.data.avatar = '<span class="avatar-initial rounded-circle bg-label-' + $state + '">' + initials + '</span>';
+                              }
                               count_notification++;
                               $('#list-notification').append(`
                                   <li class="list-group-item list-group-item-action dropdown-notifications-item">
@@ -985,7 +997,7 @@
             event.preventDefault();
             let btn = $(this);
             $.ajax({
-                url: "{{ config('api.lms') }}" + '/mark-notification',
+                url: "{{ config('api.gw') }}" + '/mark-notification',
                 type: 'POST',
                 headers: {
                     'Authorization': 'Bearer ' + authorization,
@@ -1000,6 +1012,12 @@
                     }
                 }
             })
+        });
+
+        $('#customer-support').on('click', function() {
+          window.open('https://wa.me/6287771257208?text=mohon%20dibantu', '_blank');
+            // $('#live-chat').removeClass('d-none');
+            // $('#customer-support').addClass('d-none');
         });
     </script>
 @endif

@@ -110,7 +110,7 @@
     },
     error: function(xhr, status, error) {
       console.error('Error fetching orders:', error);
-      alert('Gagal memuat data dari API.');
+      toastr.error('Gagal memuat data dashboard.');
     },
     complete: function() {
       hideLoading();
