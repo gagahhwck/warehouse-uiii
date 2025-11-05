@@ -1,18 +1,12 @@
 stages:
-  - development
+  - deploy
 
-deploy_development:
-  stage: development
-  image: kroniak/ssh-client
-  environment:
-    name: development
-    url: https://dev-logistic.uiii.ac.id
+deploy-job:
+  stage: deploy
   script:
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
-    - echo "$PRIVATE_KEY_live" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh gagah@192.168.74.102 "./update-logistic.sh"
-  only:
-    - development
+    - cd /home/gagah/public_html/logistic-uiii
+    - git stash
+    - git pull
+    - docker exec logistic-development bash -c 'composer update'
+  tags:
+    - runner-vm-102
