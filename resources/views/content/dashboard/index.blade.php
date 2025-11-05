@@ -21,8 +21,12 @@
   };
 
   showLoading();
+
+  const now = new Date();
+  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
+  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0];
   $.ajax({
-    url: "{{ config('api.lms') }}" + '/order?include=detail.warehouse&month=' + (new Date().getMonth() + 1),
+    url: "{{ config('api.lms') }}" + '/order?include=detail.warehouse&start_date=' + startOfMonth + '&end_date=' + endOfMonth,
     method: 'GET',
     success: function(res) {
       const orders = res.data || [];
@@ -30,23 +34,30 @@
 
       const today = new Date().toISOString().split('T')[0];
 
-      // Transaksi hari ini
-      const todayTransactions = orders.filter(o => o.created_at.startsWith(today)).length;
+      const todayTransactions = orders.filter(o => {
+        const orderDate = new Date(o.created_at).toISOString().split('T')[0];
+        return orderDate === today;
+      }).length;
 
-      // Penjualan hari ini (status == '2')
-      const todaySales = orders.filter(o => o.status == '2' && o.created_at.startsWith(today)).length;
+      const todaySales = orders.filter(o => {
+        const orderDate = new Date(o.created_at).toISOString().split('T')[0];
+        return o.status == '2' && orderDate === today;
+      }).length;
 
-      // Total pengeluaran hari ini
       const todayExpenses = orders
-      .filter(o => o.created_at.startsWith(today)) // hanya order hari ini
-      .reduce((sum, o) => {
-        const orderTotal = o.detail?.reduce((subtotal, d) => {
-          const harga = parseFloat((d.warehouse?.averange_price || "0").replace(/,/g, ""));
-          const qty = parseFloat(d.quantity || 0);
-          return subtotal + (harga * qty);
+        .filter(o => {
+          const orderDate = new Date(o.created_at).toISOString().split('T')[0];
+          return orderDate === today;
+        })
+        .reduce((sum, o) => {
+          const orderTotal = o.detail?.reduce((subtotal, d) => {
+            const harga = parseFloat((d.warehouse?.averange_price || "0").replace(/,/g, ""));
+            const qty = parseFloat(d.quantity || 0);
+            return subtotal + (harga * qty);
+          }, 0);
+          return sum + orderTotal;
         }, 0);
-        return sum + orderTotal;
-      }, 0);
+
 
 
       // Update dashboard
