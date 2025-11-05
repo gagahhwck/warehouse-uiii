@@ -45,7 +45,7 @@ class SAMLController extends Controller
 
   public function logout()
   {
-    http_request('post',config('api.gw'). '/logout');
+    http_request('post', config('api.gw') . '/logout');
     session()->flush();
 
     $auth = new Auth(config('php-saml'));
