@@ -37,11 +37,8 @@ Route::post('/saml/acs', [SAMLController::class, 'acs'])->withoutMiddleware([\Ap
 Route::get('/saml/metadata', [SAMLController::class, 'metadata']);
 Route::get('/saml/logout', [SAMLController::class, 'logout']);
 
-Route::get('inventory/detail/{number_inventory}', [InventoryController::class, 'detail'])->name('inventory.detail');
-
 Route::group(['middleware' => ['web', 'guest']], function () {
   Route::get('/login', [AuthController::class, 'index'])->name('login');
-  Route::post('/login', [AuthController::class, 'login'])->name('login.login');
 });
 
 Route::group(['middleware' => ['web', 'auth']], function () {
