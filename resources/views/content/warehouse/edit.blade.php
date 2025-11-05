@@ -88,7 +88,7 @@
               loading();
               const id = $(this).data('id');
               $.ajax({
-                  url: apiUrl + '/stock-history/' + id,
+                  url: "{{ config('api.lms') }}" + '/stock-history/' + id,
                   type: 'GET',
                   success: function(response) {
                     Swal.close();
@@ -114,7 +114,7 @@
           $('.show-stock').click(function(){
             loading();
             $.ajax({
-              url: apiUrl + '/stock-history/' + $(this).data('id'),
+              url: "{{ config('api.lms') }}" + '/stock-history/' + $(this).data('id'),
               type: 'GET',
               success: function(res){
                 Swal.close();
@@ -149,7 +149,7 @@
           // satuan barang
           $('#unit_id').select2(data_select2({
               placeholder: 'Pilih Satuan Barang',
-              url: apiUrl + '/units',
+              url: "{{ config('api.lms') }}" + '/units',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,
@@ -160,7 +160,7 @@
 
           $('#categoryWarehouse').select2(data_select2({
               placeholder: 'Select',
-              url: apiUrl + '/code-item?filters[class]=1',
+              url: "{{ config('api.lms') }}" + '/code-item?filters[class]=1',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.generate_code,
@@ -171,7 +171,7 @@
 
           $('#sourceIncomeWarehouse').select2(data_select2({
             placeholder: 'Select',
-            url: apiUrl + '/sourceincome',
+            url: "{{ config('api.lms') }}" + '/sourceincome',
             callback: (response) => response.data.map(function(item) {
                 return {
                     id: item.id,
@@ -183,7 +183,7 @@
           // Code
           $('#warehouse_code_id').select2(data_select2({
               placeholder: 'Pilih Kode Barang',
-              url: apiUrl + '/warehouse-code',
+              url: "{{ config('api.lms') }}" + '/warehouse-code',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,

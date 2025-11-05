@@ -47,7 +47,7 @@
 <script src="{{ asset(mix('assets/js/main.js')) }}"></script>
 @include('_partials.alerts')
 <script>
-    const apiUrl = "{{ config('setting.api_url_js') }}";
+    const "{{ config('api.lms') }}" = "{{ config('setting.api_url_js') }}";
     const apiKey = "{{ config('setting.api_key') }}";
     const minioUrl = "{{ config('filesystems.disks.s3.endpoint') . '/' . config('filesystems.disks.s3.bucket') }}"
     const authorization = "{{ session('token') }}";
@@ -943,7 +943,7 @@
 @if (session('token'))
     <script>
         $.ajax({
-            url: apiUrl + '/notification',
+            url: "{{ config('api.lms') }}" + '/notification',
             type: 'GET',
             headers: {
                 'Authorization': 'Bearer ' + authorization,
@@ -985,7 +985,7 @@
             event.preventDefault();
             let btn = $(this);
             $.ajax({
-                url: apiUrl + '/mark-notification',
+                url: "{{ config('api.lms') }}" + '/mark-notification',
                 type: 'POST',
                 headers: {
                     'Authorization': 'Bearer ' + authorization,

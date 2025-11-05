@@ -47,7 +47,7 @@
 
             $('#categoryWarehouse').select2(data_select2({
                 placeholder: 'Select',
-                url: apiUrl + '/code-item?filters[class]=1',
+                url: "{{ config('api.lms') }}" + '/code-item?filters[class]=1',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.generate_code,
@@ -58,7 +58,7 @@
 
             $('#sourceIncomeWarehouse').select2(data_select2({
               placeholder: 'Select',
-              url: apiUrl + '/sourceincome',
+              url: "{{ config('api.lms') }}" + '/sourceincome',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,
@@ -70,7 +70,7 @@
             //qurtal barang
             // $('#quartal_code').select2(data_select2({
             //     placeholder: 'Pilih Quartal',
-            //     url: apiUrl + '/quartal',
+            //     url: "{{ config('api.lms') }}" + '/quartal',
             //     callback: (response) => response.data.map(function(item) {
             //         return {
             //             id: item.quartal_code,
@@ -82,7 +82,7 @@
             // tipe barang
             $('#type_code').select2(data_select2({
                 placeholder: 'Pilih Tipe Barang',
-                url: apiUrl + '/itemgroup',
+                url: "{{ config('api.lms') }}" + '/itemgroup',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.type_code,
@@ -94,7 +94,7 @@
             // satuan barang
             $('#unit_id').select2(data_select2({
                 placeholder: 'Pilih Satuan Barang',
-                url: apiUrl + '/units',
+                url: "{{ config('api.lms') }}" + '/units',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.id,
@@ -106,7 +106,7 @@
             // tahun quartal
             // $('#year').select2(data_select2({
             //     placeholder: 'Pilih Tahun',
-            //     url: apiUrl + '/year',
+            //     url: "{{ config('api.lms') }}" + '/year',
             //     callback: (response) => response.data.map(function(item) {
             //         return {
             //             id: item.year_code,
@@ -118,7 +118,7 @@
             // Code
             $('#warehouse_code_id').select2(data_select2({
                 placeholder: 'Pilih Kode',
-                url: apiUrl + '/warehouse-code',
+                url: "{{ config('api.lms') }}" + '/warehouse-code',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.id,

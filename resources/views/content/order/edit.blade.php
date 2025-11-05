@@ -34,7 +34,7 @@
   $(document).ready(function(){
     $('#inCharge').select2(data_select2({
         placeholder: 'Pilih Penanggung Jawab',
-        url: apiUrl + '/employees?include=mapping_employee_user.user',
+        url: "{{ config('api.ema') }} + '/employees?include=mapping_employee_user.user',
         callback: (response) => response.data.map(function(item) {
             return {
                 id: item.mapping_employee_user.user.username,
@@ -61,7 +61,7 @@
       }).then((result) => {
         if (result.isConfirmed) {
           $.ajax({
-            url: apiUrl + '/order-decline/' + invoice_number,
+            url: "{{ config('api.lms') }}" + '/order-decline/' + invoice_number,
             data: {
               reason: $('#order-reason').val(),
             },
@@ -153,7 +153,7 @@
     let currentIndex = -1;
 
     $.ajax({
-        url: apiUrl + "/order",
+        url: "{{ config('api.lms') }}" + '/order',
         method: "GET",
         success: function (response) {
             orders = response.data;
@@ -166,7 +166,7 @@
 
     function findCurrentOrder() {
         $.ajax({
-            url: apiUrl + "/order/" + currentInvoiceNumber,
+            url: "{{ config('api.lms') }}" + "/order/" + currentInvoiceNumber,
             method: "GET",
             success: function (response) {
                 let currentInvoice = response.data.invoice_number; // Ambil invoice_number
