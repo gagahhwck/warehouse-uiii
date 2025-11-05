@@ -22,7 +22,7 @@
 
   showLoading();
   $.ajax({
-    url: "{{ config('api.lms') }}" + '/order?include=detail.warehouse&month=' + (new Date().getMonth() + 1) + '&year=' + new Date().getFullYear(),
+    url: "{{ config('api.lms') }}" + '/order?include=detail.warehouse&month=' + (new Date().getMonth() + 1),
     method: 'GET',
     success: function(res) {
       const orders = res.data || [];
