@@ -17,11 +17,28 @@ class Authenticate
    * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
    */
   public function handle(Request $request, Closure $next)
+  // {
+  //   if (!session('token')) {
+  //     session()->flush();
+  //     return redirect('login');
+  //   }
+  //   if (!hasRole('Admin Logistic|Super Admin')) {
+  //     http_request('post', config('api.gw') . '/logout');
+  //     session()->flush();
+
+  //     $auth = new Auth(config('php-saml'));
+  //     $auth->logout();
+  //   }
+
+  //   return $next($request);
+  // }
   {
-    if (!session('token')) {
+    $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('setting.api_url') . '/profile', ['log_name' => config('app.name')])->getBody());
+    if (!$response->success) {
       session()->flush();
       return redirect('login');
     }
+
     if (!hasRole('Admin Logistic|Super Admin')) {
       http_request('post', config('api.gw') . '/logout');
       session()->flush();
@@ -30,6 +47,7 @@ class Authenticate
       $auth->logout();
     }
 
+    session(['user' => $response->data]);
     return $next($request);
   }
 }
