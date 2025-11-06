@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use OneLogin\Saml2\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -21,7 +20,7 @@ class Authenticate
     $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('api.gw') . '/profile')->getBody());
     if (!$response->success) {
         session()->flush();
-        return redirect('login');
+        return redirect('/');
     }
 
     session(['user' => $response->data]);
