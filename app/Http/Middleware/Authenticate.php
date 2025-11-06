@@ -20,7 +20,7 @@ class Authenticate
     $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('api.gw') . '/profile')->getBody());
     if (!$response->success) {
         session()->flush();
-        return redirect('/');
+        return redirect('/login');
     }
 
     session(['user' => $response->data]);
