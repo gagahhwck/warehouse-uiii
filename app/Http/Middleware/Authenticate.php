@@ -39,14 +39,6 @@ class Authenticate
       return redirect('login');
     }
 
-    if (!hasRole('Admin Logistic|Super Admin')) {
-      http_request('post', config('api.gw') . '/logout');
-      session()->flush();
-
-      $auth = new Auth(config('php-saml'));
-      $auth->logout();
-    }
-
     session(['user' => $response->data]);
     return $next($request);
   }
