@@ -165,7 +165,7 @@
         <div class="col-sm-10">
           <select name="manual_status" class="form-select">
             <option value="open" {{ $status->mode == 'open' ? 'selected' : '' }}>Buka</option>
-            <option value="close" {{ $status->mode == 'closed' ? 'selected' : '' }}>Tutup</option>
+            <option value="closed" {{ $status->mode == 'closed' ? 'selected' : '' }}>Tutup</option>
           </select>
         </div>
       </div>
