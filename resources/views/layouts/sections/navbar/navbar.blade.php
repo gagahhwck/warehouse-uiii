@@ -64,7 +64,7 @@
                   <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
                       data-bs-toggle="dropdown">
                       <div class="avatar avatar-online">
-                          <img src="{{ session('user')->avatar ? minio_url(session('user')->avatar) : 'https://sso.uiii.ac.id/storage/noavatar.png' }}" alt
+                          <img src="https://sso.uiii.ac.id/storage/noavatar.png" alt
                               class="rounded-circle">
                       </div>
                   </a>
@@ -75,7 +75,7 @@
                               <div class="d-flex">
                                   <div class="flex-shrink-0 me-3">
                                       <div class="avatar avatar-online">
-                                          <img src="{{ session('user')->avatar ? minio_url(session('user')->avatar) : 'https://sso.uiii.ac.id/storage/noavatar.png' }}"
+                                          <img src="https://sso.uiii.ac.id/storage/noavatar.png"
                                               alt class="rounded-circle">
                                       </div>
                                   </div>
