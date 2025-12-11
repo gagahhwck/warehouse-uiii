@@ -17,11 +17,14 @@ class Authenticate
    */
   public function handle(Request $request, Closure $next)
   {
-    $response = json_decode(Http::withOptions(['verify' => false])->withHeaders(['key' => config('setting.api_key')])->withToken(session('token'))->get(config('api.gw') . '/profile')->getBody());
-    if (!$response->success) {
-        session()->flush();
-        return redirect('/login');
-    }
+    $response = Http::withOptions(['verify' => false])
+    ->withHeaders([
+        'User-Agent' => 'Laravel-Client',
+        'key' => config('setting.api_key')
+    ])
+    ->withToken(session('token'))
+    ->get(config('api.gw') . '/profile');
+
 
     session(['user' => $response->data]);
     return $next($request);
