@@ -44,7 +44,6 @@ class Authenticate
       }
 
       session(['user' => $response['data']]);
-
       return $next($request);
   }
 
