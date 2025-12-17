@@ -14,12 +14,9 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get',config('api.lms'). '/order', array_merge([
-            'include'   => 'user,person_in_charge.mapping_employee_user.employee.position_history.position.work_location',
-            'sort'      => 'created_at',
-            'order'     => 'DESC'
-        ], request()->all())));
-        return view('content.order.index', compact('response'));
+        $response = json_decode(http_request('get',config('api.ema'). '/4c76e10c981326a6fa92231afd15d068/0/1', request()->all()))->data;
+        $struktur_id = $response[0]->orgverid ?? 0;
+        return view('content.order.index', compact('struktur_id'));
     }
 
     /**

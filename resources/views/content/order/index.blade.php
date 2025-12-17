@@ -5,12 +5,13 @@
 @section('vendor-style')
 <link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
-<link rel="stylesheet" href="{{asset('assets/vendor/libs/flatpickr/flatpickr.css')}}" />
+<link rel="stylesheet" href="{{asset('assets/vendor/libs/select2/select2.css')}}">
 @endsection
 
 @section('vendor-script')
 <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
+<script src="{{asset('assets/vendor/libs/select2/select2.js')}}"></script>
 @endsection
 
 @section('page-style')
@@ -19,98 +20,234 @@
 
 @section('page-script')
 <script>
-    $(document).ready(function() {
-        ajax_submit('#logistic', function(response) {
-            if (response.success) {
-                location.reload();
-            }
-        });
+  let orgverid = "{{ $struktur_id ?? 0 }}";
 
-        ajax_submit('#logistic-approved', function(response) {
-            if (response.success) {
-                location.reload();
-            }
-        });
+  $(document).ready(function(){
+    const $start = $('#startDate');
+    const $end   = $('#endDate');
+    let dt_order;
+    let filters = {
+      employee_name: null,
+      employee_position: null,
+      order_status: null,
+      start_date: null,
+      end_date: null,
+    };
 
-        ajax_submit('#logistic-decline', function(response) {
-            if (response.success) {
-                location.reload();
-            }
-        });
+    function loadData() {
+      showLoading();
+      $.ajax({
+        url: "{{ config('api.lms') }}" + '/order?include=user.mapping_employee_user.employee,user.mapping_employee_user.employee.position_history.position,person_in_charge.mapping_employee_user.employee.position_history.position.work_location'+
+        (filters.employee_name ? '&create_by=' + filters.employee_name : '') +
+        (filters.employee_position ? '&unit=' + filters.employee_position : '') +
+        (filters.order_status ? '&status=' + filters.order_status : '') +
+        (filters.start_date ? '&start_date=' + formatDateToYMD(filters.start_date) : '') +
+        (filters.end_date ? '&end_date=' + formatDateToYMD(filters.end_date) : '') +
+        '&get_all=true',
+        type: 'GET',
+        dataType: 'json',
+        success: function(response){
+          hideLoading();
+          const orders = response.data;
+          if (!dt_order) {
+            dt_order = $('#orderTable').DataTable({
+              data: orders,
+              columns: [
+                {
+                  title: 'Invoice Number',
+                  data: 'invoice_number',
+                },
+                {
+                  title: 'Pembuat',
+                  data: null,
+                  render: function(data, type, row, meta) {
+                    const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user_id;
+                    const employeeUnit = row.user?.mapping_employee_user?.employee?.position_history?.position?.detail_name ?? 'JABATAN TIDAK DITEMUKAN';
+                    return `<p class="mb-0">${employeeName}</p><small class="text-muted">${employeeUnit}</small>`;
+                  }
+                },
+                {
+                  title: 'Status',
+                  data: 'status',
+                  render: function(data, type, row, meta) {
+                    if (type === 'display') {
+                    return row.status_display;
+                    }
+                    return data;
+                  }
+                },
+                {
+                  title: 'Created Date',
+                  data: 'created_at',
+                  render: function(data, type, row, meta) {
+                    return new Date(data).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                  }
+                },
+                {
+                  title: 'Action',
+                  data: null,
+                  render: function(data, type, row, meta) {
+                    let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
+                    let buttons = `
+                      <a class="btn" href="` + editUrl + `" title="Show Invoice">
+                        <i class="text-warning fas fa-pen"></i>
+                      </a>
+                    `;
+                    return buttons;
+                  }
+                }
+              ],
+              order: [[2, 'asc']],
+              displayLength: 10,
+              lengthMenu: [10, 25, 50, 100],
+              responseive: true,
+            });
+          } else {
+            dt_order.clear().rows.add(orders).draw();
+          }
+        },
+        error: function(response){
+          hideLoading();
+          toastr.error('Gagal memuat data');
+        }
+      });
+    }
+    $('#employeeName').select2(data_select2({
+      placeholder: 'Select',
+      url: "{{ config('api.gw') }}" + '/users?include=mapping_employee_user.employee&role=Staff&filters[status]=1',
+      callback: (response) => response.data.map(function(item) {
+        return {
+            id: item.id,
+            text: item.mapping_employee_user ? item.mapping_employee_user.employee.fullname : item.name
+        }
+      })
+    }));
 
-        ajax_remove('.remove', (response) => location.reload());
+    $('#employeePosition').select2(data_select2({
+      placeholder: 'Select',
+      url: "{{ config('api.ema') }}" + '/3dc0984f96abc8947f046c225c87e47e/' + orgverid + '/0/0/0/1',
+      callback: (response) => response.data.map(function(item) {
+        return {
+            id: item.name,
+            text: item.name
+        }
+      })
+    }));
+
+    $start.datepicker({
+      format: 'dd/mm/yyyy',
+      todayHighlight: true,
+      autoclose: false,
+      orientation: isRtl ? 'auto right' : 'auto left'
     });
+
+    $end.datepicker({
+      format: 'dd/mm/yyyy',
+      todayHighlight: true,
+      autoclose: false,
+      orientation: isRtl ? 'auto right' : 'auto left'
+    });
+
+    $start.add($end).on('keydown', e => e.preventDefault());
+
+    $start.on('changeDate', function (e) {
+      const startDate = e.date;
+
+      const endDate = $end.datepicker('getDate');
+      if (endDate && endDate < startDate) {
+        $end.datepicker('update', '');
+      }
+
+      $end.datepicker('setStartDate', startDate);
+    });
+
+    $end.on('changeDate', function (e) {
+      const endDate   = e.date;
+      const startDate = $start.datepicker('getDate');
+
+      if (startDate && endDate < startDate) {
+        alert('Tanggal akhir tidak boleh lebih kecil dari tanggal awal');
+        $end.datepicker('update', startDate);
+      }
+    });
+
+    $('#applyFilter').on('click', function() {
+      filters.employee_name   = $('#employeeName').val();
+      filters.employee_position = $('#employeePosition').val();
+      filters.order_status    = $('#orderStatus').val();
+      filters.start_date      = $start.val();
+      filters.end_date        = $end.val();
+      loadData();
+    });
+
+    $('#resetFilter').on('click', function() {
+      filters.employee_name   = null;
+      filters.employee_position = null;
+      filters.order_status    = null;
+      filters.start_date      = null;
+      filters.end_date        = null;
+      $('#employeeName').val(null).trigger('change');
+      $('#employeePosition').val(null).trigger('change');
+      $('#orderStatus').val(null).trigger('change');
+      $start.val('');
+      $end.val('');
+      loadData();
+    });
+
+    loadData();
+  });
 </script>
 @endsection
 
 @section('content')
-    <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-baseline">
-            <div>
-                <h5>
-                    Pesanan Masuk
-                </h5>
-            </div>
-            <div>
-                <form>
-                    <div class="input-group text-end">
-                      <input type="text" class="form-control" name="q" placeholder="Search" value="{{ request()->q }}">
-                      <button class="btn btn-outline-secondary" type="submit">
-                          <i class="fas fa-search"></i>
-                      </button>
-                      <a class="btn btn-secondary" href="{{ route('order.index') }}" title="refresh">
-                        <i class="fa-solid fa-rotate"></i>
-                      </a>
-                    </div>
-                </form>
-            </div>
-        </div>
-        <div class="card-datatable table-responsive">
-            <div class="table-responsive">
-                <table class="table table-striped table-hover border-top table-bordered">
-                    <thead>
-                        <tr>
-                            <th>nomor faktur</th>
-                            <th>Pembuat</th>
-                            <th>Penanggung Jawab</th>
-                            <th>Unit Penanggung Jawab</th>
-                            <th>Status</th>
-                            <th>Tanggal Transaksi</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($response->data as $item)
-                        <tr>
-                            <td>{{ $item->invoice_number }}</td>
-                            <td>{{ $item->user?->name ?? '-' }}</td>
-                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '-' }}</td>
-                            <td>{{ $item->person_in_charge?->mapping_employee_user?->employee?->position_history?->position->detail_name ?? '-' }}</td>
-                            <td>{!! $item->status_display !!}</td>
-                            <td>{{ tgl(date('Y-m-d',strtotime($item->created_at))) }}</td>
-                            <td>
-                                <a class="btn" href="{{ route('order.edit', $item->invoice_number) }}" title="Show Invoice">
-                                        <i class="text-warning fas fa-pen"></i>
-                                </a>
-                                <button type="button" class="btn remove {{ $item->status != 0 ? 'disabled' : '' }}" title="Delete" data-url="{{ route('order.destroy', $item->id) }}">
-                                  <i class="text-danger fas fa-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        @empty
-                            <tr>
-                                <td colspan="10" class="text-center">Data Not Found</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="card-footer clearfix">
-            @include('_partials.pagination', ['paginator' => $response])
+<div class="card">
+  <div class="card-header pb-0">
+    <h5 class="card-title">Pesanan Masuk</h5>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-12">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <label for="employeeName" class="form-label">Pegawai</label>
+            <select id="employeeName" name="employee_name" class="form-select"></select>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <label for="employeePosition" class="form-label">Jabatan</label>
+            <select id="employeePosition" name="employee_position" class="form-select"></select>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <label for="orderStatus" class="form-label">Status</label>
+            <select id="orderStatus" name="order_status" class="form-select">
+              <option value="0" selected>Waiting Admin</option>
+              <option value="1">Approved</option>
+              <option value="2">Finish</option>
+              <option value="3">Decline</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <label for="startDate" class="form-label">Tanggal Awal</label>
+            <input type="text" id="startDate" name="start_date" class="form-control" placeholder="dd/mm/yyyy">
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <label for="endDate" class="form-label">Tanggal Akhir</label>
+            <input type="text" id="endDate" name="end_date" class="form-control" placeholder="dd/mm/yyyy">
+          </div>
+          <div class="col-12 text-end">
+            <button type="button" id="applyFilter" class="btn btn-primary">Apply Filter</button>
+            <button type="button" id="resetFilter" class="btn btn-secondary">Reset Filter</button>
+          </div>
         </div>
       </div>
-
+    </div>
+    <div class="card-datatable table-responsive">
+      <table class="table table-bordered" id="orderTable">
+        <thead>
+        </thead>
+      </table>
+    </div>
+  </div>
+</div>
     <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-xl">
           <div class="modal-content bg-body">

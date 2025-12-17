@@ -11,7 +11,7 @@
     {{ config('variables.templateSuffix') ? config('variables.templateSuffix') : 'TemplateSuffix' }}</title>
   <meta name="description" content="{{ config('variables.templateDescription') ? config('variables.templateDescription') : '' }}" />
   <meta name="keywords" content="{{ config('variables.templateKeyword') ? config('variables.templateKeyword') : '' }}">
-  <meta name="author" content="Maulana Kevin Pradana, Nur Alief Gagah Wicaksono" />
+  <meta name="author" content="Nur Alief Gagah Wicaksono" />
   <meta name="theme-color" content="#283144" />
   <!-- Mendeklarasikan ikon untuk iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,5 +44,14 @@
   <!-- Include Scripts -->
   @include('layouts/sections/scripts')
 </body>
+
+<!-- Loading overlay -->
+<div id="loadingOverlay"
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(255,255,255,0.8); z-index:9999; text-align:center;">
+  <div style="position:relative; top:40%;">
+    <img src="{{ asset('logo/Loading-UIII.gif') }}" alt="Loading UIII" width="200">
+  </div>
+</div>
 
 </html>
