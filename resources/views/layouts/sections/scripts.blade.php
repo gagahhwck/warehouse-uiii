@@ -684,34 +684,12 @@
         });
     }
 
-    function loading(){
-      Swal.fire({
-          title: 'Please Wait !',
-          allowOutsideClick: false,
-          allowEscapeKey: false,
-          didOpen: () => {
-              Swal.showLoading();
-          },
-      });
-    }
-
     function showLoading() {
       $('#loadingOverlay').fadeIn(200);
     }
 
     function hideLoading() {
       $('#loadingOverlay').fadeOut(200);
-    }
-
-    function checking(){
-      Swal.fire({
-          title: 'Checking Authentication!',
-          allowOutsideClick: false,
-          allowEscapeKey: false,
-          didOpen: () => {
-              Swal.showLoading();
-          },
-      });
     }
 
     function submit_passphrase(form, formData, redirect) {

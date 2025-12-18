@@ -22,6 +22,28 @@
 <script>
   let orgverid = "{{ $struktur_id ?? 0 }}";
 
+  function formatDateToYMD(dateObj) {
+    if (!dateObj) return null;
+
+    // kalau masih string "dd/mm/yyyy"
+    if (typeof dateObj === 'string') {
+      const [d, m, y] = dateObj.split('/');
+      if (!d || !m || !y) return null;
+      dateObj = new Date(y, m - 1, d);
+    }
+
+    // pastikan sudah Date
+    if (!(dateObj instanceof Date) || isNaN(dateObj)) {
+      return null;
+    }
+
+    const year  = dateObj.getFullYear();
+    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const day   = String(dateObj.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
   $(document).ready(function(){
     const $start = $('#startDate');
     const $end   = $('#endDate');
@@ -37,12 +59,12 @@
     function loadData() {
       showLoading();
       $.ajax({
-        url: "{{ config('api.lms') }}" + '/order?include=user.mapping_employee_user.employee,user.mapping_employee_user.employee.position_history.position,person_in_charge.mapping_employee_user.employee.position_history.position.work_location'+
-        (filters.employee_name ? '&create_by=' + filters.employee_name : '') +
-        (filters.employee_position ? '&unit=' + filters.employee_position : '') +
+        url: "{{ config('api.lms') }}" + '/order?include=user,user.mapping_employee_user.employee.position_history.position'+
+        (filters.employee_name ? '&filters[user_id]=' + filters.employee_name : '') +
+        (filters.employee_position ? '&user_position=' + filters.employee_position : '') +
         (filters.order_status ? '&status=' + filters.order_status : '') +
         (filters.start_date ? '&start_date=' + formatDateToYMD(filters.start_date) : '') +
-        (filters.end_date ? '&end_date=' + formatDateToYMD(filters.end_date) : '') +
+        (filters.end_date   ? '&end_date='   + formatDateToYMD(filters.end_date)   : '') +
         '&get_all=true',
         type: 'GET',
         dataType: 'json',
@@ -90,7 +112,7 @@
                     let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
                     let buttons = `
                       <a class="btn" href="` + editUrl + `" title="Show Invoice">
-                        <i class="text-warning fas fa-pen"></i>
+                        <i class="text-info fa-solid fa-info-circle"></i>
                       </a>
                     `;
                     return buttons;
@@ -117,7 +139,7 @@
       url: "{{ config('api.gw') }}" + '/users?include=mapping_employee_user.employee&role=Staff&filters[status]=1',
       callback: (response) => response.data.map(function(item) {
         return {
-            id: item.id,
+            id: item.username,
             text: item.mapping_employee_user ? item.mapping_employee_user.employee.fullname : item.name
         }
       })
@@ -151,25 +173,31 @@
     $start.add($end).on('keydown', e => e.preventDefault());
 
     $start.on('changeDate', function (e) {
-      const startDate = e.date;
+      const startDate = e.date;            // ✅ definisikan
+      filters.start_date = startDate;      // ✅ simpan Date object
 
       const endDate = $end.datepicker('getDate');
       if (endDate && endDate < startDate) {
         $end.datepicker('update', '');
+        filters.end_date = null;
       }
 
       $end.datepicker('setStartDate', startDate);
     });
 
     $end.on('changeDate', function (e) {
-      const endDate   = e.date;
+      const endDate   = e.date;             // ✅ Date object
       const startDate = $start.datepicker('getDate');
 
       if (startDate && endDate < startDate) {
         alert('Tanggal akhir tidak boleh lebih kecil dari tanggal awal');
         $end.datepicker('update', startDate);
+        filters.end_date = startDate;
+      } else {
+        filters.end_date = endDate;         // ✅ simpan end date
       }
     });
+
 
     $('#applyFilter').on('click', function() {
       filters.employee_name   = $('#employeeName').val();
@@ -219,7 +247,8 @@
           <div class="col-12 col-sm-6 col-lg-4">
             <label for="orderStatus" class="form-label">Status</label>
             <select id="orderStatus" name="order_status" class="form-select">
-              <option value="0" selected>Waiting Admin</option>
+              <option value="">All</option>
+              <option value="0">Waiting Admin</option>
               <option value="1">Approved</option>
               <option value="2">Finish</option>
               <option value="3">Decline</option>

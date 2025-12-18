@@ -32,20 +32,6 @@
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
-    $('#inCharge').select2(data_select2({
-        placeholder: 'Pilih Penanggung Jawab',
-        url: "{{ config('api.ema') }} + '/employees?include=mapping_employee_user.user',
-        callback: (response) => response.data.map(function(item) {
-            return {
-                id: item.mapping_employee_user.user.username,
-                text: item.fullname,
-            }
-        })
-    }));
-
-    $('#inCharge').on('change', function() {
-        $('#inChargeValue').val($(this).val());
-    });
     ajax_remove('.order_remove', (response) => location.reload());
     ajax_submit('#logistic', (response) => location.reload());
     $('.order-decline').click(function(){
