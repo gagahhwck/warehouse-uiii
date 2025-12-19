@@ -63,7 +63,6 @@ class OrderController extends Controller
     {
         $data = json_decode(http_request('get',config('api.lms'). '/order/' . $invoice_number))->data;
         $status = json_decode(http_request('get',config('api.lms'). '/warehouse-status', array_merge(['include' => 'personInCharge.mapping_employee_user.employee'])));
-        dd($status);
         return view('content.order.edit', compact('data', 'status'));
     }
 
