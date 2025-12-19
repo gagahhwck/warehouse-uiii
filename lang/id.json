@@ -56,5 +56,7 @@
     "Item Name": "Nama Item",
     "Item Category": "Kategori Item",
     "Stock": "Stok",
-    "Submit": "Simpan"
+    "Submit": "Simpan",
+    "No Approver Name": "Tidak Ada Nama Penyetuju",
+    "Item cannot be deleted because the order must have at least one item": "Item tidak dapat dihapus karena pesanan harus memiliki setidaknya satu item"
 }

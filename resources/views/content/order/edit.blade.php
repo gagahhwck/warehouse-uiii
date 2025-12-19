@@ -40,69 +40,78 @@
         url: "{{ config('api.lms') }}" + '/invoice/' + invoice_number,
         type: 'GET',
         success: function (res){
+          
           hideLoading();
           let data = res.data;
-          if (data.status == 2 || data.status == 3) {
+          if (data.detail.length <= 1) {
             Swal.fire({
               icon: 'error',
               title: 'Error',
-              text: '{{ lang("Item cannot be deleted because the order status has already been set as") }} ' + (data.status == 2 ? '{{ lang("Finish") }}' : '{{ lang("Decline") }}') + '.',
+              text: '{{ lang("Item cannot be deleted because the order must have at least one item") }}.',
             });
           } else {
-            Swal.fire({
-              title: '{{ lang("Remove Item") }}',
-              icon: 'warning',
-              html: `
-                <div class="mb-3">
-                    <label for="reason">{{ lang("Reason for removal") }} <span class="text-danger">*</span></label>
-                    <textarea class="form-control" id="swal-reason" placeholder="{{ lang("Enter reason") }}"></textarea>
-                </div>
-              `,
-              showCancelButton: true,
-              confirmButtonText: '{{ lang("Yes, remove it!") }}',
-              cancelButtonText: '{{ lang("Cancel") }}',
-              confirmButtonColor: '#3085d6',
-              cancelButtonColor: '#d33',
-              preConfirm: () => {
-                const reason = document.getElementById('swal-reason').value.trim();
-                if (!reason) {
-                  Swal.showValidationMessage('{{ lang("Reason for removal") }} {{ lang("is required") }}');
-                  return false;
-                }
-                return {
-                  reason: reason,
-                  isConfirmed: true
-                };
-              }
-            }).then((result) => {
-              if (result.isConfirmed) {
-                $.ajax({
-                  url: url,
-                  type: 'POST',
-                  data: {
-                    reason: result.value.reason,
-                    isconfirmed: true
-                  },
-                  success: function (response) {
-                    Swal.fire({
-                      icon: 'success',
-                      title: 'Success',
-                      text: response.message,
-                      showConfirmButton: false,
-                      timer: 1500
-                    });
-                    location.reload();
-                  },
-                  error: function (response) {
-                    Swal.fire({
-                      icon: 'error',
-                      title: 'Error',
-                      text: response.responseJSON?.message || '{{ lang("An error occurred while removing the item") }}',
-                    });
+            if (data.status == 2 || data.status == 3) {
+              Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: '{{ lang("Item cannot be deleted because the order status has already been set as") }} ' + (data.status == 2 ? '{{ lang("Finish") }}' : '{{ lang("Decline") }}') + '.',
+              });
+            } else {
+              Swal.fire({
+                title: '{{ lang("Remove Item") }}',
+                icon: 'warning',
+                html: `
+                  <div class="mb-3">
+                      <label for="reason">{{ lang("Reason for removal") }} <span class="text-danger">*</span></label>
+                      <textarea class="form-control" id="swal-reason" placeholder="{{ lang("Enter reason") }}"></textarea>
+                  </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: '{{ lang("Yes, remove it!") }}',
+                cancelButtonText: '{{ lang("Cancel") }}',
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                preConfirm: () => {
+                  const reason = document.getElementById('swal-reason').value.trim();
+                  if (!reason) {
+                    Swal.showValidationMessage('{{ lang("Reason for removal") }} {{ lang("is required") }}');
+                    return false;
                   }
-                });
-              }
-            });
+                  return {
+                    reason: reason,
+                    isConfirmed: true
+                  };
+                }
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {
+                      reason: result.value.reason,
+                      isconfirmed: true
+                    },
+                    success: function (response) {
+                      Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: response.message,
+                        showConfirmButton: false,
+                        timer: 1500
+                      });
+                      location.reload();
+                    },
+                    error: function (response) {
+                      Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: response.responseJSON?.message || '{{ lang("An error occurred while removing the item") }}',
+                      });
+                    }
+                  });
+                }
+              });
+            }
           }
         },
         error: function (res){
@@ -185,15 +194,15 @@
               </dt>
               <dd class="col-sm-6">
                 <div>
-                  <input type="text" class="form-control" disabled value="{{ $data->invoice_number }}" id="invoiceId" />
+                  <p class="mb-0">{{ $data->invoice_number }}</p>
                 </div>
               </dd>
-              <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
+              <dt class="col-sm-6 mb-sm-0 text-md-end">
                 <span class="fw-normal">{{ lang("Order Date") }}:</span>
               </dt>
               <dd class="col-sm-6">
                 <div>
-                  <input type="text" class="form-control" disabled value="{{ date('d M Y', strtotime($data->created_at)) }}" />
+                  <p class="mb-0">{{ date('d M Y', strtotime($data->created_at)) }}</p>
                 </div>
               </dd>
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
@@ -216,6 +225,7 @@
                               "qty"     => $item->quantity
                           ])
                       )'
+                      {{ $data->status >= 2 ? 'disabled' : '' }}
                     >
                     <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>{{ lang("Waiting Admin") }}</option>
                     <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>{{ lang("Approved") }}</option>
@@ -224,10 +234,18 @@
                   </select>
                 </div>
               </dd>
+              <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
+                <span class="fw-normal">{{ lang("Approved By") }}:</span>
+              </dt>
+              <dd class="col-sm-6">
+                <div>
+                  <p>{{ $data->approve_by->mapping_employee_user->employee->fullname ?? $data->approve_by->name ?? lang("No Approver Name") }}</p>
+                </div>
+              </dd>
             </dl>
           </div>
         </div>
-        <hr class="my-4 mx-n4" />
+        <hr class="mx-n4" />
         <div class="row p-sm-3 p-0">
           <div class="row p-sm-3 p-0">
             <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
