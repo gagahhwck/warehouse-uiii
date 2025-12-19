@@ -127,8 +127,6 @@
       let id = $(this).data('id');
       let inCharge = $(this).data('incharge');
       let quantities = $(this).data('quantity');
-      console.log(quantities);
-      
       if (status == currentStatus) {
         toastr.info('{{ lang("Status unchanged") }}');
         return;
@@ -149,6 +147,7 @@
           cancelButtonColor: '#d33',
         }).then((result) => {
           if (result.isConfirmed) {
+            showLoading();
             $.ajax({
               url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
               type: 'POST',
@@ -159,10 +158,12 @@
                 qty: quantities
               },
               success: function (response) {
+                hideLoading();
                 toastr.success(response.message);
                 location.reload();
               },
               error: function (response) {
+                hideLoading();
                 $('#orderUpdate').val(currentStatus);
                 toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
               }
