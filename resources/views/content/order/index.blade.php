@@ -123,7 +123,7 @@
                   }
                 }
               ],
-              order: [[2, 'asc']],
+              order: [[4, 'asc']],
               displayLength: 10,
               lengthMenu: [10, 25, 50, 100],
               responseive: true,
@@ -201,7 +201,6 @@
         filters.end_date = endDate;
       }
     });
-
 
     $('#applyFilter').on('click', function() {
       filters.employee_name   = $('#employeeName').val();

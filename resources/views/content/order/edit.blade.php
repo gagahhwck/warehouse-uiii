@@ -118,6 +118,8 @@
       let id = $(this).data('id');
       let inCharge = $(this).data('incharge');
       let quantities = $(this).data('quantity');
+      console.log(quantities);
+      
       if (status == currentStatus) {
         toastr.info('{{ lang("Status unchanged") }}');
         return;
