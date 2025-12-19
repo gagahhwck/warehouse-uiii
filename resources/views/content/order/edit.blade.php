@@ -151,6 +151,7 @@
               },
               success: function (response) {
                 toastr.success(response.message);
+                location.reload();
               },
               error: function (response) {
                 $('#orderUpdate').val(currentStatus);
@@ -160,7 +161,6 @@
           }
         });
       }
-      
     });
   });
 </script>
@@ -288,8 +288,8 @@
             <p>{!! $data->reason !!}</p>
           @endif
         </div>
-        <div class="input-group">
-          <a href="{{ $data->pdf }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
+        <div class="text-end">
+          <a href="{{ $data->pdf }}" class="btn btn-danger {{ $data->pdf ? '' : 'disabled' }}" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
           <a class="btn btn-secondary" href="{{ route('order.index') }}">{{ lang("Back") }}</a>
         </div>
         {{-- <form class="source-item py-sm-3" action="{{ api_url('lms','/order/'. $data->id .'/update') }}" method="POST" id="logistic">
