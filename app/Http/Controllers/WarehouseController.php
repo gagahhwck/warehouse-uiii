@@ -15,8 +15,7 @@ class WarehouseController extends Controller
    */
   public function index()
   {
-    $response = json_decode(http_request('get',config('api.lms'). '/warehouse', array_merge(['include' => 'units,category'], request()->all())));
-    return view('content.warehouse.index', compact('response'));
+    return view('content.warehouse.index');
   }
 
   /**
@@ -60,7 +59,7 @@ class WarehouseController extends Controller
    */
   public function edit($id)
   {
-    $warehouse = json_decode(http_request('get',config('api.lms'). '/warehouse/' . $id, request()->all()))->data;
+    $warehouse = json_decode(http_request('get',config('api.lms'). '/warehouse/' . $id))->data;
     return view('content.warehouse.edit', compact('warehouse'));
   }
 

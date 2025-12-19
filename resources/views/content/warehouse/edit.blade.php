@@ -149,7 +149,7 @@
           // satuan barang
           $('#unit_id').select2(data_select2({
               placeholder: 'Pilih Satuan Barang',
-              url: "{{ config('api.lms') }}" + '/units',
+              url: "{{ config('api.ais') }}" + '/units',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,
@@ -160,7 +160,7 @@
 
           $('#categoryWarehouse').select2(data_select2({
               placeholder: 'Select',
-              url: "{{ config('api.lms') }}" + '/code-item?filters[class]=1',
+              url: "{{ config('api.ais') }}" + '/code-item?filters[class]=1',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.generate_code,
@@ -171,24 +171,12 @@
 
           $('#sourceIncomeWarehouse').select2(data_select2({
             placeholder: 'Select',
-            url: "{{ config('api.lms') }}" + '/sourceincome',
+            url: "{{ config('api.ais') }}" + '/sourceincome',
             callback: (response) => response.data.map(function(item) {
                 return {
                     id: item.id,
                     text: item.sources_name,
                 }
-              })
-          }));
-
-          // Code
-          $('#warehouse_code_id').select2(data_select2({
-              placeholder: 'Pilih Kode Barang',
-              url: "{{ config('api.lms') }}" + '/warehouse-code',
-              callback: (response) => response.data.map(function(item) {
-                  return {
-                      id: item.id,
-                      text: item.code + '-' + item.name,
-                  }
               })
           }));
 
@@ -292,8 +280,8 @@
           <div class="mb-2">
             <label for="categoryWarehouse" class="form-label">Category <span class="text-danger">*</span></label>
             <select class="form-select" name="item_code" id="categoryWarehouse">
-              @if ($warehouse->item_code)
-              <option value="{{ $warehouse->item_code->generate_code }}" selected>{{ $warehouse->item_code->name }}</option>
+              @if ($warehouse->category)
+              <option value="{{ $warehouse->category->generate_code }}" selected>{{ $warehouse->category->name }}</option>
               @endif
             </select>
           </div>

@@ -18,106 +18,190 @@
 @endsection
 
 @section('page-script')
-    <script>
-        $(document).ready(function() {
-            $("#asset-create").click(function() {
-                $("#inventory_id").val('');
-                $("#title-modal").html('Tambah Inventory');
-                $("#ket-modal").html('Penambahan data inventory');
-                $('#button').addClass('btn btn-primary');
-                $('#button').html('Save')
-            });
+<script>
+    let tableWarehouse;
 
-            ajax_submit('#inventory', function(response) {
-                if (response.success) {
-                    location.reload();
+    let filters = {
+        source_id: null,
+        category_id: null,
+        unit_id: null,
+        status: null,
+    };
+
+    function loadWarehouseData(){
+        showLoading();
+        $.ajax({
+            url: "{{ config('api.lms') }}" + "/warehouse?include=category,units" +
+            (filters.category_id ? '&filters[item_code]=' + filters.category_id : '') +
+            (filters.source_id ? '&filters[source_id]=' + filters.source_id : '') +
+            (filters.unit_id ? '&filters[unit_id]=' + filters.unit_id : '') +
+            (filters.status !== null ? '&filters[status]=' + filters.status : '') +
+            '&get_all=true',
+            type: "GET",
+            dataType: "json",
+            success: function(response) {
+                hideLoading();
+                const data = response.data;
+                console.log(data);
+                if (!tableWarehouse) {
+                    tableWarehouse = $('#warehouseTable').DataTable({
+                        data: data,
+                        columns: [
+                            { data: 'no_inventory',
+                              defaultContent: 'Not Registered' 
+                            },
+                            { data: 'product_name' },
+                            { data: 'category.name',
+                              defaultContent: '-' 
+                            },
+                            { data: 'units.unit_name',
+                              defaultContent: '-' 
+                            },
+                            { data: 'available_quantity',
+                              defaultContent: '0' 
+                            },
+                            { data: 'averange_price' },
+                            { 
+                                data: 'status',
+                                render: function(data, type, row, meta) {
+                                    if (type === 'display') {
+                                        return row.status_display;
+                                    }
+                                    return data;
+                                }
+                            
+                            },
+                            { data: null,
+                              orderable: false,
+                              searchable: false,
+                              render: function(data, type, row, meta) {
+                                const editUrl = "{{ route('warehouse.edit', ':id') }}".replace(':id', row.id);
+                                const deleteUrl = "{{ route('warehouse.destroy', ':id') }}".replace(':id', row.id);
+                                return `
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item" href="` + editUrl + `"><i class="bx bx-edit-alt me-1"></i> Edit</a>
+                                        <a class="dropdown-item" href="` + deleteUrl + `"><i class="bx bx-trash me-1"></i> Delete</a>
+                                    </div>
+                                </div>
+                                `;
+                              }
+                            },
+                        ],
+                        order: [[6, 'desc']],
+                        displayLength: 10,
+                        lengthMenu: [10, 25, 50, 100],
+                        responseive: true,
+                    });
+                } else {
+                    tableWarehouse.clear().rows.add(data).draw();
                 }
-            });
+                
+            },
+        })
+    }
 
-            ajax_remove('.remove', (response) => location.reload());
+    $(document).ready(function(){
+        $('#source_item').select2(data_select2({
+            placeholder: 'Select',
+            url: "{{ config('api.ais') }}" + '/sourceincome',
+            callback: (response) => response.data.map(function(item) {
+                return {
+                    id: item.id,
+                    text: item.sources_name
+                }
+            })
+        }));
+        $('#category_item').select2(data_select2({
+            placeholder: 'Select',
+            url: "{{ config('api.ais') }}" + '/code-item?filters[class]=1',
+            callback: (response) => response.data.map(function(item) {
+                return {
+                    id: item.generate_code,
+                    text: item.name ? item.name + ' (' + item.generate_code + ')' : item.generate_code
+                }
+            })
+        }));
 
-            sort_table();
+        $('#applyFilter').on('click', function(){
+            filters.source_id = $('#source_item').val();
+            filters.category_id = $('#category_item').val();
+            filters.status = $('#status').val();
+            loadWarehouseData();
         });
-    </script>
+
+        $('#resetFilter').on('click', function(){
+            filters.source_id = null;
+            filters.category_id = null;
+            filters.status = null;
+            $('#source_item').val(null).trigger('change');
+            $('#category_item').val(null).trigger('change');
+            $('#status').val(null).trigger('change');
+            loadWarehouseData();
+        });
+
+        loadWarehouseData();
+    })
+</script>
 @endsection
 
 @section('content')
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-baseline">
+            <h5>
+                {{ lang('Warehouse Management') }}
+            </h5>
             <div>
-                <h5>
-                    Kelola Barang Gudang
-                </h5>
+            @permission('logistic-create')
+                <a class="btn btn-primary" href="{{ route('warehouse.create') }}">
+                    <i class="fas fa-plus"></i>
+                </a>
+            @endpermission
             </div>
-            <div>
-                <form>
-                    <div class="input-group">
-                        <input type="text" class="form-control" name="q" placeholder="Search"
-                            value="{{ request()->q }}">
-                        <div class="input-group-append">
-                            <button class="btn btn-outline-secondary" type="submit">
-                                <i class="fas fa-search"></i>
-                            </button>
-                            @permission('logistic-create')
-                                <a class="btn btn-primary" href="{{ route('warehouse.create') }}">
-                                    <i class="fas fa-plus"></i>
-                                </a>
-                            @endpermission
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label for="source_item" class="form-label">{{ lang('Source') }}</label>
+                            <select id="source_item" name="source" class="form-select"></select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label for="category_item" class="form-label">{{ lang('Category') }}</label>
+                            <select id="category_item" name="category_item" class="form-select"></select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label for="status" class="form-label">{{ lang('Status') }}</label>
+                            <select id="status" name="status" class="form-select">
+                            <option value="1">{{ lang('Active') }}</option>
+                            <option value="0">{{ lang('Inactive') }}</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="button" id="applyFilter" class="btn btn-maritime">{{ lang('Apply Filter') }}</button>
+                            <button type="button" id="resetFilter" class="btn btn-secondary">{{ lang('Reset Filter') }}</button>
                         </div>
                     </div>
-                </form>
+                </div>
             </div>
-        </div>
-        <div class="card-datatable">
-            <div class="table-responsive">
-                <table class="table table-striped table-hover border-top">
-                    <thead>
-                        <tr>
-                          <th><a class="th-link" href="" data-sort="no_inventory">No Inventory</a></th>
-                          <th style="width:20%;"><a class="th-link" href="" data-sort="product_name">Nama Barang</a></th>
-                          <th>Kategori Barang</th>
-                          <th>Satuan</th>
-                          <th><a class="th-link" href="" data-sort="available_quantity">Stok</a></th>
-                          <th>Harga Tengah</th>
-                          <th><a class="th-link" href="" data-sort="status">Status</a></th>
-                          <th>Action</th>
-                        </tr>
+            <div class="card-datatable table-responsive">
+                <table class="table table-bordered" id="warehouseTable">
+                    <thead class="table-maritime">
+                    <tr>
+                        <th>{{ lang('No Asset') }}</th>
+                        <th>{{ lang('Item Name') }}</th>
+                        <th>{{ lang('Category Item') }}</th>
+                        <th>{{ lang('Units') }}</th>
+                        <th>{{ lang('Stock') }}</th>
+                        <th>{{ lang('Avg Price') }}</th>
+                        <th>{{ lang('Status') }}</th>
+                        <th>{{ lang('Actions') }}</th>
+                    </tr>
                     </thead>
-                    <tbody>
-                      @forelse ($response->data as $item)
-                        <tr>
-                          <td>{{ $item->no_inventory ?? 'Not Registered' }}</td>
-                          <td>{{ $item->product_name }}</td>
-                          <td>{{ isset($item->category) ? $item->category->name : '-' }}</td>
-                          <td>{{ isset($item->units) ? $item->units->unit_name : '-' }}</td>
-                          <td>{{ $item->available_quantity ?? '0' }}</td>
-                          <td>{{ $item->averange_price }}</td>
-                          <td>{!! $item->status_display !!}</td>
-                          <td>
-                              @permission('logistic-edit')
-                                  <a class="btn" href="{{ route('warehouse.edit', $item->id) }}">
-                                      <i class="text-secondary fa-solid fa-pen m-0"></i>
-                                  </a>
-                              @endpermission
-                              @permission('logistic-delete')
-                              <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                data-url="{{ route('warehouse.destroy', $item->id) }}">
-                                <i class="text-secondary fas fa-trash"></i>
-                              </button>
-                              @endpermission
-                          </td>
-                        </tr>
-                      @empty
-                        <tr>
-                            <td colspan="10" class="text-center">Data Not Found</td>
-                        </tr>
-                      @endforelse
-                    </tbody>
                 </table>
             </div>
-        </div>
-        <div class="card-footer clearfix">
-            @include('_partials.pagination', ['paginator' => $response])
         </div>
     </div>
 @endsection
