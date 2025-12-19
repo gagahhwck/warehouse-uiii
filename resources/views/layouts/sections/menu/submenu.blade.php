@@ -31,7 +31,7 @@
             @if (isset($submenu->icon))
             <i class="{{ $submenu->icon }}"></i>
             @endif
-            <div>{{ isset($submenu->name) ? __($submenu->name) : '' }}</div>
+            <div>{{ isset($submenu->name) ? lang($submenu->name) : '' }}</div>
           </a>
 
           {{-- submenu --}}

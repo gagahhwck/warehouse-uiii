@@ -59,7 +59,7 @@
     function loadData() {
       showLoading();
       $.ajax({
-        url: "{{ config('api.lms') }}" + '/order?include=user,user.mapping_employee_user.employee.position_history.position'+
+        url: "{{ config('api.lms') }}" + '/warehouse-invoices?include=user,user.mapping_employee_user.employee.position_history.position,detail'+
         (filters.employee_name ? '&filters[user_id]=' + filters.employee_name : '') +
         (filters.employee_position ? '&user_position=' + filters.employee_position : '') +
         (filters.order_status ? '&status=' + filters.order_status : '') +
@@ -71,25 +71,31 @@
         success: function(response){
           hideLoading();
           const orders = response.data;
+          console.log(orders);
+
           if (!dt_order) {
             dt_order = $('#orderTable').DataTable({
               data: orders,
               columns: [
                 {
-                  title: 'Invoice Number',
                   data: 'invoice_number',
                 },
                 {
                   title: 'Pembuat',
                   data: null,
                   render: function(data, type, row, meta) {
-                    const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user_id;
+                    const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user?.name ?? 'NAMA TIDAK DITEMUKAN';
                     const employeeUnit = row.user?.mapping_employee_user?.employee?.position_history?.position?.detail_name ?? 'JABATAN TIDAK DITEMUKAN';
                     return `<p class="mb-0">${employeeName}</p><small class="text-muted">${employeeUnit}</small>`;
                   }
                 },
                 {
-                  title: 'Status',
+                  'data': null,
+                  'render': function(data, type, row, meta) {
+                    return row.detail ? row.detail.length + ' Barang' : '0';
+                  }
+                },
+                {
                   data: 'status',
                   render: function(data, type, row, meta) {
                     if (type === 'display') {
@@ -99,14 +105,12 @@
                   }
                 },
                 {
-                  title: 'Created Date',
                   data: 'created_at',
                   render: function(data, type, row, meta) {
                     return new Date(data).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
                   }
                 },
                 {
-                  title: 'Action',
                   data: null,
                   render: function(data, type, row, meta) {
                     let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
@@ -173,8 +177,8 @@
     $start.add($end).on('keydown', e => e.preventDefault());
 
     $start.on('changeDate', function (e) {
-      const startDate = e.date;            // ✅ definisikan
-      filters.start_date = startDate;      // ✅ simpan Date object
+      const startDate = e.date;
+      filters.start_date = startDate;
 
       const endDate = $end.datepicker('getDate');
       if (endDate && endDate < startDate) {
@@ -186,7 +190,7 @@
     });
 
     $end.on('changeDate', function (e) {
-      const endDate   = e.date;             // ✅ Date object
+      const endDate   = e.date;
       const startDate = $start.datepicker('getDate');
 
       if (startDate && endDate < startDate) {
@@ -194,7 +198,7 @@
         $end.datepicker('update', startDate);
         filters.end_date = startDate;
       } else {
-        filters.end_date = endDate;         // ✅ simpan end date
+        filters.end_date = endDate;
       }
     });
 
@@ -230,137 +234,59 @@
 @section('content')
 <div class="card">
   <div class="card-header pb-0">
-    <h5 class="card-title">Pesanan Masuk</h5>
+    <h5 class="card-title">{{ lang('Incoming Order') }}</h5>
   </div>
   <div class="card-body">
     <div class="row">
       <div class="col-12">
         <div class="row g-3">
           <div class="col-12 col-sm-6 col-lg-4">
-            <label for="employeeName" class="form-label">Pegawai</label>
+            <label for="employeeName" class="form-label">{{ lang('Employee') }}</label>
             <select id="employeeName" name="employee_name" class="form-select"></select>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
-            <label for="employeePosition" class="form-label">Jabatan</label>
+            <label for="employeePosition" class="form-label">{{ lang('Position') }}</label>
             <select id="employeePosition" name="employee_position" class="form-select"></select>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
-            <label for="orderStatus" class="form-label">Status</label>
+            <label for="orderStatus" class="form-label">{{ lang('Status') }}</label>
             <select id="orderStatus" name="order_status" class="form-select">
-              <option value="">All</option>
-              <option value="0">Waiting Admin</option>
-              <option value="1">Approved</option>
-              <option value="2">Finish</option>
-              <option value="3">Decline</option>
+              <option value="">{{ lang('All') }}</option>
+              <option value="0">{{ lang('Waiting Admin') }}</option>
+              <option value="1">{{ lang('Approved') }}</option>
+              <option value="2">{{ lang('Finish') }}</option>
+              <option value="3">{{ lang('Decline') }}</option>
             </select>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
-            <label for="startDate" class="form-label">Tanggal Awal</label>
+            <label for="startDate" class="form-label">{{ lang('Start Date') }}</label>
             <input type="text" id="startDate" name="start_date" class="form-control" placeholder="dd/mm/yyyy">
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
-            <label for="endDate" class="form-label">Tanggal Akhir</label>
+            <label for="endDate" class="form-label">{{ lang('End Date') }}</label>
             <input type="text" id="endDate" name="end_date" class="form-control" placeholder="dd/mm/yyyy">
           </div>
           <div class="col-12 text-end">
-            <button type="button" id="applyFilter" class="btn btn-primary">Apply Filter</button>
-            <button type="button" id="resetFilter" class="btn btn-secondary">Reset Filter</button>
+            <button type="button" id="applyFilter" class="btn btn-maritime">{{ lang('Apply Filter') }}</button>
+            <button type="button" id="resetFilter" class="btn btn-secondary">{{ lang('Reset Filter') }}</button>
           </div>
         </div>
       </div>
     </div>
     <div class="card-datatable table-responsive">
       <table class="table table-bordered" id="orderTable">
-        <thead>
+        <thead class="table-maritime">
+          <tr>
+            <th>{{ lang('Invoice') }}</th>
+            <th>{{ lang('Created By') }}</th>
+            <th>{{ lang('Total Items') }}</th>
+            <th>{{ lang('Status') }}</th>
+            <th>{{ lang('Created At') }}</th>
+            <th>{{ lang('Actions') }}</th>
+          </tr>
         </thead>
       </table>
     </div>
   </div>
 </div>
-    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-xl">
-          <div class="modal-content bg-body">
-              <div class="modal-body">
-                <form action="" method="post" id="logistic">
-                  @csrf
-                  <div class="text-center mb-2">
-                      <h3 id="title-modal"></h3>
-                      <p id="ket-modal"></p>
-                  </div>
-                  {{-- content start here --}}
-                  <div class="card invoice-preview-card mb-3">
-                    <div class="card-body">
-                      <div class="d-flex justify-content-between p-sm-3 p-0">
-                        <div class="mb-xl-0 mb-4">
-                            <div class="d-flex svg-illustration mb-3 gap-2">
-                                <img class="img-fluid" src="{{ asset('assets/img/logo/logo-uiii.png') }}" style="max-width:300px">
-                            </div>
-                        </div>
-                        <div>
-                          <h4 id="invoice_number"></h4>
-                          <div class="mb-2">
-                              <span class="me-1">Tanggal Pesan :</span>
-                              <span class="fw-semibold" id="tanggal_pesan"></span>
-                          </div>
-                          <div>
-                              <span class="me-1">Status :</span>
-                              <span id="status"></span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <hr class="my-0" />
-                    <div class="card-body">
-                        <div class="row p-sm-3 p-0">
-                            <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
-                                <h6 class="pb-2">Invoice To:</h6>
-                                <p class="mb-1" id="user_name"></p>
-                                <p class="mb-1" id="nrp"></p>
-                                <p class="mb-1" id="unit"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="table-responsive">
-                      <table class="table border-top m-0">
-                          <thead>
-                          <tr>
-                            <th>Nama Barang</th>
-                            <th>Kategori Barang</th>
-                            <th>Tipe Barang</th>
-                            <th>Qty</th>
-                            <th>Satuan</th>
-                            <th>Action</th>
-                          </tr>
-                          </thead>
-                          <tbody id="items">
-
-                          </tbody>
-                      </table>
-                    </div>
-                    <div class="p-3">
-                      <label class="form-label">Catatan pesanan</label>
-                      <textarea class="form-control" name="reason" rows="3" id="reason"></textarea>
-                    </div>
-                  </div>
-                  {{-- content end here --}}
-                  <div class="d-flex justify-content-between align-items-baseline">
-                    <div>
-                      <button class="btn btn-warning" type="submit" id="submit_btn">
-                        Submit
-                      </button>
-                    </div>
-                    <div>
-                      <div class="input-group">
-                        <a class="btn btn-outline-danger" id="print" target="_blank"><i class="fas fa-file-pdf"></i></a>
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
-                      </div>
-                    </div>
-                  </div>
-                </form>
-              </div>
-          </div>
-      </div>
-  </div>
-
-
 @endsection

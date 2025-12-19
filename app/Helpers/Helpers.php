@@ -353,6 +353,14 @@ if (!function_exists('hasPosition')) {
     }
   }
 }
+if (!function_exists('lang')) {
+  function lang($lang)
+  {
+    $trans = file_get_contents(lang_path((session('locale') ?? 'en') . '.json'));
+    $trans = json_decode($trans, true);
+    return $trans[$lang] ?? $lang;
+  }
+}
 if (!function_exists('bulan')) {
   function bulan($bulan)
   {

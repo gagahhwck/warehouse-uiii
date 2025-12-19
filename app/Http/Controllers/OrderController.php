@@ -62,7 +62,8 @@ class OrderController extends Controller
     public function edit($invoice_number)
     {
         $data = json_decode(http_request('get',config('api.lms'). '/order/' . $invoice_number))->data;
-        return view('content.order.edit', compact('data'));
+        $status = json_decode(http_request('get',config('api.lms'). '/warehouse-status', array_merge(['include' => 'personInCharge.mapping_employee_user.employee'])));
+        return view('content.order.edit', compact('data', 'status'));
     }
 
     /**
@@ -74,9 +75,7 @@ class OrderController extends Controller
      */
     public function update(Request $request, $id)
     {
-      // $response = http_request('post', '/order/' . $id, $request->all());
-      // $result = json_decode($response->getBody());
-      // return response()->json($result, $response->status());
+      //
     }
 
     /**

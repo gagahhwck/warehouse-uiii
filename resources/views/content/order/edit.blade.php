@@ -32,164 +32,133 @@
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
-    ajax_remove('.order_remove', (response) => location.reload());
-    ajax_submit('#logistic', (response) => location.reload());
-    $('.order-decline').click(function(){
-      let invoice_number = $(this).data('inv');
-      Swal.fire({
-        title: 'Are you sure?',
-        text: "You won't be able to revert this!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, decline it!'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          $.ajax({
-            url: "{{ config('api.lms') }}" + '/order-decline/' + invoice_number,
-            data: {
-              reason: $('#order-reason').val(),
-            },
-            type: 'POST',
-            success: function(response){
-              Swal.fire({
-                icon: 'success',
-                title: 'Success',
-                text: response.message,
-                showConfirmButton: false,
-                timer: 1500
-              })
-              location.reload();
-            },
-            error: function(response){
-              $.each(JSON.parse(response.responseText).errors, function(key, value) {
-                $.each(value, function(i, e) {
-                    toastr.error(e);
-                    if (!$('#logistic').find("[name='" + i + "']").hasClass(
-                            'is-invalid')) {
-                        $('#logistic').find("[name='" + i + "']").addClass(
-                            'is-invalid');
-                        $('#logistic').find("[name='" + i + "']").siblings(
-                            '.invalid-feedback').html(e);
-                        if ($('#logistic').find("[name='" + i + "']").is(
-                                ':radio')) {
-                            $('#logistic').find("[name='" + i + "']").parent()
-                                .parent()
-                                .siblings(
-                                    '.invalid-feedback').html(e);
-                        }
-                        if ($('#logistic').find("[name='" + i + "']").is(
-                                ':checkbox')) {
-                            $('#logistic').find("[name='" + i + "']").parent()
-                                .parent()
-                                .siblings(
-                                    '.invalid-feedback').html(e);
-                        }
-                        if ($('#logistic').find("[name='" + i + "']").is(
-                                'select')) {
-                            $('#logistic').find("[name='" + i + "']").siblings(
-                                    '.select2')
-                                .children(
-                                    '.selection').children(
-                                    '.select2-selection').css(
-                                    'border-color', '#FF5370');
-                        }
-                        if (focus) {
-                            $('#logistic').find("[name='" + i + "']").focus();
-                            focus = false;
-                        }
-                    }
-                });
+    $('.order_remove').click(function(){
+      let invoice_number = $(this).data('invoice');
+      let updateUrl = $(this).data('url');
+      showLoading();
+      $.ajax({
+        url: "{{ config('api.lms') }}" + '/invoice/' + invoice_number,
+        type: 'GET',
+        success: function (res){
+          hideLoading();
+          let data = res.data;
+          if (data.status == 2 || data.status == 3) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: '{{ lang("Item cannot be deleted because the order status has already been set as") }} ' + (data.status == 2 ? '{{ lang("Finish") }}' : '{{ lang("Decline") }}') + '.',
             });
-            }
-          })
+          } else {
+            Swal.fire({
+              title: '{{ lang("Remove Item") }}',
+              icon: 'warning',
+              html: `
+                <div class="mb-3">
+                    <label for="reason">{{ lang("Reason for removal") }} <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="swal-reason" placeholder="{{ lang("Enter reason") }}"></textarea>
+                </div>
+              `,
+              showCancelButton: true,
+              confirmButtonText: '{{ lang("Yes, remove it!") }}',
+              cancelButtonText: '{{ lang("Cancel") }}',
+              confirmButtonColor: '#3085d6',
+              cancelButtonColor: '#d33',
+              preConfirm: () => {
+                const reason = document.getElementById('swal-reason').value.trim();
+                if (!reason) {
+                  Swal.showValidationMessage('{{ lang("Reason for removal") }} {{ lang("is required") }}');
+                  return false;
+                }
+                return {
+                  reason: reason,
+                  isConfirmed: true
+                };
+              }
+            }).then((result) => {
+              if (result.isConfirmed) {
+                $.ajax({
+                  url: url,
+                  type: 'POST',
+                  data: {
+                    reason: result.value.reason,
+                    isconfirmed: true
+                  },
+                  success: function (response) {
+                    Swal.fire({
+                      icon: 'success',
+                      title: 'Success',
+                      text: response.message,
+                      showConfirmButton: false,
+                      timer: 1500
+                    });
+                    location.reload();
+                  },
+                  error: function (response) {
+                    Swal.fire({
+                      icon: 'error',
+                      title: 'Error',
+                      text: response.responseJSON?.message || '{{ lang("An error occurred while removing the item") }}',
+                    });
+                  }
+                });
+              }
+            });
+          }
+        },
+        error: function (res){
+          hideLoading();
+          toastr.error('{{ lang("An error occurred while fetching invoice data") }}');
         }
       })
-    })
+    });
 
-    $("#add-item").click(function () {
-      console.log('add item');
-
-      let firstItem = $(".repeater-wrapper").first();
-
-      // Jika elemen pertama masih tersembunyi, tampilkan
-      if (firstItem.is(":hidden")) {
-          firstItem.show();
+    $('#orderUpdate').change(function(){
+      let status = $(this).val();
+      let currentStatus = $(this).data('current_status');
+      let id = $(this).data('id');
+      let inCharge = $(this).data('incharge');
+      let quantities = $(this).data('quantity');
+      if (status == currentStatus) {
+        toastr.info('{{ lang("Status unchanged") }}');
+        return;
       } else {
-          // Clone item pertama dan tambahkan setelahnya
-          let newItem = firstItem.clone();
-
-          // Reset input & textarea dalam item baru
-          newItem.find("input").val("");
-          newItem.find("textarea").val("");
-
-          // Tambahkan elemen baru ke dalam repeater-container
-          $(".repeater-container").append(newItem);
-      }
-    });
-
-    // Event delegation untuk tombol hapus
-    $(document).on("click", ".remove-item", function () {
-        $(this).closest(".repeater-wrapper").remove();
-    });
-
-    let currentInvoiceNumber = '{{ $data->invoice_number }}';
-    let orders = [];
-    let currentIndex = -1;
-
-    $.ajax({
-        url: "{{ config('api.lms') }}" + '/order',
-        method: "GET",
-        success: function (response) {
-            orders = response.data;
-            findCurrentOrder();
-        },
-        error: function () {
-            console.error("Gagal mengambil daftar order");
-        }
-    });
-
-    function findCurrentOrder() {
-        $.ajax({
-            url: "{{ config('api.lms') }}" + "/order/" + currentInvoiceNumber,
-            method: "GET",
-            success: function (response) {
-                let currentInvoice = response.data.invoice_number; // Ambil invoice_number
-
-                // Cari posisi order saat ini di daftar order berdasarkan invoice_number
-                currentIndex = orders.findIndex(order => order.invoice_number === currentInvoice);
-
-                // Tentukan invoice_number sebelumnya & berikutnya
-                let prevInvoice = currentIndex > 0 ? orders[currentIndex - 1].invoice_number : null;
-                let nextInvoice = currentIndex < orders.length - 1 ? orders[currentIndex + 1].invoice_number : null;
-
-                // Update tombol navigasi
-                updateButtons(prevInvoice, nextInvoice);
-            },
-            error: function () {
-                console.error("Gagal mengambil order saat ini");
-            }
+        Swal.fire({
+          title: '{{ lang("Update Order Status") }}',
+          icon: 'warning',
+          html: `
+            <div class="mb-3">
+                <label for="reason">{{ lang("Description") }} <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
+            </div>
+          `,
+          showCancelButton: true,
+          confirmButtonText: '{{ lang("Yes, update it!") }}',
+          cancelButtonText: '{{ lang("Cancel") }}',
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+        }).then((result) => {
+          if (result.isConfirmed) {
+            $.ajax({
+              url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
+              type: 'POST',
+              data: {
+                status: status,
+                in_charge: inCharge,
+                reason: $('#swal-description').val(),
+                qty: quantities
+              },
+              success: function (response) {
+                toastr.success(response.message);
+              },
+              error: function (response) {
+                toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
+              }
+            })
+          }
         });
-    }
-
-    function updateButtons(prevInvoice, nextInvoice) {
-        if (prevInvoice) {
-            $("#prev-order").prop("disabled", false).off("click").click(function () {
-                window.location.href = baseUrl + '/order/' + prevInvoice + '/edit';
-            });
-        } else {
-            $("#prev-order").prop("disabled", true); // Pastikan tombol disabled jika tidak ada prev
-        }
-
-        if (nextInvoice) {
-            $("#next-order").prop("disabled", false).off("click").click(function () {
-                window.location.href = baseUrl + '/order/' + nextInvoice + '/edit';
-            });
-        } else {
-            $("#next-order").prop("disabled", true); // Pastikan tombol disabled jika tidak ada next
-        }
-    }
+      }
+      
+    });
   });
 </script>
 @endsection
@@ -200,10 +169,6 @@
   <div class="col-lg-12 col-12 mb-lg-0 mb-4">
     <div class="card invoice-preview-card">
       <div class="card-body">
-        {{-- <div class="d-flex justify-content-between">
-          <button id="prev-order" class="btn btn-light shadow-none">< Previous</button>
-          <button id="next-order" class="btn btn-light shadow-none">Next ></button>
-        </div> --}}
         <div class="row p-sm-3 p-0">
           <div class="col-md-6 mb-md-0 mb-4">
             <div class="d-flex svg-illustration mb-4 gap-2">
@@ -213,7 +178,7 @@
           <div class="col-md-6">
             <dl class="row mb-2">
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
-                <span class="h4 text-capitalize mb-0 text-nowrap">Invoice #</span>
+                <span class="h4 text-capitalize mb-0 text-nowrap">{{ lang("Invoice") }} #</span>
               </dt>
               <dd class="col-sm-6">
                 <div>
@@ -221,7 +186,7 @@
                 </div>
               </dd>
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
-                <span class="fw-normal">Order Date:</span>
+                <span class="fw-normal">{{ lang("Order Date") }}:</span>
               </dt>
               <dd class="col-sm-6">
                 <div>
@@ -229,82 +194,108 @@
                 </div>
               </dd>
               <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
-                <span class="fw-normal">Status:</span>
+                <span class="fw-normal">{{ lang("Status") }}:</span>
               </dt>
               <dd class="col-sm-6">
-                <div>
-                  {!! $data->status_display !!}
+                <div class="d-flex align-items-center gap-2">
+                  <div>
+                    {!! $data->status_display !!}
+                  </div>
+                  <select
+                      class="form-select form-select-sm w-auto"
+                      id="orderUpdate"
+                      data-id="{{ $data->id }}"
+                      data-current_status="{{ $data->status }}"
+                      data-incharge="{{ $data->in_charge ?? '' }}"
+                      data-quantity='@json(
+                          collect($data->detail)->map(fn ($item) => [
+                              "item_id" => $item->id,
+                              "qty"     => $item->quantity
+                          ])
+                      )'
+                    >
+                    <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>{{ lang("Waiting Admin") }}</option>
+                    <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>{{ lang("Approved") }}</option>
+                    <option value="2" {{ $data->status == 2 ? 'selected' : '' }}>{{ lang("Finish") }}</option>
+                    <option value="3" {{ $data->status == 3 ? 'selected' : '' }}>{{ lang("Decline") }}</option>
+                  </select>
                 </div>
               </dd>
             </dl>
           </div>
         </div>
-
         <hr class="my-4 mx-n4" />
-
         <div class="row p-sm-3 p-0">
-          <div class="col-md-6 col-sm-5 col-12 mb-sm-0 mb-4">
-            <h6 class="pb-2">Invoice From:</h6>
-            {{-- <p class="mb-1">{{ $data->user?->name ?? '' }}</p> --}}
-            <div class="mb-1">
-                {{-- <label class="form-label">Penanggung Jawab <span style="color: red;">*</span></label></label> --}}
-                {{-- <select class="form-select" id="inCharge" {{ $data->status == 0 ? '' : 'disabled' }}>
-                  @if ($data->person_in_charge)
-                    <option value="{{ $data->person_in_charge?->username ?? '' }}" selected>{{ $data->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}</option>
-                  @endif
-                </select> --}}
-                <input type="text" class="form-control" value="{{ $data->in_charge ?? 'Tidak Ada Penanggung Jawab' }}" disabled>
+          <div class="row p-sm-3 p-0">
+            <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
+              <h6 class="pb-2">{{ lang("Invoice From") }}:</h6>
+              <p class="mb-1">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? lang("Not Found Creator Name") }}</p>
+              <p class="pb-2">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? lang("Not Found Position Name") }}</p>
+              <h6 class="pb-2">{{ lang("Person In Charge") }}:</h6>
+              <p class="mb-1">{{ $data->person_in_charge?->name ?? lang("No Person In Charge") }}</p>
+            </div>
+            <div class="col-xl-6 col-md-12 col-sm-7 col-12">
+              <h6 class="pb-2">{{ lang("Invoice To") }}:</h6>
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="pe-3">{{ lang("Shopkeeper") }}:</td>
+                    <td>{{ $status->person_in_charge->mapping_employee_user->employee->fullname }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
         <hr class="mx-n4" />
-        <form class="source-item py-sm-3" action="{{ api_url('lms','/order/'. $data->id .'/update') }}" method="POST" id="logistic">
-          <div class="mb-3">
-            <input type="text" id="inChargeValue" name="in_charge" value="{{ $data->person_in_charge?->username ?? '' }}" hidden>
-            @foreach ($data->detail as $item)
-            <div class="mb-3 pt-0 pt-md-4">
-              <div class="d-flex border rounded position-relative pe-0">
-                <div class="row w-100 m-0 p-3">
-                  <div class="col-md-6 col-12 mb-md-0 mb-3 ps-md-0">
-                    <p class="mb-2 repeater-title">Item Name</p>
-                    <input type="text" class="form-control invoice-item-name mb-2" disabled value="{{ $item->warehouse->product_name ??  'No Product Name' }}" />
-                    <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail ?? 'No Product Detail' !!}</textarea>
-                  </div>
-                  <div class="col-md-3 col-12 mb-md-0 mb-3">
-                    <p class="mb-2 repeater-title">Item Category</p>
-                    <div>
-                      <span>{{ $item->warehouse->item_code->name ?? '-' }}</span>
-                    </div>
-                  </div>
-                  <div class="col-md-2 col-12 mb-md-0 mb-3">
-                    <p class="mb-2 repeater-title">Qty</p>
-                    <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ $data->status == 0 ? '' : 'readonly' }} />
-                  </div>
-                  <div class="col-md-1 col-12 pe-0">
-                    <p class="mb-2 repeater-title">Stock</p>
-                    <p class="mb-0">{{ $item->warehouse->available_quantity ?? '0' }}</p>
+        <div class="mb-3">
+          <input type="text" id="inChargeValue" name="in_charge" value="{{ $data->person_in_charge?->username ?? '' }}" hidden>
+          @foreach ($data->detail as $item)
+          <div class="mb-3 pt-0 pt-md-4">
+            <div class="d-flex border rounded position-relative pe-0">
+              <div class="row w-100 m-0 p-3">
+                <div class="col-md-6 col-12 mb-md-0 mb-3 ps-md-0">
+                  <p class="mb-2 repeater-title">{{ lang("Item Name") }}</p>
+                  <input type="text" class="form-control invoice-item-name mb-2" disabled value="{{ $item->warehouse->product_name ?? lang("No Product Name") }}" />
+                  <textarea class="form-control" rows="2" disabled>{!! $item->warehouse->product_detail ?? lang("No Product Detail") !!}</textarea>
+                </div>
+                <div class="col-md-3 col-12 mb-md-0 mb-3">
+                  <p class="mb-2 repeater-title">{{ lang("Item Category") }}</p>
+                  <div>
+                    <span>{{ $item->warehouse->item_code->name ?? '-' }}</span>
                   </div>
                 </div>
-                <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                  <button class="btn p-0 {{ $data->status == 0 ? 'order_remove' : 'disabled' }}" data-url="{{ api_url('lms','/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                <div class="col-md-2 col-12 mb-md-0 mb-3">
+                  <p class="mb-2 repeater-title">Qty</p>
+                  <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ $data->status == 0 ? '' : 'readonly' }} />
+                </div>
+                <div class="col-md-1 col-12 pe-0">
+                  <p class="mb-2 repeater-title">{{ lang("Stock") }}</p>
+                  <p class="mb-0">{{ $item->warehouse->available_quantity ?? '0' }}</p>
                 </div>
               </div>
+              <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
+                <button class="btn p-0 order_remove" data-invoice="{{ $data->invoice_number }}" data-url="{{ api_url('lms','/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+              </div>
             </div>
-            @endforeach
-            <label class="form-label">Description</label>
-            <textarea class="form-control" name="reason" id="order-reason" placeholder="Example: Barang Kopi saya hapus karena...">{!! $data->reason !!}</textarea>
-            <div class="is-invalid"></div>
           </div>
+          @endforeach
+          <label class="form-label">{{ lang("Description") }}</label>
+          @if ($data->reason)
+            <p>{!! $data->reason !!}</p>
+          @endif
+        </div>
+        <form class="source-item py-sm-3" action="{{ api_url('lms','/order/'. $data->id .'/update') }}" method="POST" id="logistic">
           <div class="row">
             <div class="d-flex justify-content-between col-12">
               <div>
-                <button type="submit" class="btn btn-warning {{ $data->status == 0 ? '' : 'disabled' }}">Submit</button>
-                <button type="button" class="btn btn-danger order-decline {{ in_array($data->status, [2, 3]) ? 'disabled' : '' }}" data-inv="{{ $data->invoice_number }}">Decline</button>
+                <button type="submit" class="btn btn-warning {{ $data->status == 0 ? '' : 'disabled' }}">{{ lang("Submit") }}</button>
+                <button type="button" class="btn btn-danger order-decline {{ in_array($data->status, [2, 3]) ? 'disabled' : '' }}" data-inv="{{ $data->invoice_number }}">{{ lang("Decline") }}</button>
               </div>
               <div>
                 <div class="input-group">
                   <a href="{{ minio_url($data->pdf) }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
-                  <a class="btn btn-secondary" href="{{ route('order.index') }}">Back</a>
+                  <a class="btn btn-secondary" href="{{ route('order.index') }}">{{ lang("Back") }}</a>
                 </div>
               </div>
             </div>
