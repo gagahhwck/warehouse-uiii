@@ -297,7 +297,7 @@
               </div>
               <div>
                 <div class="input-group">
-                  <a href="{{ minio_url($data->pdf) }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
+                  <a href="{{ $data->pdf }}" class="btn btn-danger" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
                   <a class="btn btn-secondary" href="{{ route('order.index') }}">{{ lang("Back") }}</a>
                 </div>
               </div>
