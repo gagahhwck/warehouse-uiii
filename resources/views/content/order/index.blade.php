@@ -81,7 +81,6 @@
                   data: 'invoice_number',
                 },
                 {
-                  title: 'Pembuat',
                   data: null,
                   render: function(data, type, row, meta) {
                     const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user?.name ?? 'NAMA TIDAK DITEMUKAN';
@@ -123,7 +122,10 @@
                   }
                 }
               ],
-              order: [[4, 'asc']],
+              order: [
+                [3, 'asc'],
+                [4, 'desc']
+              ],
               displayLength: 10,
               lengthMenu: [10, 25, 50, 100],
               responseive: true,
