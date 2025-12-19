@@ -241,7 +241,7 @@
                 <tbody>
                   <tr>
                     <td class="pe-3">{{ lang("Shopkeeper") }}:</td>
-                    <td>{{ $status->person_in_charge->mapping_employee_user->employee->fullname }}</td>
+                    <td>{{ $status->person_in_charge->mapping_employee_user->employee->fullname ?? $status->person_in_charge->name ?? lang("No Person In Charge") }}</td>
                   </tr>
                 </tbody>
               </table>
