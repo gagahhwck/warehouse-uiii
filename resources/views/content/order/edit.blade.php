@@ -151,6 +151,7 @@
                 toastr.success(response.message);
               },
               error: function (response) {
+                $('#orderUpdate').val(currentStatus);
                 toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
               }
             })
