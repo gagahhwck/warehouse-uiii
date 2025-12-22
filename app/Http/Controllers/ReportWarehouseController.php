@@ -6,16 +6,32 @@ use Illuminate\Http\Request;
 
 class ReportWarehouseController extends Controller
 {
-  public function index()
+  public function index(Request $request)
   {
-    $response = json_decode(http_request('get',config('api.lms'). '/warehouse-code', array_merge([
-      'include' => 'warehouses'
-    ], request()->all())));
-    return view('content.Report.index', compact('response'));
-  }
-
-  public function detail()
-  {
-    return view('content.report.detail');
+    $type = $request->query('type');
+    
+    switch ($type) {
+      case 'order-report-by-units':
+        return view('content.reports.order-by-units');
+        break;
+      
+      case 'order-report-by-category':
+        return view('content.reports.order-by-category');
+        break;
+      
+      case 'stock-report':
+        return view('content.reports.stock-report');
+        break;
+      
+      case 'warehouse-report':
+        return view('content.reports.warehouse-report');
+        break;
+      
+      default:
+        // Redirect ke halaman default atau 404
+        return view('content.reports.index');
+        // atau bisa pakai abort(404);
+        break;
+    }
   }
 }
