@@ -55,17 +55,23 @@
       let tableWarehouseStock;
       const flatpickrDateTime = document.querySelector('#acquisition_date');
       const restockDateData = document.querySelector('#restockDateData');
+      const expiredAtData = document.querySelector('#expiredAtData');
 
       if (flatpickrDateTime) {
           flatpickrDateTime.flatpickr({
-              enableTime: true,
-              dateFormat: 'Y-m-d'
+            dateFormat: 'Y-m-d'
           });
       }
 
       if (restockDateData) {
           restockDateData.flatpickr({
-              dateFormat: 'Y/m/d'
+            dateFormat: 'Y-m-d'
+          });
+      }
+
+      if (expiredAtData) {
+          expiredAtData.flatpickr({
+            dateFormat: 'Y-m-d'
           });
       }
       function loadStockData(){
@@ -97,11 +103,22 @@
                   { data: 'price', className: 'text-end', render: $.fn.dataTable.render.number( '.', ',', 0 ) },
                   { data: 'total_price', className: 'text-end', render: $.fn.dataTable.render.number( '.', ',', 0 ) },
                   { 
+                    data: 'expired_at',
+                    className: 'text-center',
+                    render: function(data, type, row, meta) {
+                      if (!data) return '-';
+                      const date = new Date(data);
+                      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                      return date.toLocaleDateString('id-ID', options);
+                    }
+                  },
+                  { 
                     data: null,
                     className: 'text-center',
                     render: function(data, type, row, meta) {
-                      let deleteButton = `<button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('lms','/stock-history/') }}${data.id}"><i class="text-danger fa-solid fa-trash m-0"></i></button>`;
-                      return deleteButton;
+                      let deleteButton = `<button type="button" class="btn px-2 delete-stock" data-id="${data.id}"><i class="text-danger fa-solid fa-trash m-0"></i></button>`;
+                      let editButton = `<button type="button" class="btn px-2 edit-stock" data-id="${data.id}"><i class="fa-solid text-warning fa-pen-to-square m-0"></i></button>`;
+                      return `<div class="d-flex">` + editButton + deleteButton + `</div>`;
                     }
                   },
                 ],
@@ -129,6 +146,108 @@
                   $(api.column(6).footer()).html(totalPrice.toLocaleString('id-ID'));
                 }
               });
+
+              $(document).on('click', '.edit-stock', function(){
+                showLoading();
+                const id = $(this).data('id');
+                $.ajax({
+                  url: "{{ config('api.lms') }}" + '/stock-history/' + id,
+                  type: 'GET',
+                  dataType: 'json',
+                  success: function(res){
+                    const dataEditBatch = res.data;
+                    hideLoading();
+                    $('#stockModal').modal('show');
+                    $('#stockModal').find('.modal-title').text('{{ lang("Edit Stock") }}');
+                    $('#stockId').val(dataEditBatch.id);
+                    $('#restockDateData').val(dataEditBatch.restock_date);
+                    $('#quartalData').val(dataEditBatch.quartal);
+                    $('#yearData').val(dataEditBatch.year);
+                    $('#quantityData').val(dataEditBatch.quantity);
+                    $('#priceData').val(dataEditBatch.price);
+                    $('#expiredAtData').val(dataEditBatch.expired_at);
+                    if (dataEditBatch.invoice_batches.length > 0) {
+                      $('#quantityData').attr('readonly', true);
+                      $('#priceData').attr('readonly', true);
+                    } else {
+                      $('#quantityData').attr('readonly', false);
+                      $('#priceData').attr('readonly', false);
+                    }
+                  },
+                  error: function(res){
+                    hideLoading();
+                    Swal.fire({
+                      icon: 'error',
+                      title: 'Error',
+                      text: res.responseJSON.message,
+                    });
+                  }
+                })
+              });
+
+              $(document).on('click', '.delete-stock', function(){
+                let id = $(this).data('id');
+                showLoading();
+                $.ajax({
+                  url: "{{ config('api.lms') }}" + '/stock-history/' + id,
+                  type: "GET",
+                  dataType: "json",
+                  success: function(response){
+                    hideLoading();
+                    const warehouseBatch = response.data;
+                    if (warehouseBatch.invoice_batches.length > 0) {
+                      Swal.fire({
+                        icon: 'warning',
+                        title: '{{ lang("Cannot Delete") }}',
+                        text: '{{ lang("This stock has been used in transactions and cannot be deleted.") }}',
+                      });
+                    } else {
+                      Swal.fire({
+                        icon: 'warning',
+                        title: '{{ lang("Are you sure?") }}',
+                        html: '{{ lang("You won\'t be able to revert this!") }}',
+                        showCancelButton: true,
+                        confirmButtonText: '{{ lang("Yes, delete it!") }}',
+                        cancelButtonText: '{{ lang("Cancel") }}',
+                      }).then((result) => {
+                        if (result.isConfirmed) {
+                          showLoading();
+                          $.ajax({
+                            url: "{{ config('api.lms') }}" + '/stock-history/' + warehouseBatch.id,
+                            type: "DELETE",
+                            dataType: "json",
+                            success: function(response){
+                              hideLoading();
+                              Swal.fire({
+                                icon: 'success',
+                                title: '{{ lang("Deleted") }}',
+                                text: response.message,
+                              });
+                              loadStockData();
+                            },
+                            error: function(response){
+                              hideLoading();
+                              Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: response.responseJSON.message,
+                              });
+                            }
+                          });
+                        }
+                      })
+                    }
+                  },
+                  error: function(response){
+                    hideLoading();
+                    Swal.fire({
+                      icon: 'error',
+                      title: 'Error',
+                      text: response.responseJSON.message,
+                    });
+                  }
+                });
+              }); 
             } else {
               tableWarehouseStock.clear().rows.add(stocks).draw();
             }
@@ -250,7 +369,6 @@
           });
 
           ajax_remove('.remove-image', (response) => location.reload());
-          ajax_remove('.delete-stock', (response) => location.reload());
 
           $('#add-image').click(function() {
               $('#imageModal').modal('show');
@@ -265,73 +383,6 @@
               $('#yearData').val('');
               $('#quantityData').val('');
               $('#priceData').val('')
-          });
-
-          $('.edit-stock').click(function(){
-              loading();
-              const id = $(this).data('id');
-              $.ajax({
-                  url: "{{ config('api.lms') }}" + '/stock-history/' + id,
-                  type: 'GET',
-                  success: function(response) {
-                    Swal.close();
-                    const data = response.data;
-                    console.log(data);
-                    if (data.invoice_batches.length > 0) {
-                      $('#quantityData').attr('readonly', true);
-                    } else {
-                      $('#quantityData').attr('readonly', false);
-                    }
-                    $('#stockModal').find('.modal-title').text('Edit Stock');
-                    $('#stockModal').modal('show');
-                    $('#stockId').val(data.id);
-                    $('#restockDateData').val(data.restock_date);
-                    $('#quartalData').val(data.quartal);
-                    $('#yearData').val(data.year);
-                    $('#quantityData').val(data.quantity);
-                    $('#priceData').val(data.price);
-                  }
-              });
-          });
-
-          $('.show-stock').click(function(){
-            loading();
-            $.ajax({
-              url: "{{ config('api.lms') }}" + '/stock-history/' + $(this).data('id'),
-              type: 'GET',
-              success: function(res){
-                Swal.close();
-                let data = res.data;
-                $("#batchTransactionModal").find('.modal-title').text('Batch Transaction');
-                $('#batchTransactionModal').modal('show');
-                $('#resultBatch').html('');
-                if (data.invoice_batches.length > 0) {
-                  data.invoice_batches.forEach(function(item) {
-                    console.log(item);
-                    $('#resultBatch').append(`
-                      <tr>
-                        <td><a href="${baseUrl}/order/${item.invoice_detail.invoice.invoice_number}/edit">${item.invoice_detail.invoice.invoice_number}</a></td>
-                        <td class="text-end">${item.quantity_used}</td>
-                      </tr>
-                    `);
-                  });
-                } else {
-                  $('#resultBatch').append(`
-                    <tr>
-                      <td colspan="2" class="text-center">No Batch Transaction</td>
-                    </tr>
-                  `);
-                }
-              },
-              error: function(res){
-                Swal.close();
-                Swal.fire({
-                  icon: 'error',
-                  title: 'Error',
-                  text: res.responseJSON.message,
-                });
-              }
-            });
           });
 
           // satuan barang
@@ -553,6 +604,7 @@
                 <th>{{ lang('Stock Available') }}</th>
                 <th>{{ lang('Unit Price') }}</th>
                 <th>{{ lang('Total Price') }}</th>
+                <th>{{ lang('Expired At') }}</th>
                 <th>{{ lang('Actions') }}</th>
               </tr>
             </thead>
@@ -567,67 +619,6 @@
             </tfoot>
           </table>
         </div>
-        {{-- <div class="table-responsive">
-          <table class="table table-bordered table-striped">
-            <thead>
-              <tr class="text-center">
-                <th>{{ lang('Restock Date') }}</th>
-                <th>{{ lang('Quartal') }}</th>
-                <th>{{ lang('Tahun') }}</th>
-                <th>{{ lang('Restock') }}</th>
-                <th>{{ lang('Stock Available') }}</th>
-                <th>{{ lang('Unit Price') }}</th>
-                <th>{{ lang('Total Price') }}</th>
-                <th>{{ lang('Actions') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @php
-                $total_stock = 0;
-                $total_price = 0;
-                $total_price_total = 0;
-              @endphp
-              @forelse ($warehouse->warehouse_batches as $item)
-              @php
-                  $total_stock += $item->remaining_quantity;
-                  $total_price_total += $item->total_price;
-              @endphp
-              <tr>
-                <td class="text-center">{{ date('d M Y', strtotime($item->restock_date)) }}</td>
-                <td class="text-center">Q{{ $item->quartal }}</td>
-                <td class="text-center">{{ $item->year }}</td>
-                <td class="text-end">{{ $item->quantity }}</td>
-                <td class="text-end">{{ $item->remaining_quantity }}</td>
-                <td class="text-end">{{ number_format($item->price,0,',','.') }}</td>
-                <td class="text-end">{{ number_format($item->total_price,0,',','.') }}</td>
-                <td>
-                  <button class="btn px-2 edit-stock" data-id="{{ $item->id }}">
-                    <i class="text-warning fa-solid fa-pen m-0"></i>
-                  </button>
-                  <button class="btn px-0 show-stock" data-id="{{ $item->id }}">
-                    <i class="text-primary fa-solid fa-info-circle m-0"></i>
-                  </button>
-                  <button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('lms','/stock-history/'.$item->id) }}">
-                    <i class="text-danger fa-solid fa-trash m-0"></i>
-                  </button>
-                </td>
-              </tr>
-              @empty
-              <tr>
-                <td class="text-center" colspan="11">{{ lang('Stock Empty') }}</td>
-              </tr>
-              @endforelse
-            </tbody>
-            <thead>
-              <tr class="fw-bold">
-                <td colspan="4">{{ lang('Stock Available') }}</td>
-                <td class="text-end">{{ $total_stock }}</td>
-                <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
-                <td></td>
-              </tr>
-            </thead>
-          </table>
-        </div> --}}
       </div>
       <div class="tab-pane fade" id="warehouse-used" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
@@ -693,8 +684,7 @@
           <input type="text" name="id" id="stockId" hidden>
           <div class="mb-2">
             <label class="form-label">{{ lang('Year') }} <span style="color: red;">*</span></label>
-            {{-- <input type="date" class="form-control" name="restock_date" id="restockDateData"> --}}
-            <input type="text" class="form-control" id="restockDateData" name="restock_date">
+            <input type="text" class="form-control" id="restockDateData" name="restock_date" placeholder="YYYY-MM-DD">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
@@ -715,6 +705,11 @@
           <div class="mb-1">
             <label class="form-label">{{ lang('Price') }}</label>
             <input type="text" class="form-control thousand" name="price" id="priceData">
+            <span class="invalid-feedback"></span>
+          </div>
+          <div class="mb-1">
+            <label class="form-label">{{ lang('Expired Date') }}</label>
+            <input type="text" class="form-control" name="expired_at" id="expiredAtData" placeholder="YYYY-MM-DD">
             <span class="invalid-feedback"></span>
           </div>
         </div>
