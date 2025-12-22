@@ -62,5 +62,14 @@
     "Warehouse Management": "Manajemen Gudang",
     "Category Item": "Kategori Item",
     "Units": "Satuan",
-    "Avg Price": "Harga Rata-rata"
+    "Avg Price": "Harga Rata-rata",
+    "Enter Item Name": "Masukkan Nama Item",
+    "Acquisition Date": "Tanggal Perolehan",
+    "Item Detail": "Detail Item",
+    "Product Quartity": "Kuantitas Produk",
+    "Product Year": "Tahun Produk",
+    "Quantity Used": "Kuantitas Terpakai",
+    "Used At": "Terpakai Pada",
+    "Used By": "Terpakai Oleh"
+
 }

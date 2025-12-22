@@ -284,7 +284,7 @@
                 <div class="col-md-3 col-12 mb-md-0 mb-3">
                   <p class="mb-2 repeater-title">{{ lang("Item Category") }}</p>
                   <div>
-                    <span>{{ $item->warehouse->item_code->name ?? '-' }}</span>
+                    <span>{{ $item->warehouse->category->name ?? '-' }}</span>
                   </div>
                 </div>
                 <div class="col-md-2 col-12 mb-md-0 mb-3">

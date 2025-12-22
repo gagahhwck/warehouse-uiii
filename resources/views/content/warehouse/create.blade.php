@@ -6,48 +6,208 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
+    <link rel="stylesheet" href="{{asset('assets/vendor/libs/dropzone/dropzone.css')}}" />
 @endsection
 
 @section('vendor-script')
     <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
-    <script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
+    <script src="{{asset('assets/vendor/libs/dropzone/dropzone.js')}}"></script>
 @endsection
 
 @section('page-script')
     <script>
-        $(document).ready(function() {
-          $.each($('.thousand'), function(i, e){
-              new Cleave(e, {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-              });
-            });
+        // DISABLE AUTO DISCOVER - INI PENTING!
+        Dropzone.autoDiscover = false;
 
-            ajax_submit('#warehouse', function(response) {
-              console.log('id=' ,response);
-                if (response.success) {
-                    Swal.fire({
-                      title: 'Success',
-                      text: 'Do you want to edit this item?',
-                      icon: 'success',
-                      showCancelButton: true,
-                      confirmButtonText: 'Yes',
-                      cancelButtonText: 'No'
-                    }).then((result) => {
-                      if (result.isConfirmed) {
-                      window.location.href = baseUrl + '/warehouse/' + response.data.id + '/edit';
-                      } else {
-                      window.location.href = baseUrl + '/warehouse';
-                      }
-                    });
-                }
+        const flatpickrDateTime = document.querySelector('#flatpickr-datetime');
+
+        if (flatpickrDateTime) {
+            flatpickrDateTime.flatpickr({
+                enableTime: true,
+                dateFormat: 'Y-m-d H:i'
+            });
+        }
+
+        (function () {
+            const previewTemplate = `<div class="dz-preview dz-file-preview">
+            <div class="dz-details">
+            <div class="dz-thumbnail">
+                <img data-dz-thumbnail>
+                <span class="dz-nopreview">No preview</span>
+                <div class="dz-success-mark"></div>
+                <div class="dz-error-mark"></div>
+                <div class="dz-error-message"><span data-dz-errormessage></span></div>
+                <div class="progress">
+                <div class="progress-bar progress-bar-primary" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-dz-uploadprogress></div>
+                </div>
+            </div>
+            <div class="dz-filename" data-dz-name></div>
+            <div class="dz-size" data-dz-size></div>
+            </div>
+            </div>`;
+
+            // Multiple Dropzone
+            const dropzoneMulti = new Dropzone('#dropzone-multi', {
+                url: '/upload',
+                previewTemplate: previewTemplate,
+                parallelUploads: 1,
+                maxFilesize: 5,
+                addRemoveLinks: true,
+                autoProcessQueue: false,
+                acceptedFiles: 'image/jpeg,image/jpg,image/png', // Tambahkan ini
+                dictInvalidFileType: 'Only JPG, JPEG, and PNG files are allowed.' // Custom message
+            });
+        })();
+
+        $(document).ready(function() {
+            $.each($('.thousand'), function(i, e){
+                new Cleave(e, {
+                    numeral: true,
+                    numeralThousandsGroupStyle: 'thousand'
+                });
+            });
+            
+            $('#formWarehouse').submit(function(e){
+                e.preventDefault();
+                showLoading();
+                let formData = new FormData(this);
+                formData.append('product_name', $('#product_name').val());
+                formData.append('acquisition_date', $('#flatpickr-datetime').val());
+                formData.append('product_detail', $('#product_detail').val());
+                formData.append('unit_id', $('#unit_id').val());
+                formData.append('source_id', $('#sourceIncomeWarehouse').val());
+                formData.append('item_code', $('#categoryWarehouse').val());
+                formData.append('status', $('#status').val());
+                $.ajax({
+                    url: "{{ config('api.lms') }}"  + '/warehouse',
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        const res = response.data;
+                        const productId = res.id;
+                        let dropzoneFiles = Dropzone.forElement('#dropzone-multi').getAcceptedFiles();
+                        if (dropzoneFiles.length > 0) {
+                            // Upload file satu per satu
+                            let uploadPromises = [];
+                            
+                            for (let i = 0; i < dropzoneFiles.length; i++) {
+                                let fileData = new FormData();
+                                fileData.append('image', dropzoneFiles[i]);
+                                fileData.append('id_warehouse', productId);
+                                
+                                let uploadPromise = $.ajax({
+                                    url: "{{ config('api.lms') }}" + '/warehouse-image',
+                                    method: 'POST',
+                                    data: fileData,
+                                    processData: false,
+                                    contentType: false
+                                });
+                                
+                                uploadPromises.push(uploadPromise);
+                            }
+                            
+                            Promise.all(uploadPromises)
+                                .then(function(results) {
+                                    console.log('All images uploaded:', results);
+                                    hideLoading();
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: '{{ lang("Success") }}',
+                                        text: response.message,
+                                        showCancelButton: true,
+                                        confirmButtonText: '{{ lang("Add Stock") }}',
+                                        cancelButtonText: '{{ lang("Back to List") }}',
+                                        customClass: {
+                                            confirmButton: 'btn btn-primary me-2',
+                                            cancelButton: 'btn btn-outline-secondary'
+                                        },
+                                        buttonsStyling: false
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            // Redirect ke edit untuk tambah stock
+                                            window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
+                                        } else {
+                                            // Redirect ke list
+                                            window.location.href = "{{ route('warehouse.index') }}";
+                                        }
+                                    });
+                                })
+                                .catch(function(error) {
+                                    console.error('Upload failed:', error);
+                                    hideLoading();
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: '{{ lang("Success") }}',
+                                        text: response.message,
+                                        showCancelButton: true,
+                                        confirmButtonText: '{{ lang("Add Stock") }}',
+                                        cancelButtonText: '{{ lang("Back to List") }}',
+                                        customClass: {
+                                            confirmButton: 'btn btn-primary me-2',
+                                            cancelButton: 'btn btn-outline-secondary'
+                                        },
+                                        buttonsStyling: false
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            // Redirect ke edit untuk tambah stock
+                                            window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
+                                        } else {
+                                            // Redirect ke list
+                                            window.location.href = "{{ route('warehouse.index') }}";
+                                        }
+                                    });
+                                });
+                        } else {
+                            hideLoading();
+                            Swal.fire({
+                                icon: 'success',
+                                title: '{{ lang("Success") }}',
+                                text: response.message,
+                                showCancelButton: true,
+                                confirmButtonText: '{{ lang("Add Stock") }}',
+                                cancelButtonText: '{{ lang("Back to List") }}',
+                                customClass: {
+                                    confirmButton: 'btn btn-primary me-2',
+                                    cancelButton: 'btn btn-outline-secondary'
+                                },
+                                buttonsStyling: false
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
+                                } else {
+                                    window.location.href = "{{ route('warehouse.index') }}";
+                                }
+                            });
+                        }
+                    },
+                    error: function(xhr) {
+                        hideLoading();
+                        if (xhr.status === 422) {
+                            let errors = xhr.responseJSON.errors;
+                            Object.keys(errors).forEach(function(key) {
+                                let input = $('[name="' + key + '"]');
+                                input.addClass('is-invalid');
+                                input.next('.invalid-feedback').text(errors[key][0]);
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: xhr.responseJSON.message || 'An error occurred',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    }
+                })
             });
 
             $('#categoryWarehouse').select2(data_select2({
                 placeholder: 'Select',
-                url: "{{ config('api.lms') }}" + '/code-item?filters[class]=1',
+                url: "{{ config('api.ais') }}" + '/code-item?filters[class]=1',
                 callback: (response) => response.data.map(function(item) {
                     return {
                         id: item.generate_code,
@@ -57,41 +217,16 @@
             }));
 
             $('#sourceIncomeWarehouse').select2(data_select2({
-              placeholder: 'Select',
-              url: "{{ config('api.lms') }}" + '/sourceincome',
-              callback: (response) => response.data.map(function(item) {
-                  return {
-                      id: item.id,
-                      text: item.sources_name,
-                  }
-                })
-            }));
-
-            //qurtal barang
-            // $('#quartal_code').select2(data_select2({
-            //     placeholder: 'Pilih Quartal',
-            //     url: "{{ config('api.lms') }}" + '/quartal',
-            //     callback: (response) => response.data.map(function(item) {
-            //         return {
-            //             id: item.quartal_code,
-            //             text: item.quartal_name,
-            //         }
-            //     })
-            // }));
-
-            // tipe barang
-            $('#type_code').select2(data_select2({
-                placeholder: 'Pilih Tipe Barang',
-                url: "{{ config('api.lms') }}" + '/itemgroup',
+                placeholder: 'Select',
+                url: "{{ config('api.ais') }}" + '/sourceincome',
                 callback: (response) => response.data.map(function(item) {
                     return {
-                        id: item.type_code,
-                        text: item.type_name,
+                        id: item.id,
+                        text: item.sources_name,
                     }
                 })
             }));
 
-            // satuan barang
             $('#unit_id').select2(data_select2({
                 placeholder: 'Pilih Satuan Barang',
                 url: "{{ config('api.lms') }}" + '/units',
@@ -102,62 +237,6 @@
                     }
                 })
             }));
-
-            // tahun quartal
-            // $('#year').select2(data_select2({
-            //     placeholder: 'Pilih Tahun',
-            //     url: "{{ config('api.lms') }}" + '/year',
-            //     callback: (response) => response.data.map(function(item) {
-            //         return {
-            //             id: item.year_code,
-            //             text: item.year_name,
-            //         }
-            //     })
-            // }));
-
-            // Code
-            $('#warehouse_code_id').select2(data_select2({
-                placeholder: 'Pilih Kode',
-                url: "{{ config('api.lms') }}" + '/warehouse-code',
-                callback: (response) => response.data.map(function(item) {
-                    return {
-                        id: item.id,
-                        text: item.code + '-' + item.name,
-                    }
-                })
-            }));
-        });
-
-        $(function() {
-            // Multiple images preview in browser
-            var imagesPreview = function(input, placeToInsertImagePreview) {
-
-                if (input.files) {
-                    var filesAmount = input.files.length;
-
-                    for (i = 0; i < filesAmount; i++) {
-                        var reader = new FileReader();
-
-                        reader.onload = function(event) {
-                            $(placeToInsertImagePreview).append(`
-                                <div class="col-lg-4 col-md-6">
-                                    <div class="mb-1">
-                                        <img class="img-fluid" src="${event.target.result}"
-                                            alt="">
-                                    </div>
-                                </div>
-
-                                `)
-                        }
-
-                        reader.readAsDataURL(input.files[i]);
-                    }
-                }
-            };
-            $('#image').on('change', function() {
-                imagesPreview(this, 'div.gallery');
-                $('.gallery').html('');
-            });
         });
     </script>
 @endsection
@@ -165,79 +244,62 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            <form id="warehouse" action="{{ api_url('lms','/warehouse') }}" method="post">
+            <form id="formWarehouse" method="post">
                 @csrf
                 @method('post')
-                <div class="row">
+                <div class="row mb-3">
                     <div class="col">
                         <div class="mb-1">
-                            <label class="form-label">Nama Barang <span style="color: red;">*</span></label></label>
-                            <input type="text" class="form-control" id="product_name" name="product_name">
+                            <label class="form-label">{{ lang('Product Name') }} <span style="color: red;">*</span></label>
+                            <input type="text" class="form-control" id="product_name" name="product_name" placeholder="{{ lang('Enter Product Name') }}">
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                            <label class="form-label">Satuan Barang <span style="color: red;">*</span></label></label>
-                            <div class="row">
-                                {{-- <div class="col">
-                                    <input type="number" class="form-control" id="quantity" name="quantity">
-                                </div> --}}
-                                <div class="col">
-                                    <select id="unit_id" name="unit_id" class="select2 form-select">
-                                    </select>
-                                </div>
-                            </div>
+                            <label class="form-label">{{ lang('Unit') }} <span style="color: red;">*</span></label>
+                            <select id="unit_id" name="unit_id" class="select2 form-select"></select>
                             <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                            <div class="gallery row"></div>
-                        </div>
-                        {{-- <div class="mb-1">
-                          <label for="select2Basic" class="form-label">Harga Satuan</label>
-                          <input type="text" class="form-control thousand" name="acquisition_value">
-                          <span class="invalid-feedback"></span>
-                        </div> --}}
-                        <div class="mb-1">
-                          <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
-                          <input class="form-control" type="date" id="acquisition_date" name="acquisition_date">
-                          <span class="invalid-feedback"></span>
+                            <label class="form-label">{{ lang('Acquisition Date') }} <span style="color: red;">*</span></label>
+                            <input type="text" class="form-control" placeholder="YYYY-MM-DD HH:MM" id="flatpickr-datetime" name="acquisition_date" />
+                            <span class="invalid-feedback"></span>
                         </div>
                         <div class="mb-1">
-                            <label class="form-label">Detail Barang <span style="color: red;">*</span></label>
+                            <label class="form-label">{{ lang('Item Detail') }} <span style="color: red;">*</span></label>
                             <textarea class="form-control" id="product_detail" name="product_detail" rows="3"></textarea>
                         </div>
                     </div>
                     <div class="col">
-                      <div class="mb-2">
-                        <label for="categoryWarehouse" class="form-label">Category <span class="text-danger">*</span></label>
-                        <select class="form-select" name="item_code" id="categoryWarehouse"></select>
-                      </div>
-                      <div class="mb-2">
-                        <label for="sourceIncomeWarehouse" class="form-label">Source Income <span class="text-danger">*</span></label>
-                        <select class="form-select" name="source_id" id="sourceIncomeWarehouse"></select>
-                      </div>
-                      {{-- <div class="mb-1">
-                          <label for="select2Basic" class="form-label">Quartal <span style="color: red;">*</span></label></label>
-                          <select id="quartal_code" name="quartal_code" class="select2 form-select"></select>
-                          <span class="invalid-feedback"></span>
-                      </div>
-                      <div class="mb-1">
-                          <label for="select2Basic" class="form-label">Tahun <span style="color: red;">*</span></label></label>
-                          <select id="year" name="year_code" class="select2 form-select"></select>
-                          <span class="invalid-feedback"></span>
-                      </div> --}}
-                      <div class="mb-1">
-                          <label class="form-label">Status <span style="color: red;">*</span></label>
-                          <select class="form-control" name="status" id="status">
-                            <option value="1">Aktif</option>
-                              <option value="0">Tidak Aktif</option>
-                          </select>
-                          <span class="invalid-feedback"></span>
-                      </div>
+                        <div class="mb-2">
+                            <label for="categoryWarehouse" class="form-label">{{ lang('Category Item') }} <span class="text-danger">*</span></label>
+                            <select class="form-select" name="item_code" id="categoryWarehouse"></select>
+                        </div>
+                        <div class="mb-2">
+                            <label for="sourceIncomeWarehouse" class="form-label">{{ lang('Source Income') }} <span class="text-danger">*</span></label>
+                            <select class="form-select" name="source_id" id="sourceIncomeWarehouse"></select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label">{{ lang('Status') }} <span style="color: red;">*</span></label>
+                            <select class="form-control" name="status" id="status">
+                                <option value="1">{{ lang('Active') }}</option>
+                                <option value="0">{{ lang('Inactive') }}</option>
+                            </select>
+                            <span class="invalid-feedback"></span>
+                        </div>
                     </div>
                 </div>
-                <div class="card-footer text-end">
-                    <button class="btn btn-primary" type="submit">Save</button>
-                    <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">Back</a>
+                <label class="form-label">{{ lang('Upload Images') }}</label>
+                <div class="dropzone needsclick" id="dropzone-multi">
+                    <div class="dz-message needsclick">
+                        {{ lang('Drop files here or click to upload.') }}
+                    </div>
+                    <div class="fallback">
+                        <input name="file" type="file"/>
+                    </div>
+                </div>
+                <div class="mt-3 text-end">
+                    <button type="submit" class="btn btn-maritime me-2">{{ lang('Submit') }}</button>
+                    <a href="{{ route('warehouse.index') }}" class="btn btn-outline-secondary">{{ lang('Cancel') }}</a>
                 </div>
             </form>
         </div>

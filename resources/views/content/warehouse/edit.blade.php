@@ -47,10 +47,190 @@
 }
 </style>
 @endsection
-
+`
 @section('page-script')
 <script src="{{asset('assets/js/ui-carousel.js')}}"></script>
     <script>
+      let tableWarehouseUsed;
+      let tableWarehouseStock;
+      const flatpickrDateTime = document.querySelector('#acquisition_date');
+      const restockDateData = document.querySelector('#restockDateData');
+
+      if (flatpickrDateTime) {
+          flatpickrDateTime.flatpickr({
+              enableTime: true,
+              dateFormat: 'Y-m-d'
+          });
+      }
+
+      if (restockDateData) {
+          restockDateData.flatpickr({
+              dateFormat: 'Y/m/d'
+          });
+      }
+      function loadStockData(){
+        showLoading();
+        $.ajax({
+          url: "{{ config('api.lms') }}" + '/stock-opname?warehouse_id={{ $warehouse->id }}',
+          type: 'GET',
+          dataType: 'json',
+          success: function(response) {
+            hideLoading();
+            const stocks = response.data;
+            if (!tableWarehouseStock) {
+              tableWarehouseStock = $('#warehouseStockTable').DataTable({
+                data: stocks,
+                columns : [
+                  { 
+                    data: 'restock_date',
+                    className: 'text-center',
+                    render: function(data, type, row, meta) {
+                      const date = new Date(data);
+                      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                      return date.toLocaleDateString('id-ID', options);
+                    }
+                  },
+                  { data: 'quartal', className: 'text-center', render: function(data){ return 'Q' + data; } },
+                  { data: 'year', className: 'text-center' },
+                  { data: 'quantity', className: 'text-end' },
+                  { data: 'remaining_quantity', className: 'text-end' },
+                  { data: 'price', className: 'text-end', render: $.fn.dataTable.render.number( '.', ',', 0 ) },
+                  { data: 'total_price', className: 'text-end', render: $.fn.dataTable.render.number( '.', ',', 0 ) },
+                  { 
+                    data: null,
+                    className: 'text-center',
+                    render: function(data, type, row, meta) {
+                      let deleteButton = `<button type="button" class="btn px-2 delete-stock" data-url="{{ api_url('lms','/stock-history/') }}${data.id}"><i class="text-danger fa-solid fa-trash m-0"></i></button>`;
+                      return deleteButton;
+                    }
+                  },
+                ],
+                footerCallback: function(row, data, start, end, display) {
+                  let api = this.api();
+                  
+                  // Hitung total stock available (kolom index 4)
+                  let totalStock = api
+                    .column(4, { page: 'current' })
+                    .data()
+                    .reduce(function(a, b) {
+                      return parseInt(a) + parseInt(b);
+                    }, 0);
+                  
+                  // Hitung total price (kolom index 6)
+                  let totalPrice = api
+                    .column(6, { page: 'current' })
+                    .data()
+                    .reduce(function(a, b) {
+                      return parseFloat(a) + parseFloat(b);
+                    }, 0);
+                  
+                  // Update footer
+                  $(api.column(4).footer()).html(totalStock.toLocaleString('id-ID'));
+                  $(api.column(6).footer()).html(totalPrice.toLocaleString('id-ID'));
+                }
+              });
+            } else {
+              tableWarehouseStock.clear().rows.add(stocks).draw();
+            }
+          },
+          error: function(response){
+            hideLoading();
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: response.responseJSON.message,
+            });
+          }
+        })
+      }
+
+      function loadWarehouseUsedData(){
+        showLoading();
+        $.ajax({
+          url: "{{ config('api.lms') }}" + '/warehouse-used?warehouse_id={{ $warehouse->id }}',
+          type: 'GET',
+          dataType: 'json',
+          success: function(response) {
+            hideLoading();
+            const data = response.data;
+            if (!tableWarehouseUsed) {
+              tableWarehouseUsed = $('#warehouseUsedTable').DataTable({
+                data: data,
+                columns: [
+                  { 
+                    data: 'invoice_detail.invoice.invoice_number',
+                    className: 'px-2',
+                    render: function(data, type, row, meta) {
+                      const invoicePdf = row.invoice_detail.invoice.pdf ? row.invoice_detail.invoice.pdf : '#';
+                      const orderEditUrl = "{{ route('order.edit', ':order') }}".replace(':order', data);
+                      if (invoicePdf !== '#') {
+                        return `<a href="${invoicePdf}" data-fancybox>${data}</a>`;
+                      } else {
+                        return `<a href="${orderEditUrl}" target="_blank">${data}</a>`;
+                      }
+                    }
+                  },
+                  { 
+                    data: 'batch.quartal',
+                    className: 'text-center',
+                    render: function(data, type, row, meta) {
+                      return 'Q' + data;
+                    } 
+                  },
+                  { 
+                    data: 'batch.year',
+                    className: 'text-center'
+                  },
+                  { 
+                    data: 'quantity_used',
+                    className: 'text-end'
+                  },
+                  { 
+                    data: null,
+                    className: 'text-wrap',
+                    render: function(data, type, row, meta) {
+                      const user = data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.fullname : data.invoice_detail.invoice.user.name;
+                      const position = data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.position_history.position.detail_name : '{{ lang("No Position") }}';
+                      return user + (position ? '<br><small class="text-muted">' + position + '</small>' : '');
+                    } 
+                  },
+                  { 
+                    data: 'created_at',
+                    className: 'text-center',
+                    render: function(data, type, row, meta) {
+                      const date = new Date(data);
+                      const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+                      return date.toLocaleDateString('id-ID', options);
+                    }
+                  },
+                ],
+                order: [[5, 'desc']],
+                columnDefs: [
+                  { width: '15%', targets: 0 },
+                  { width: '8%', targets: 1 }, 
+                  { width: '8%', targets: 2 }, 
+                  { width: '10%', targets: 3 },
+                  { width: '35%', targets: 4 },
+                  { width: '15%', targets: 5 },
+                ],
+                autoWidth: false,
+                responsive: true
+              });
+            } else {
+              tableWarehouseUsed.clear().rows.add(data).draw();
+            }
+          },
+          error: function(response){
+            hideLoading();
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: response.responseJSON.message,
+            });
+          }
+        });
+      }
+
       $(document).ready(function() {
         const today = new Date().toISOString().split('T')[0];
         $('#restock_date').attr('max', today);
@@ -64,7 +244,10 @@
 
           ajax_submit('#warehouse', (response) => location.reload());
           ajax_submit('#warehouse-image', (response) => location.reload());
-          ajax_submit('#warehouseStock', (response) => location.reload());
+          ajax_submit('#warehouseStock', (response) => {
+              $('#stockModal').modal('hide');
+              loadStockData();
+          });
 
           ajax_remove('.remove-image', (response) => location.reload());
           ajax_remove('.delete-stock', (response) => location.reload());
@@ -141,7 +324,12 @@
                 }
               },
               error: function(res){
-
+                Swal.close();
+                Swal.fire({
+                  icon: 'error',
+                  title: 'Error',
+                  text: res.responseJSON.message,
+                });
               }
             });
           });
@@ -196,6 +384,9 @@
               $('#quartalData').val(quartal);
               $('#yearData').val(year);
           });
+
+          loadWarehouseUsedData();
+          loadStockData();
       });
 
 
@@ -243,18 +434,14 @@
       <div class="row">
         <div class="col">
           <div class="mb-2">
-              <label class="form-label">Nama Barang <span style="color: red;">*</span></label></label>
+              <label class="form-label">{{ lang('Product Name') }} <span style="color: red;">*</span></label></label>
               <input type="text" class="form-control" id="product_name" name="product_name"
                   value="{{ $warehouse->product_name }}">
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-              <label class="form-label">Satuan Barang <span style="color: red;">*</span></label></label>
+              <label class="form-label">{{ lang('Unit') }} <span style="color: red;">*</span></label></label>
               <div class="row">
-                  {{-- <div class="col">
-                      <input type="number" class="form-control" id="quantity" name="quantity"
-                          value="{{ $warehouse->quantity }}">
-                  </div> --}}
                   <div class="col">
                       <select id="unit_id" name="unit_id" class="select2 form-select">
                           @if ($warehouse->unit_id)
@@ -267,18 +454,18 @@
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label class="form-label">Tanggal Pembelian <span style="color: red;">*</span></label>
+            <label class="form-label">{{ lang('Acquisition Date') }} <span style="color: red;">*</span></label>
             <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label class="form-label">Detail Barang</label>
+            <label class="form-label">{{ lang('Product Detail') }}</label>
             <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
           </div>
         </div>
         <div class="col">
           <div class="mb-2">
-            <label for="categoryWarehouse" class="form-label">Category <span class="text-danger">*</span></label>
+            <label for="categoryWarehouse" class="form-label">{{ lang('Category') }} <span class="text-danger">*</span></label>
             <select class="form-select" name="item_code" id="categoryWarehouse">
               @if ($warehouse->category)
               <option value="{{ $warehouse->category->generate_code }}" selected>{{ $warehouse->category->name }}</option>
@@ -286,7 +473,7 @@
             </select>
           </div>
           <div class="mb-2">
-            <label for="sourceIncomeWarehouse" class="form-label">Source Income <span class="text-danger">*</span></label>
+            <label for="sourceIncomeWarehouse" class="form-label">{{ lang('Source Income') }} <span class="text-danger">*</span></label>
             <select class="form-select" name="source_id" id="sourceIncomeWarehouse">
               @if ($warehouse->source_id)
               <option value="{{ $warehouse->source_id }}" selected>{{ $warehouse->source_income->sources_name }}</option>
@@ -294,11 +481,11 @@
             </select>
           </div>
           <div class="mb-2">
-              <label class="form-label">Status <span style="color: red;">*</span></label>
+              <label class="form-label">{{ lang('Status') }} <span style="color: red;">*</span></label>
               <select class="form-control" name="status" id="status">
-                  <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>Tidak Aktif
+                  <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>{{ lang('Inactive') }}
                   </option>
-                  <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>Aktif</option>
+                  <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>{{ lang('Active') }}</option>
               </select>
               <span class="invalid-feedback"></span>
           </div>
@@ -306,27 +493,30 @@
       </div>
       <div class="mt-4 d-flex justify-content-lg-between">
         <div>
-          <a class="btn btn-secondary {{ $warehouse->no_inventory == null ? 'disabled' : '' }}" href="{{ route('warehouse.show', $warehouse->id) }}">Kartu Barang</a>
+          <a class="btn btn-secondary {{ $warehouse->no_inventory == null ? 'disabled' : '' }}" href="{{ route('warehouse.show', $warehouse->id) }}">{{ lang('Item Card') }}</a>
         </div>
         <div>
-          <button class="btn btn-warning" type="submit">Update</button>
-          <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">Back</a>
+          <button class="btn btn-warning" type="submit">{{ lang('Update') }}</button>
+          <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">{{ lang('Back') }}</a>
         </div>
       </div>
     </form>
     <ul class="nav nav-tabs tabs-line" role="tablist">
       <li class="nav-item">
-        <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-gallery" aria-controls="warehouse-gallery" aria-selected="true">Gallery</button>
+        <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-gallery" aria-controls="warehouse-gallery" aria-selected="true">{{ lang('Gallery') }}</button>
       </li>
       <li class="nav-item">
-        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">Stock Opname</button>
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">{{ lang('Stock Opname') }}</button>
+      </li>
+      <li class="nav-item">
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-used" aria-controls="warehouse-used" aria-selected="false">{{ lang('Product Used') }}</button>
       </li>
     </ul>
     <div class="tab-content">
       <div class="tab-pane fade show active" id="warehouse-gallery" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
-          <h5>Gallery</h5>
-          <button class="btn btn-primary" id="add-image"><i class="fas fa-plus"></i></button>
+          <h5>{{ lang('Gallery') }}</h5>
+          <button class="btn btn-maritime" id="add-image"><i class="fas fa-plus"></i></button>
         </div>
         @if ($warehouse->images)
           <div class="swiper-container" id="swiper-3d-coverflow-effect">
@@ -343,27 +533,52 @@
           </div>
           @else
           <div class="text-center">
-            <h5 class="mt-3 text-center">No Image Data</h5>
+            <h5 class="mt-3 text-center">{{ lang('No Image Data') }}</h5>
           </div>
           @endif
       </div>
       <div class="tab-pane fade" id="warehouse-stock" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
-          <h5>Stock Opname</h5>
-          <button class="btn btn-primary" id="add-stock"><i class="fas fa-plus"></i></button>
+          <h5>{{ lang('Stock Opname') }}</h5>
+          <button class="btn btn-maritime" id="add-stock"><i class="fas fa-plus"></i></button>
         </div>
-        <div class="table-responsive">
+        <div class="card-datatable table-responsive">
+          <table class="table table-bordered" id="warehouseStockTable">
+            <thead class="table-maritime">
+              <tr class="text-center">
+                <th>{{ lang('Restock Date') }}</th>
+                <th>{{ lang('Quartal') }}</th>
+                <th>{{ lang('Tahun') }}</th>
+                <th>{{ lang('Restock') }}</th>
+                <th>{{ lang('Stock Available') }}</th>
+                <th>{{ lang('Unit Price') }}</th>
+                <th>{{ lang('Total Price') }}</th>
+                <th>{{ lang('Actions') }}</th>
+              </tr>
+            </thead>
+            <tfoot>
+              <tr class="fw-bold">
+                <td colspan="4">{{ lang('Stock Available') }}</td>
+                <td class="text-end"></td>
+                <td></td>
+                <td class="text-end"></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        {{-- <div class="table-responsive">
           <table class="table table-bordered table-striped">
             <thead>
               <tr class="text-center">
-                <th>Tanggal Restock</th>
-                <th>Quartal</th>
-                <th>Tahun</th>
-                <th>Restock</th>
-                <th>Stock Tersedia</th>
-                <th>Harga Satuan</th>
-                <th>Total Harga</th>
-                <th>Aksi</th>
+                <th>{{ lang('Restock Date') }}</th>
+                <th>{{ lang('Quartal') }}</th>
+                <th>{{ lang('Tahun') }}</th>
+                <th>{{ lang('Restock') }}</th>
+                <th>{{ lang('Stock Available') }}</th>
+                <th>{{ lang('Unit Price') }}</th>
+                <th>{{ lang('Total Price') }}</th>
+                <th>{{ lang('Actions') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -399,16 +614,35 @@
               </tr>
               @empty
               <tr>
-                <td class="text-center" colspan="11">Stock Kosong</td>
+                <td class="text-center" colspan="11">{{ lang('Stock Empty') }}</td>
               </tr>
               @endforelse
             </tbody>
             <thead>
               <tr class="fw-bold">
-                <td colspan="4">Stock Tersedia</td>
+                <td colspan="4">{{ lang('Stock Available') }}</td>
                 <td class="text-end">{{ $total_stock }}</td>
                 <td colspan="2" class="text-end">{{ number_format($total_price_total,0,',','.') }}</td>
                 <td></td>
+              </tr>
+            </thead>
+          </table>
+        </div> --}}
+      </div>
+      <div class="tab-pane fade" id="warehouse-used" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h5>{{ lang('Stock use') }}</h5>
+        </div>
+        <div class="card-datatable table-responsive">
+          <table class="table table-bordered" id="warehouseUsedTable">
+            <thead class="table-maritime">
+              <tr>
+                <th>{{ lang('Invoice') }}</th>
+                <th>{{ lang('Quartal') }}</th>
+                <th>{{ lang('Year') }}</th>
+                <th>{{ lang('Used') }}</th>
+                <th>{{ lang('Used By') }}</th>
+                <th>{{ lang('Used At') }}</th>
               </tr>
             </thead>
           </table>
@@ -426,18 +660,18 @@
         @method('post')
         <div class="modal-body">
           <div class="text-center">
-              <h3>Add Image</h3>
+              <h3>{{ lang('Add Image') }}</h3>
           </div>
           <input type="text" value="{{ $warehouse->id }}" name="id_warehouse" hidden>
           <div class="mb-1">
-              <label class="form-label">Upload Image</label>
+              <label class="form-label">{{ lang('Upload Image') }}</label>
               <input class="form-control" type="file" name="name" id="name" accept="image/jpeg, image/png, image/jpg">
               <span class="invalid-feedback"></span>
           </div>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-primary" id="button" type="submit">Save</button>
-            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
+            <button class="btn btn-maritime" id="button" type="submit">{{ lang('Save') }}</button>
+            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">{{ lang('Close') }}</button>
         </div>
       </form>
     </div>
@@ -458,34 +692,35 @@
           <input type="text" value="{{ $warehouse->id }}" name="warehouse_id" hidden>
           <input type="text" name="id" id="stockId" hidden>
           <div class="mb-2">
-            <label class="form-label">Tahun <span style="color: red;">*</span></label>
-            <input type="date" class="form-control" name="restock_date" id="restockDateData" >
+            <label class="form-label">{{ lang('Year') }} <span style="color: red;">*</span></label>
+            {{-- <input type="date" class="form-control" name="restock_date" id="restockDateData"> --}}
+            <input type="text" class="form-control" id="restockDateData" name="restock_date">
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label class="form-label">Quartal <span style="color: red;">*</span></label>
+            <label class="form-label">{{ lang('Quarter') }} <span style="color: red;">*</span></label>
             <input class="form-control" type="text" id="quartalData" name="quartal" readonly>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label class="form-label">Tahun <span style="color: red;">*</span></label>
+            <label class="form-label">{{ lang('Year') }} <span style="color: red;">*</span></label>
             <input class="form-control" type="text" id="yearData" name="year" readonly>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-1">
-              <label class="form-label">Quantity</label>
+              <label class="form-label">{{ lang('Quantity') }}</label>
               <input type="number" class="form-control" name="quantity" id="quantityData">
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-1">
-            <label class="form-label">Harga</label>
+            <label class="form-label">{{ lang('Price') }}</label>
             <input type="text" class="form-control thousand" name="price" id="priceData">
             <span class="invalid-feedback"></span>
           </div>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-primary" id="button" type="submit">Save</button>
-            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">Close</button>
+            <button class="btn btn-maritime" id="button" type="submit">{{ lang('Save') }}</button>
+            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" aria-label="Close">{{ lang('Close') }}</button>
         </div>
       </form>
     </div>
@@ -504,8 +739,8 @@
           <table class="table table-bordered">
             <thead>
               <tr>
-                <th>No Invoice</th>
-                <th>Terpakai</th>
+                <th>{{ lang('No Invoice') }}</th>
+                <th>{{ lang('Used') }}</th>
               </tr>
             </thead>
             <tbody id="resultBatch"></tbody>

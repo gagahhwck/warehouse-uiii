@@ -71,25 +71,33 @@
                                 }
                             
                             },
-                            { data: null,
-                              orderable: false,
-                              searchable: false,
-                              render: function(data, type, row, meta) {
-                                const editUrl = "{{ route('warehouse.edit', ':id') }}".replace(':id', row.id);
-                                const deleteUrl = "{{ route('warehouse.destroy', ':id') }}".replace(':id', row.id);
-                                return `
-                                <div class="dropdown">
-                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
-                                    <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="` + editUrl + `"><i class="bx bx-edit-alt me-1"></i> Edit</a>
-                                        <a class="dropdown-item" href="` + deleteUrl + `"><i class="bx bx-trash me-1"></i> Delete</a>
+                            {
+                                data: 'created_at',
+                                visible: false
+                            },
+                            { 
+                                data: null,
+                                orderable: false,
+                                searchable: false,
+                                className: 'text-center',
+                                render: function(data, type, row, meta) {
+                                    const editUrl = "{{ route('warehouse.edit', ':id') }}".replace(':id', row.id);
+                                    const deleteUrl = "{{ route('warehouse.destroy', ':id') }}".replace(':id', row.id);
+                                    return `
+                                    <div class="dropdown">
+                                        <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
+                                        <div class="dropdown-menu">
+                                            <a class="dropdown-item" href="` + editUrl + `"><i class="bx bx-edit-alt me-1"></i> Edit</a>
+                                            <a class="dropdown-item" href="` + deleteUrl + `"><i class="bx bx-trash me-1"></i> Delete</a>
+                                        </div>
                                     </div>
-                                </div>
-                                `;
-                              }
+                                    `;
+                                }
                             },
                         ],
-                        order: [[6, 'desc']],
+                        order: [
+                            [7, 'desc']
+                        ],
                         displayLength: 10,
                         lengthMenu: [10, 25, 50, 100],
                         responseive: true,
@@ -154,7 +162,7 @@
             </h5>
             <div>
             @permission('logistic-create')
-                <a class="btn btn-primary" href="{{ route('warehouse.create') }}">
+                <a class="btn btn-maritime" href="{{ route('warehouse.create') }}">
                     <i class="fas fa-plus"></i>
                 </a>
             @endpermission
@@ -197,7 +205,8 @@
                         <th>{{ lang('Stock') }}</th>
                         <th>{{ lang('Avg Price') }}</th>
                         <th>{{ lang('Status') }}</th>
-                        <th>{{ lang('Actions') }}</th>
+                        <th>{{ lang('Created At') }}</th>
+                        <th class="text-center">{{ lang('Actions') }}</th>
                     </tr>
                     </thead>
                 </table>
