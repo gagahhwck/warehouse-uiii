@@ -82,13 +82,12 @@
                                 className: 'text-center',
                                 render: function(data, type, row, meta) {
                                     const editUrl = "{{ route('warehouse.edit', ':id') }}".replace(':id', row.id);
-                                    const deleteUrl = "{{ route('warehouse.destroy', ':id') }}".replace(':id', row.id);
                                     return `
                                     <div class="dropdown">
                                         <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
                                         <div class="dropdown-menu">
                                             <a class="dropdown-item" href="` + editUrl + `"><i class="bx bx-edit-alt me-1"></i> Edit</a>
-                                            <a class="dropdown-item" href="` + deleteUrl + `"><i class="bx bx-trash me-1"></i> Delete</a>
+                                            <button class="dropdown-item warehouse-delete" data-id="` + row.id + `"><i class="bx bx-trash me-1"></i> Delete</button>
                                         </div>
                                     </div>
                                     `;
@@ -101,6 +100,87 @@
                         displayLength: 10,
                         lengthMenu: [10, 25, 50, 100],
                         responseive: true,
+                    });
+
+                    $(document).on('click', '.warehouse-delete', function(){
+                        showLoading();
+                        $.ajax({
+                            url: "{{ config('api.lms') }}" + "/warehouse/" + $(this).data('id'),
+                            type: "GET",
+                            dataType: "json",
+                            success: function (response){
+                                hideLoading();
+                                let warehouseData = response.data;
+                                console.log(warehouseData);
+                                if (warehouseData.invoice_detail.length > 0){
+                                    Swal.fire({
+                                        icon: 'warning',
+                                        title: '{{ lang("Cannot Delete") }}',
+                                        text: '{{ lang("This warehouse item cannot be deleted because it is associated with existing invoice details, rather Non Active Product Only. Do you want to proceed?") }}',
+                                        showCancelButton: true,
+                                        confirmButtonText: '{{ lang("OK") }}',
+                                        cancelButtonText: '{{ lang("Cancel") }}',
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            showLoading();
+                                            $.ajax({
+                                                url: "{{ config('api.lms') }}" + "/non-active-warehouse",
+                                                type: "POST",
+                                                dataType: "json",
+                                                data: {
+                                                    id: warehouseData.id,
+                                                    status: 0
+                                                },
+                                                success: function (response){
+                                                    hideLoading();
+                                                    Swal.fire({
+                                                        icon: 'success',
+                                                        title: '{{ lang("Updated!") }}',
+                                                        text: response.message,
+                                                    });
+                                                    loadWarehouseData();
+                                                }
+                                            });
+                                        }
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        title: '{{ lang("Are you sure?") }}',
+                                        html: '{{ lang("You won\'t be able to revert this!") }}',
+                                        icon: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonText: '{{ lang("Yes, delete it!") }}',
+                                        cancelButtonText: '{{ lang("Cancel") }}',
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            showLoading();
+                                            $.ajax({
+                                                url: "{{ config('api.lms') }}" + "/warehouse/" + warehouseData.id,
+                                                type: "DELETE",
+                                                dataType: "json",
+                                                success: function (response){
+                                                    hideLoading();
+                                                    Swal.fire({
+                                                        icon: 'success',
+                                                        title: '{{ lang("Deleted!") }}',
+                                                        text: response.message,
+                                                    });
+                                                    loadWarehouseData();
+                                                }
+                                            });
+                                        }
+                                    });
+                                }
+                                
+                            },
+                            error: function (response){
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: response.responseJSON.message,
+                                });
+                            }
+                        })
                     });
                 } else {
                     tableWarehouse.clear().rows.add(data).draw();
