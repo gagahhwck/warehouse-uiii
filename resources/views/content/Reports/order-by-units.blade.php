@@ -105,6 +105,13 @@
         } else {
           reportByUnits.clear().rows.add(data).draw();
         }
+        
+        // Enable export button jika ada data
+        if (data.length > 0) {
+          $('#exportExcel').prop('disabled', false);
+        } else {
+          $('#exportExcel').prop('disabled', true);
+        }
       },
       error: function(err){
         hideLoading();
@@ -115,7 +122,9 @@
 
   $(document).ready(function(){
     $('#applyFilter').prop('disabled', true);
+    $('#exportExcel').prop('disabled', true);
 
+    $('#filterYear').append(`<option value="">{{ lang("All Year") }}</option>`);
     const currentYear = new Date().getFullYear();
     for (let i = currentYear; i >= currentYear - 5; i--) {
       $('#filterYear').append(`<option value="${i}">${i}</option>`);
@@ -159,12 +168,7 @@
 
     $('#filterUnit, #filterQuartal, #filterYear, #filterCategoryProduct, #filterStartDate, #filterEndDate').on('change', function(){
       // Cek apakah SALAH SATU filter ada yang terisi
-      const hasValue = $('#filterUnit').val() || 
-                       $('#filterQuartal').val() || 
-                       $('#filterYear').val() || 
-                       $('#filterCategoryProduct').val() || 
-                       $('#filterStartDate').val() || 
-                       $('#filterEndDate').val();
+      const hasValue = $('#filterUnit').val() || $('#filterQuartal').val() || $('#filterYear').val() || $('#filterCategoryProduct').val() || $('#filterStartDate').val() || $('#filterEndDate').val();
       
       if (hasValue) {
         $('#applyFilter').prop('disabled', false);
@@ -181,6 +185,54 @@
       filter.start_date = $('#filterStartDate').val();
       filter.end_date = $('#filterEndDate').val();
       initReportByUnitsTable();
+    });
+    
+    $('#exportExcel').on('click', function(){
+      if (!reportByUnits || reportByUnits.data().count() === 0) {
+        toastr.warning('{{ lang("No data to export") }}');
+        return;
+      }
+
+      showLoading();
+      
+      // Ambil data dari DataTable
+      const tableData = reportByUnits.rows().data().toArray();
+      
+      // Ambil nama unit
+      const unitText = $('#filterUnit option:selected').text() || 'All Unit';
+      
+      // Kirim data via POST
+      $.ajax({
+        url: "{{ route('reports.export-order-by-units') }}",
+        type: "POST",
+        data: {
+          _token: "{{ csrf_token() }}",
+          data: tableData,
+          filters: filter,
+          unit_name: unitText
+        },
+        xhrFields: {
+          responseType: 'blob'
+        },
+        success: function(blob) {
+          hideLoading();
+          // Create download link
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Laporan_Produk_Per_Unit_Kerja_' + new Date().toISOString().slice(0,10) + '.xlsx';
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          a.remove();
+          toastr.success('{{ lang("Export successful") }}');
+        },
+        error: function(err) {
+          hideLoading();
+          toastr.error('{{ lang("Export failed") }}');
+          console.error(err);
+        }
+      });
     });
     
     $('#resetFilter').on('click', function(){
@@ -218,6 +270,9 @@
       if (reportByUnits) {
         reportByUnits.clear().draw();
       }
+      
+      // Disable export button
+      $('#exportExcel').prop('disabled', true);
     });
   });
 </script>
@@ -262,12 +317,17 @@
       </div>
     </div>
     <div class="row mb-3">
-      <div class="col-12">
+      <div class="col-6">
         <button type="button" class="btn btn-primary" id="applyFilter">
           <i class="bx bx-search me-1"></i>{{ lang('Apply Filter') }}
         </button>
         <button type="button" class="btn btn-outline-secondary" id="resetFilter">
           <i class="bx bx-reset me-1"></i>{{ lang('Reset') }}
+        </button>
+      </div>
+      <div class="col-6 text-end">
+        <button type="button" class="btn btn-success" id="exportExcel">
+          <i class="bx bx-download me-1"></i>{{ lang('Export Excel') }}
         </button>
       </div>
     </div>

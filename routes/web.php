@@ -59,6 +59,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',)->name('index', 'settings.banner');
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
+  Route::post('/reports/export-order-by-units', [ReportWarehouseController::class, 'exportOrderByUnits'])->name('reports.export-order-by-units');
   Route::get('/document-history', [DocumentHistoryController::class, 'index'])->name('document-history.index');
   Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
