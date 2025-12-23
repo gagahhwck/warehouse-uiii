@@ -44,6 +44,35 @@
     -moz-appearance: textfield;
   }
 
+  @font-face {
+        font-family: "Halyard Text";
+        src: url("/assets/vendor/fonts/halyard/HalyardText-It 2.otf") format("opentype");
+        font-style: italic, oblique;
+  }
+
+  @font-face {
+      font-family: "Halyard Text";
+      src: url("/assets/vendor/fonts/halyard/HalyardText-It 2.otf") format("opentype");
+      font-weight: bold;
+      font-style: italic, oblique;
+  }
+
+  @font-face {
+      font-family: "Halyard Text";
+      src: url("/assets/vendor/fonts/halyard/HalyardText-Bd 2.otf") format("opentype");
+      font-weight: bold;
+  }
+
+  @font-face {
+      font-family: "Halyard Text";
+      src: url("/assets/vendor/fonts/halyard/HalyardText-Reg 2.otf") format("opentype");
+  }
+
+  body {
+      font-family: "Halyard Text";
+      padding-right: 0 !important;
+  }
+
   .table-maritime {
     width: 100%;
     border-collapse: collapse;

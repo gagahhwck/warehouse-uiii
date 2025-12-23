@@ -3,22 +3,17 @@
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{ asset('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
+<link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
 @endsection
 
 @section('vendor-script')
 <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>
+<script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
 @endsection
 
 @section('page-script')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  function showLoading() {
-    $('#loadingOverlay').fadeIn(200);
-  };
-
-  function hideLoading() {
-    $('#loadingOverlay').fadeOut(200);
-  };
 
   showLoading();
 
@@ -128,6 +123,17 @@
     }
   });
 
+  function monthOptions() {
+    const monthNames = [
+      '{{ lang("January") }}', '{{ lang("February") }}', '{{ lang("March") }}', '{{ lang("April") }}', '{{ lang("May") }}', '{{ lang("June") }}',
+      '{{ lang("July") }}', '{{ lang("August") }}', '{{ lang("September") }}', '{{ lang("October") }}', '{{ lang("November") }}', '{{ lang("December") }}'
+    ];
+    return monthNames.map((name, index) => ({
+      id: index + 1,
+      text: name
+    }));
+  }
+
   $(document).ready(function() {
     $('#mode').change(function() {
       if ($(this).val() == 'auto') {
@@ -139,6 +145,46 @@
       }
     });
 
+    $.ajax({
+      url: "{{ config('api.ema') }}" + '/4c76e10c981326a6fa92231afd15d068/0/1',
+      type: "GET",
+      dataType: "json",
+      success: function(response){
+        hideLoading();
+        const orgverid = response.data[0].orgverid;
+        $('#filterUnit').select2(data_select2({
+          placeholder: '{{ lang("Select Unit") }}',
+          url: "{{ config('api.ema') }}" + '/64d4f7003b9cc79b015f2abad3be857d/' + orgverid + '/0/0/1',
+          callback: (response) => response.data.map(function(item) {
+            return {
+                id: item.worklocationid,
+                text: item.name,
+            }
+          })
+        }));
+      },
+      error: function(err){
+        hideLoading();
+        toastr.error(err.responseJSON.message || 'Failed to fetch unit data');
+      }
+    });
+
+    $('#filterMonth').select2({
+      placeholder: '{{ lang("Select Month") }}',
+      data: monthOptions()
+    }).val(now.getMonth() + 1).trigger('change');
+
+    // Update selected month text
+    $('#filterMonth').on('change', function() {
+      const selectedMonthId = $(this).val();
+      const selectedMonthText = $(this).find('option:selected').text();
+      $('#selectedMonth').text(selectedMonthText);
+    });
+
+    // Set initial month text
+    const initialMonthText = monthOptions()[now.getMonth()].text;
+    $('#selectedMonth').text(initialMonthText);
+
     ajax_submit('#warehouse-setting', (response) => location.reload());
   });
 
@@ -147,7 +193,21 @@
 @endsection
 
 @section('content')
-<h5>Penjualan Hari Ini</h5>
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <div>
+    <h5 class="mb-0">{{ lang('Transactions Today') }}</h5>
+  </div>
+  <div class="d-flex gap-2">
+    <div style="min-width: 250px;">
+      <label class="form-label">{{ lang('Unit') }}</label>
+      <select class="form-select" name="unit_id" id="filterUnit"></select>
+    </div>
+    <div>
+      <label class="form-label">{{ lang('Month') }}</label>
+      <select class="form-select" name="" id="filterMonth"></select>
+    </div>
+  </div>
+</div>
 <div class="row mb-4">
   <div class="col-lg-3 col-md-6 col-sm-6 mb-3">
     <div class="card">
@@ -159,7 +219,7 @@
             </div>
             <div class="card-info">
               <h5 class="card-title mb-0 me-2" id="totalTranscationToday"></h5>
-              <small class="text-muted">Total Transaksi</small>
+              <small class="text-muted">{{ lang("Total Transactions") }}</small>
             </div>
           </div>
         </div>
@@ -176,7 +236,7 @@
             </div>
             <div class="card-info">
               <h5 class="card-title mb-0 me-2" id="totalSalesToday"></h5>
-              <small class="text-muted">Total Penjualan</small>
+              <small class="text-muted">{{ lang("Total Sales") }}</small>
             </div>
           </div>
         </div>
@@ -193,7 +253,7 @@
             </div>
             <div class="card-info">
               <h5 class="card-title mb-0 me-2" id="totalExpensesToday"></h5>
-              <small class="text-muted">Total Pengeluaran</small>
+              <small class="text-muted">{{ lang("Total Expenses") }}</small>
             </div>
           </div>
         </div>
@@ -210,7 +270,7 @@
             </div>
             <div class="card-info">
               <h5 class="card-title mb-0 me-2" id="totalNetIncomeToday"></h5>
-              <small class="text-muted">Pendapatan Bersih</small>
+              <small class="text-muted">{{ lang("Net Income") }}</small>
             </div>
           </div>
         </div>
@@ -219,65 +279,43 @@
   </div>
 </div>
 
-<h5>Penjualan 7 Hari Terakhir</h5>
-<div class="card mb-3">
-  <div class="card-body">
-    <canvas id="analyticsBarChart" height="100"></canvas>
-  </div>
-</div>
-<div class="accordion accordion-header-primary" id="accordionStyle1">
-  <div class="accordion-item card">
-    <h2 class="accordion-header">
-      <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#accordionStyle1-1" aria-expanded="false">
-        Warehouse Status
-      </button>
-    </h2>
-
-    <div id="accordionStyle1-1" class="accordion-collapse collapse" data-bs-parent="#accordionStyle1">
-      <div class="accordion-body">
-        <form id="warehouse-setting" action="{{ api_url('lms','/warehouse-setting') }}" method="POST">
-          @csrf
-          <div class="row mb-3">
-            <label class="col-sm-2 col-form-label">Mode</label>
-            <div class="col-sm-10">
-              <select name="mode" id="mode" class="form-select">
-                <option value="auto" {{ $status->mode == 'auto' ? 'selected' : '' }}>Auto</option>
-                <option value="manual" {{ $status->mode == 'manual' ? 'selected' : '' }}>Manual</option>
-              </select>
-            </div>
-          </div>
-          <div class="row mb-3 {{ $status->mode == 'auto' ? '' : 'd-none' }}" id="operational-time">
-            <label class="col-sm-2 col-form-label">Jam Operasional</label>
-            <div class="col-sm-10">
-              <div class="input-group">
-                <input type="time" name="open_time" class="form-control" value="{{ $status->open_time }}" />
-                <input type="time" name="close_time" class="form-control" value="{{ $status->close_time }}" />
-              </div>
-            </div>
-          </div>
-          <div class="row mb-3 {{ $status->mode == 'auto' ? 'd-none' : '' }}" id="store-status">
-            <label class="col-sm-2 col-form-label">Status</label>
-            <div class="col-sm-10">
-              <select name="manual_status" class="form-select">
-                <option value="open" {{ $status->mode == 'open' ? 'selected' : '' }}>Buka</option>
-                <option value="close" {{ $status->mode == 'close' ? 'selected' : '' }}>Tutup</option>
-              </select>
-            </div>
-          </div>
-          <div class="row mb-3">
-            <label class="col-sm-2 col-form-label">In Charge</label>
-            <div class="col-sm-10">
-              <input type="text" readonly class="form-control-plaintext" value="{{ $status->person_in_charge?->mapping_employee_user?->employee?->fullname ?? '' }}" />
-            </div>
-          </div>
-          <div class="row justify-content-end">
-            <div class="col-sm-10">
-              <button type="submit" class="btn btn-primary">Update</button>
-            </div>
-          </div>
-        </form>
+<div class="row">
+  <div class="col-8">
+    <h5>{{ lang("Sales Last 7 Days") }}</h5>
+    <div class="card mb-3">
+      <div class="card-body">
+        <canvas id="analyticsBarChart" height="100"></canvas>
       </div>
     </div>
+  </div>
+  <div class="col-4">
+    <h5>{{ lang("Top 5 Items out this") }} <span id="selectedMonth"></span></h5>
+    <div class="card mb-3">
+      <div class="card-body">
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h5>{{ lang('Top 5 Employees Who Frequently Checkout') }}</h5>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered">
+      <thead class="table-maritime">
+        <tr>
+          <th>{{ lang("Invoice") }}</th>
+          <th>{{ lang("Employee Name") }}</th>
+          <th>{{ lang("Checkout Count") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Top 5 items will be populated here -->
+      </tbody>
+
+    </table>
   </div>
 </div>
 

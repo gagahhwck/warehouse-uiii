@@ -255,7 +255,7 @@
         url: "{{ route('reports.export-warehouse-report') }}",
         type: "POST",
         data: {
-          data: warehouseReportData, // 🔥 DATA ASLI
+          _token: "{{ csrf_token() }}",
           filters: filter,
         },
         xhrFields: {

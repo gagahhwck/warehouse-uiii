@@ -72,32 +72,51 @@ class ReportWarehouseController extends Controller
 
   public function exportWarehouseReport(Request $request)
   {
-      try {
-          $data    = $request->input('data', []);
-          $filters = $request->input('filters', []);
+    try {
+      $filters = $request->input('filters', []);
+      $category = $filters['category_product'] ?? null;
+      $startDate = $filters['start_date'] ?? '-';
+      $endDate   = $filters['end_date'] ?? '-';
 
-          if (!is_array($data) || count($data) === 0) {
-              return response()->json([
-                  'success' => false,
-                  'message' => 'No data to export'
-              ], 400);
-          }
+      $response = json_decode(
+          http_request(
+              'get',
+              config('api.lms') . '/warehouse-batches/report-by-category',
+              array_merge([
+                  'start_date' => $startDate,
+                  'end_date'   => $endDate,
+                  'category'   => $category,
+                  'order'      => 'category_name',
+                  'sort'       => 'desc',
+              ])
+          ),
+          true
+      )['data'] ?? [];
 
-          $startDate = $filters['start_date'] ?? '-';
-          $endDate   = $filters['end_date'] ?? '-';
-
-          $filename = "Laporan Persediaan Gudang {$startDate} s/d {$endDate}.xlsx";
-
-          return Excel::download(
-              new WarehouseReportExport($data, $filters),
-              $filename
-          );
-      } catch (\Throwable $e) {
+      $data = $response;
+      if (empty($data)) {
           return response()->json([
               'success' => false,
-              'message' => 'Export failed: ' . $e->getMessage()
-          ], 500);
+              'message' => 'No data to export'
+          ], 400);
       }
+
+      $filename = sprintf(
+          'Laporan_Persediaan_Gudang_%s_%s.xlsx',
+          str_replace(['/', '\\'], '-', $startDate),
+          str_replace(['/', '\\'], '-', $endDate)
+      );
+
+      return Excel::download(
+          new WarehouseReportExport($data, $filters),
+          $filename
+      );
+    } catch (\Throwable $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Export failed: ' . $e->getMessage()
+        ], 500);
+    }
   }
 
 }
