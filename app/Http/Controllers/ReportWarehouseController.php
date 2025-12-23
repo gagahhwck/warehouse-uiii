@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Exports\ExportOrderByUnits;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\WarehouseReportExport;
 
 class ReportWarehouseController extends Controller
 {
@@ -25,8 +26,8 @@ class ReportWarehouseController extends Controller
         return view('content.reports.stock-report');
         break;
       
-      case 'warehouse-report':
-        return view('content.reports.warehouse-report');
+      case 'warehouse-reports':
+        return view('content.Reports.warehouse-reports');
         break;
       
       default:
@@ -68,4 +69,35 @@ class ReportWarehouseController extends Controller
       ], 500);
     }
   }
+
+  public function exportWarehouseReport(Request $request)
+  {
+      try {
+          $data    = $request->input('data', []);
+          $filters = $request->input('filters', []);
+
+          if (!is_array($data) || count($data) === 0) {
+              return response()->json([
+                  'success' => false,
+                  'message' => 'No data to export'
+              ], 400);
+          }
+
+          $startDate = $filters['start_date'] ?? '-';
+          $endDate   = $filters['end_date'] ?? '-';
+
+          $filename = "Laporan Persediaan Gudang {$startDate} s/d {$endDate}.xlsx";
+
+          return Excel::download(
+              new WarehouseReportExport($data, $filters),
+              $filename
+          );
+      } catch (\Throwable $e) {
+          return response()->json([
+              'success' => false,
+              'message' => 'Export failed: ' . $e->getMessage()
+          ], 500);
+      }
+  }
+
 }
