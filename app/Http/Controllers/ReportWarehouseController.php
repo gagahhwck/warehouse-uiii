@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Exports\ExportOrderByUnits;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\WarehouseReportExport;
+use App\Exports\ExportOrderByPositions;
 
 class ReportWarehouseController extends Controller
 {
@@ -18,21 +19,17 @@ class ReportWarehouseController extends Controller
         return view('content.reports.order-by-units');
         break;
       
-      case 'order-report-by-category':
-        return view('content.reports.order-by-category');
+      case 'report-by-position-units':
+        return view('content.reports.order-by-position-units');
         break;
       
-      case 'stock-report':
-        return view('content.reports.stock-report');
-        break;
-      
-      case 'warehouse-reports':
-        return view('content.Reports.warehouse-reports');
+      case 'warehouse-stock-reports':
+        return view('content.reports.stock-reports');
         break;
       
       default:
         // Redirect ke halaman default atau 404
-        return view('content.reports.index');
+        return view('content.dashboard.index')->with('error', 'Report type not found.');
         // atau bisa pakai abort(404);
         break;
     }
@@ -62,6 +59,38 @@ class ReportWarehouseController extends Controller
 
       // Export
       return Excel::download(new ExportOrderByUnits($data, $filters, $unitName, $filterByText), $filename);
+    } catch (\Exception $e) {
+      return response()->json([
+        'success' => false,
+        'message' => 'Export failed: ' . $e->getMessage()
+      ], 500);
+    }
+  }
+
+  public function exportOrderByPositions(Request $request)
+  {
+    try {
+      // Ambil data dari request (data yang dikirim dari DataTable)
+      $data = $request->input('data', []);
+      $filters = $request->input('filters', []);
+      $positionName = $request->input('position_name', 'All Positions');
+
+      // Validasi data
+      if (empty($data)) {
+        return response()->json([
+          'success' => false,
+          'message' => 'No data to export'
+        ], 400);
+      }
+
+      // Ambil nama user dari session
+      $filterByText = 'Admin Gudang';
+
+      // Generate filename
+      $filename = 'Laporan Gudang Berdasarkan Posisi ' . date('Y-m-d_His') . '.xlsx';
+
+      // Export
+      return Excel::download(new ExportOrderByPositions($data, $filters, $positionName, $filterByText), $filename);
     } catch (\Exception $e) {
       return response()->json([
         'success' => false,

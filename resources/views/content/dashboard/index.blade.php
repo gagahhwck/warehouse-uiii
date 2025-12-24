@@ -297,34 +297,4 @@
     </div>
   </div>
 </div>
-
-<div class="card">
-  <div class="card-header">
-    <h5>{{ lang('Top 5 Employees Who Frequently Checkout') }}</h5>
-  </div>
-  <div class="card-body">
-    <table class="table table-bordered">
-      <thead class="table-maritime">
-        <tr>
-          <th>{{ lang("Invoice") }}</th>
-          <th>{{ lang("Employee Name") }}</th>
-          <th>{{ lang("Checkout Count") }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Top 5 items will be populated here -->
-      </tbody>
-
-    </table>
-  </div>
-</div>
-
-<!-- Loading Overlay -->
-  <div id="loadingOverlay"
-      style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
-              background:rgba(255,255,255,0.8); z-index:9999; text-align:center;">
-    <div style="position:relative; top:40%;">
-      <img src="{{ asset('logo/Loading-UIII.gif') }}" alt="Loading UIII" width="200">
-    </div>
-  </div>
 @endsection

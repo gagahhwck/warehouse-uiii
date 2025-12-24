@@ -542,10 +542,7 @@
           </div>
         </div>
       </div>
-      <div class="mt-4 d-flex justify-content-lg-between">
-        <div>
-          <a class="btn btn-secondary {{ $warehouse->no_inventory == null ? 'disabled' : '' }}" href="{{ route('warehouse.show', $warehouse->id) }}">{{ lang('Item Card') }}</a>
-        </div>
+      <div class="mt-4 d-flex text-end">
         <div>
           <button class="btn btn-warning" type="submit">{{ lang('Update') }}</button>
           <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">{{ lang('Back') }}</a>
@@ -557,10 +554,13 @@
         <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-gallery" aria-controls="warehouse-gallery" aria-selected="true">{{ lang('Gallery') }}</button>
       </li>
       <li class="nav-item">
-        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">{{ lang('Stock Opname') }}</button>
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#stock-opname" aria-controls="stock-opname" aria-selected="false">{{ lang('Stock Opname') }}</button>
       </li>
       <li class="nav-item">
         <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-used" aria-controls="warehouse-used" aria-selected="false">{{ lang('Product Used') }}</button>
+      </li>
+      <li class="nav-item">
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">{{ lang('Warehouse Stock Report') }}</button>
       </li>
     </ul>
     <div class="tab-content">
@@ -588,7 +588,7 @@
           </div>
           @endif
       </div>
-      <div class="tab-pane fade" id="warehouse-stock" role="tabpanel">
+      <div class="tab-pane fade" id="stock-opname" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
           <h5>{{ lang('Stock Opname') }}</h5>
           <button class="btn btn-maritime" id="add-stock"><i class="fas fa-plus"></i></button>

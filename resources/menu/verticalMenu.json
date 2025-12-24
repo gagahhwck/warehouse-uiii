@@ -31,21 +31,15 @@
           "url" : "/reports?type=order-report-by-units"
         },
         {
+          "name" : "Order report by Position Units",
+          "slug" : "reports.report-by-position-units",
+          "url" : "/reports?type=report-by-position-units"
+        },
+        {
           "name" : "Warehouse Reports",
           "slug" : "reports.warehouse-reports",
           "url" : "/reports?type=warehouse-reports"
-        },
-        {
-          "name" : "Warehouse Stock Reports",
-          "slug" : "reports.warehouse-stock-reports",
-          "url" : "/reports?type=warehouse-stock-reports"
-        },
-        {
-          "name" : "General Report by Units",
-          "slug" : "reports.general-report-by-units",
-          "url" : "/reports?type=general-report-by-units"
         }
-
       ]
     },
     {
