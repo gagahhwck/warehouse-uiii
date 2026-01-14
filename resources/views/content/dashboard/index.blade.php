@@ -4,16 +4,21 @@
 @section('vendor-style')
 <link rel="stylesheet" href="{{ asset('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
 <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 @endsection
 
 @section('vendor-script')
 <script src="{{ asset('assets/vendor/libs/apex-charts/apexcharts.js') }}"></script>
 <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 @endsection
 
 @section('page-script')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  let analyticsChart = null;
+
   const months = [
     { id: 1, text: 'January' },
     { id: 2, text: 'February' },
@@ -29,6 +34,13 @@
     { id: 12, text: 'December' }
   ];
 
+  const currentYear = new Date().getFullYear();
+  const years = [];
+
+  for (let i = currentYear - 5; i <= currentYear + 5; i++) {
+    years.push({ id: i, text: i.toString() });
+  }
+
   function loadDashboardData(unit, month, year) {
     showLoading();
     $.ajax({
@@ -39,10 +51,10 @@
         const summary = response.data.summary;
         const sales_last_7_days = response.data.penjualan_7_hari_terakhir;
         const top_5_items = response.data.top_5_barang;
-        $('#totalTranscationToday').text(summary.total_transactions_today || 0);
-        $('#totalSalesToday').text(formatRupiah(summary.total_sales_today || 0));
-        $('#totalExpensesToday').text(formatRupiah(summary.total_expenses_today || 0));
-        $('#totalNetIncomeToday').text(formatRupiah(summary.net_income_today || 0));
+        $('#totalTranscationToday').text(summary.total_transaksi || 0);
+        $('#totalSalesToday').text(formatRupiah(summary.total_penjualan || 0));
+        $('#totalExpensesToday').text(formatRupiah(summary.total_pengeluaran || 0));
+        $('#totalNetIncomeToday').text(formatRupiah(summary.total_pendapatan_bersih || 0));
         $('#selectedMonth').text(months.find(m => m.id == month).text);
 
         // Generate last 7 days labels
@@ -53,15 +65,24 @@
           last7Days.push(d.toISOString().split('T')[0]);
         }
         
-        const labelTanggal = last7Days.map(d => {
-          const date = new Date(d);
-          return date.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' });
+        // Map API data to match last 7 days
+        const labelTanggal = [];
+        const penjualan7Hari = [];
+        
+        last7Days.forEach(date => {
+          const found = sales_last_7_days.find(d => d.tanggal === date);
+          const dateObj = new Date(date);
+          labelTanggal.push(dateObj.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' }));
+          penjualan7Hari.push(found ? parseInt(found.total_penjualan) : 0);
         });
 
-        const penjualan7Hari = sales_last_7_days.map(d => d.total_sales || 0);
+        // Destroy existing chart before creating new one
+        if (analyticsChart) {
+          analyticsChart.destroy();
+        }
 
-        // Render Bar Chart for Sales Last 7 Days
-        new Chart(document.getElementById('analyticsBarChart'), {
+        // Render Line Chart for Sales Last 7 Days
+        analyticsChart = new Chart(document.getElementById('analyticsBarChart'), {
           type: 'line',
           data: {
             labels: labelTanggal,
@@ -87,7 +108,15 @@
             },
             scales: {
               x: { title: { display: true, text: 'Tanggal' }},
-              y: { title: { display: true, text: 'Jumlah' }, beginAtZero: true }
+              y: { 
+                title: { display: true, text: 'Jumlah (Rp)' }, 
+                beginAtZero: true,
+                ticks: {
+                  callback: function(value) {
+                    return 'Rp ' + value.toLocaleString('id-ID');
+                  }
+                }
+              }
             }
           }
         });
@@ -111,7 +140,7 @@
           });
         } else {
           top5List.append(`
-            <li class="list-group-item">
+            <li class="list-group-item text-center">
               {{ lang("No data available") }}
             </li>
           `);
@@ -155,7 +184,12 @@
       width: '100%'
     }).val(new Date().getMonth() + 1).trigger('change');
 
-    $('#filterUnit, #filterMonth').on('change', function() {
+    $('#filterYear').select2({
+      data: years,
+      width: '100%'
+    }).val(new Date().getFullYear()).trigger('change');
+
+    $('#filterUnit, #filterMonth, #filterYear').on('change', function() {
       const unit = $('#filterUnit').val();
       const month = $('#filterMonth').val();
       const year = $('#filterYear').val();
@@ -177,11 +211,11 @@
     </div>
     <div>
       <label class="form-label">{{ lang('Month') }}</label>
-      <select class="form-select" name="" id="filterMonth"></select>
+      <select class="form-select" id="filterMonth"></select>
     </div>
     <div>
       <label class="form-label">{{ lang('Year') }}</label>
-      <input type="text" class="form-control" id="filterYear" value="{{ date('Y') }}" readonly>
+      <select class="form-select" id="filterYear"></select>
     </div>
   </div>
 </div>
@@ -269,43 +303,8 @@
     <h5>{{ lang("Top 5 Items out this") }} <span id="selectedMonth"></span></h5>
     <div class="card mb-3">
       <div class="card-body">
-        <ol class="list-group list-group-numbered" id="top5ItemsList">
-          {{-- <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-              <div class="fw-bold">Subheading</div>
-              Cras justo odio
-            </div>
-            <span class="badge bg-primary rounded-pill">14</span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-              <div class="fw-bold">Subheading</div>
-              Cras justo odio
-            </div>
-            <span class="badge bg-primary rounded-pill">14</span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-              <div class="fw-bold">Subheading</div>
-              Cras justo odio
-            </div>
-            <span class="badge bg-primary rounded-pill">14</span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-              <div class="fw-bold">Subheading</div>
-              Cras justo odio
-            </div>
-            <span class="badge bg-primary rounded-pill">14</span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-              <div class="fw-bold">Subheading</div>
-              Cras justo odio
-            </div>
-            <span class="badge bg-primary rounded-pill">14</span>
-          </li> --}}
-        </ol>
+        <ul class="list-group" id="top5ItemsList">
+        </ul>
       </div>
     </div>
   </div>
