@@ -14,136 +14,117 @@
 @section('page-script')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  const months = [
+    { id: 1, text: 'January' },
+    { id: 2, text: 'February' },
+    { id: 3, text: 'March' },
+    { id: 4, text: 'April' },
+    { id: 5, text: 'May' },
+    { id: 6, text: 'June' },
+    { id: 7, text: 'July' },
+    { id: 8, text: 'August' },
+    { id: 9, text: 'September' },
+    { id: 10, text: 'October' },
+    { id: 11, text: 'November' },
+    { id: 12, text: 'December' }
+  ];
 
-  showLoading();
+  function loadDashboardData(unit, month, year) {
+    showLoading();
+    $.ajax({
+      url: "{{ config('api.lms') }}/dashboard-logistic" + (unit ? `?unit=${unit}&month=${month}&year=${year}` : `?month=${month}&year=${year}`),
+      type: "GET",
+      success: function(response) {
+        hideLoading();
+        const summary = response.data.summary;
+        const sales_last_7_days = response.data.penjualan_7_hari_terakhir;
+        const top_5_items = response.data.top_5_barang;
+        $('#totalTranscationToday').text(summary.total_transactions_today || 0);
+        $('#totalSalesToday').text(formatRupiah(summary.total_sales_today || 0));
+        $('#totalExpensesToday').text(formatRupiah(summary.total_expenses_today || 0));
+        $('#totalNetIncomeToday').text(formatRupiah(summary.net_income_today || 0));
+        $('#selectedMonth').text(months.find(m => m.id == month).text);
 
-  const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
-  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0];
-  $.ajax({
-    url: "{{ config('api.lms') }}" + '/order?include=detail.warehouse&start_date=' + startOfMonth + '&end_date=' + endOfMonth,
-    method: 'GET',
-    success: function(res) {
-      const orders = res.data || [];
-      console.log(orders);
-
-      const today = new Date().toISOString().split('T')[0];
-
-      const todayTransactions = orders.filter(o => {
-        const orderDate = new Date(o.created_at).toISOString().split('T')[0];
-        return orderDate === today;
-      }).length;
-
-      const todaySales = orders.filter(o => {
-        const orderDate = new Date(o.created_at).toISOString().split('T')[0];
-        return o.status == '2' && orderDate === today;
-      }).length;
-
-      const todayExpenses = orders
-        .filter(o => {
-          const orderDate = new Date(o.created_at).toISOString().split('T')[0];
-          return orderDate === today;
-        })
-        .reduce((sum, o) => {
-          const orderTotal = o.detail?.reduce((subtotal, d) => {
-            const harga = parseFloat((d.warehouse?.averange_price || "0").replace(/,/g, ""));
-            const qty = parseFloat(d.quantity || 0);
-            return subtotal + (harga * qty);
-          }, 0);
-          return sum + orderTotal;
-        }, 0);
-
-
-
-      // Update dashboard
-      $('#totalTranscationToday').text(todayTransactions);
-      $('#totalSalesToday').text(todaySales);
-      $('#totalExpensesToday').text('Rp ' + todayExpenses.toLocaleString('id-ID'));
-      $('#totalNetIncomeToday').text('Rp ' + (todayExpenses - todaySales).toLocaleString('id-ID'));
-
-      // Data 7 hari terakhir
-      function getLast7Days() {
-        const days = [];
+        // Generate last 7 days labels
+        const last7Days = [];
         for (let i = 6; i >= 0; i--) {
           const d = new Date();
           d.setDate(d.getDate() - i);
-          days.push(d.toISOString().split('T')[0]);
+          last7Days.push(d.toISOString().split('T')[0]);
         }
-        return days;
-      }
+        
+        const labelTanggal = last7Days.map(d => {
+          const date = new Date(d);
+          return date.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' });
+        });
 
-      const last7Days = getLast7Days();
-      const penjualan7Hari = last7Days.map(date =>
-        orders.filter(o => o.status == "2" && o.created_at.startsWith(date)).length
-      );
+        const penjualan7Hari = sales_last_7_days.map(d => d.total_sales || 0);
 
-      const labelTanggal = last7Days.map(d => {
-        const date = new Date(d);
-        return date.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' });
-      });
-
-      // Chart
-      new Chart(document.getElementById('analyticsBarChart'), {
-        type: 'line',
-        data: {
-          labels: labelTanggal,
-          datasets: [{
-            label: 'Jumlah Penjualan',
-            data: penjualan7Hari,
-            borderColor: '#007bff',
-            backgroundColor: 'rgba(0,123,255,0.1)',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 4,
-            pointHoverRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: { display: false },
-            title: {
-              display: true,
-              text: 'Tren Penjualan 7 Hari Terakhir'
-            }
+        // Render Bar Chart for Sales Last 7 Days
+        new Chart(document.getElementById('analyticsBarChart'), {
+          type: 'line',
+          data: {
+            labels: labelTanggal,
+            datasets: [{
+              label: 'Jumlah Penjualan',
+              data: penjualan7Hari,
+              borderColor: '#007bff',
+              backgroundColor: 'rgba(0,123,255,0.1)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+              pointHoverRadius: 6
+            }]
           },
-          scales: {
-            x: { title: { display: true, text: 'Tanggal' }},
-            y: { title: { display: true, text: 'Jumlah' }, beginAtZero: true }
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Tren Penjualan 7 Hari Terakhir'
+              }
+            },
+            scales: {
+              x: { title: { display: true, text: 'Tanggal' }},
+              y: { title: { display: true, text: 'Jumlah' }, beginAtZero: true }
+            }
           }
-        }
-      });
-    },
-    error: function(xhr, status, error) {
-      console.error('Error fetching orders:', error);
-      toastr.error('Gagal memuat data dashboard.');
-    },
-    complete: function() {
-      hideLoading();
-    }
-  });
+        });
 
-  function monthOptions() {
-    const monthNames = [
-      '{{ lang("January") }}', '{{ lang("February") }}', '{{ lang("March") }}', '{{ lang("April") }}', '{{ lang("May") }}', '{{ lang("June") }}',
-      '{{ lang("July") }}', '{{ lang("August") }}', '{{ lang("September") }}', '{{ lang("October") }}', '{{ lang("November") }}', '{{ lang("December") }}'
-    ];
-    return monthNames.map((name, index) => ({
-      id: index + 1,
-      text: name
-    }));
+        // Render Top 5 Items
+        const top5List = $('#top5ItemsList');
+        top5List.empty();
+        
+        if (top_5_items && top_5_items.length > 0) {
+          top_5_items.forEach(item => {
+            const listItem = `
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                  <div class="fw-bold">${item.product_name}</div>
+                  ${item.product_code || ''}
+                </div>
+                <span class="badge bg-primary rounded-pill">${item.jumlah_checkout || 0}</span>
+              </li>
+            `;
+            top5List.append(listItem);
+          });
+        } else {
+          top5List.append(`
+            <li class="list-group-item">
+              {{ lang("No data available") }}
+            </li>
+          `);
+        }
+      }, error: function(err) {
+        hideLoading();
+        toastr.error(err.responseJSON.message || 'Failed to fetch dashboard data');
+      }
+    })
   }
 
   $(document).ready(function() {
-    $('#mode').change(function() {
-      if ($(this).val() == 'auto') {
-        $('#operational-time').removeClass('d-none');
-        $('#store-status').addClass('d-none');
-      } else {
-        $('#operational-time').addClass('d-none');
-        $('#store-status').removeClass('d-none');
-      }
-    });
+    loadDashboardData($('#filterUnit').val(), $('#filterMonth').val() || new Date().getMonth() + 1, $('#filterYear').val() || new Date().getFullYear());
 
     $.ajax({
       url: "{{ config('api.ema') }}" + '/4c76e10c981326a6fa92231afd15d068/0/1',
@@ -170,25 +151,17 @@
     });
 
     $('#filterMonth').select2({
-      placeholder: '{{ lang("Select Month") }}',
-      data: monthOptions()
-    }).val(now.getMonth() + 1).trigger('change');
+      data: months,
+      width: '100%'
+    }).val(new Date().getMonth() + 1).trigger('change');
 
-    // Update selected month text
-    $('#filterMonth').on('change', function() {
-      const selectedMonthId = $(this).val();
-      const selectedMonthText = $(this).find('option:selected').text();
-      $('#selectedMonth').text(selectedMonthText);
+    $('#filterUnit, #filterMonth').on('change', function() {
+      const unit = $('#filterUnit').val();
+      const month = $('#filterMonth').val();
+      const year = $('#filterYear').val();
+      loadDashboardData(unit, month, year);
     });
-
-    // Set initial month text
-    const initialMonthText = monthOptions()[now.getMonth()].text;
-    $('#selectedMonth').text(initialMonthText);
-
-    ajax_submit('#warehouse-setting', (response) => location.reload());
   });
-
-
 </script>
 @endsection
 
@@ -205,6 +178,10 @@
     <div>
       <label class="form-label">{{ lang('Month') }}</label>
       <select class="form-select" name="" id="filterMonth"></select>
+    </div>
+    <div>
+      <label class="form-label">{{ lang('Year') }}</label>
+      <input type="text" class="form-control" id="filterYear" value="{{ date('Y') }}" readonly>
     </div>
   </div>
 </div>
@@ -292,7 +269,43 @@
     <h5>{{ lang("Top 5 Items out this") }} <span id="selectedMonth"></span></h5>
     <div class="card mb-3">
       <div class="card-body">
-        
+        <ol class="list-group list-group-numbered" id="top5ItemsList">
+          {{-- <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Cras justo odio
+            </div>
+            <span class="badge bg-primary rounded-pill">14</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Cras justo odio
+            </div>
+            <span class="badge bg-primary rounded-pill">14</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Cras justo odio
+            </div>
+            <span class="badge bg-primary rounded-pill">14</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Cras justo odio
+            </div>
+            <span class="badge bg-primary rounded-pill">14</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Cras justo odio
+            </div>
+            <span class="badge bg-primary rounded-pill">14</span>
+          </li> --}}
+        </ol>
       </div>
     </div>
   </div>
