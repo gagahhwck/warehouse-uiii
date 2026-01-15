@@ -12,7 +12,7 @@ class ReportWarehouseController extends Controller
 {
   public function index(Request $request)
   {
-    $type = $request->query('type');
+    $type = Request('type');
     
     switch ($type) {
       case 'order-report-by-units':
@@ -23,14 +23,12 @@ class ReportWarehouseController extends Controller
         return view('content.reports.order-by-position-units');
         break;
       
-      case 'warehouse-stock-reports':
+      case 'warehouse-reports':
         return view('content.reports.stock-reports');
         break;
       
       default:
-        // Redirect ke halaman default atau 404
         return view('content.dashboard.index')->with('error', 'Report type not found.');
-        // atau bisa pakai abort(404);
         break;
     }
   }
