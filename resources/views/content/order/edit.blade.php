@@ -311,18 +311,6 @@
           <a href="{{ $data->pdf }}" class="btn btn-danger {{ $data->pdf ? '' : 'disabled' }}" data-fancybox><i class="fa-solid fa-file-pdf"></i></a>
           <a class="btn btn-secondary" href="{{ route('order.index') }}">{{ lang("Back") }}</a>
         </div>
-        {{-- <form class="source-item py-sm-3" action="{{ api_url('lms','/order/'. $data->id .'/update') }}" method="POST" id="logistic">
-          <div class="row">
-            <div class="d-flex justify-content-between col-12">
-              <div>
-                <button type="submit" class="btn btn-warning {{ $data->status == 0 ? '' : 'disabled' }}">{{ lang("Submit") }}</button>
-                <button type="button" class="btn btn-danger order-decline {{ in_array($data->status, [2, 3]) ? 'disabled' : '' }}" data-inv="{{ $data->invoice_number }}">{{ lang("Decline") }}</button>
-              </div>
-              <div>
-              </div>
-            </div>
-          </div>
-        </form> --}}
       </div>
     </div>
   </div>
