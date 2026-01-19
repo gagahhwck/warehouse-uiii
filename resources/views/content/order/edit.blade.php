@@ -85,7 +85,7 @@
               }).then((result) => {
                 if (result.isConfirmed) {
                   $.ajax({
-                    url: url,
+                    url: updateUrl,
                     type: 'POST',
                     data: {
                       reason: result.value.reason,
@@ -122,55 +122,95 @@
     });
 
     $('#orderUpdate').change(function(){
-      let status = $(this).val();
-      let currentStatus = $(this).data('current_status');
+      let status = parseInt($(this).val());
+      let currentStatus = parseInt($(this).data('current_status'));
       let id = $(this).data('id');
       let inCharge = $(this).data('incharge');
       let quantities = $(this).data('quantity');
+      
       if (status == currentStatus) {
         toastr.info('{{ lang("Status unchanged") }}');
+        $(this).val(currentStatus);
         return;
-      } else {
-        Swal.fire({
-          title: '{{ lang("Update Order Status") }}',
-          icon: 'warning',
-          html: `
-            <div class="mb-3">
-                <label for="reason">{{ lang("Description") }} <span class="text-danger">*</span></label>
-                <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
-            </div>
-          `,
-          showCancelButton: true,
-          confirmButtonText: '{{ lang("Yes, update it!") }}',
-          cancelButtonText: '{{ lang("Cancel") }}',
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-        }).then((result) => {
-          if (result.isConfirmed) {
-            showLoading();
-            $.ajax({
-              url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
-              type: 'POST',
-              data: {
-                status: status,
-                in_charge: inCharge,
-                reason: $('#swal-description').val(),
-                qty: quantities
-              },
-              success: function (response) {
-                hideLoading();
-                toastr.success(response.message);
-                location.reload();
-              },
-              error: function (response) {
-                hideLoading();
-                $('#orderUpdate').val(currentStatus);
-                toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
-              }
-            })
-          }
-        });
       }
+      
+      // Validasi perubahan status berdasarkan aturan
+      let isValidTransition = false;
+      let errorMessage = '';
+      
+      // Status 0 (Waiting Admin): hanya bisa ke 1 atau 3
+      if (currentStatus === 0) {
+        if (status === 1 || status === 3) {
+          isValidTransition = true;
+        } else if (status === 2) {
+          errorMessage = '{{ lang("Cannot change status from Waiting Admin to Finish. Please approve first.") }}';
+        }
+      }
+      // Status 1 (Approved): hanya bisa ke 2 atau 3
+      else if (currentStatus === 1) {
+        if (status === 2 || status === 3) {
+          isValidTransition = true;
+        } else if (status === 0) {
+          errorMessage = '{{ lang("Cannot change status back to Waiting Admin.") }}';
+        }
+      }
+      // Status 2 (Finish): tidak bisa diubah
+      else if (currentStatus === 2) {
+        errorMessage = '{{ lang("Cannot change status from Finish.") }}';
+      }
+      // Status 3 (Decline): tidak bisa diubah
+      else if (currentStatus === 3) {
+        errorMessage = '{{ lang("Cannot change status from Decline.") }}';
+      }
+      
+      if (!isValidTransition) {
+        $(this).val(currentStatus);
+        toastr.error(errorMessage || '{{ lang("Invalid status transition.") }}');
+        return;
+      }
+      
+      Swal.fire({
+        title: '{{ lang("Update Order Status") }}',
+        icon: 'warning',
+        html: `
+          <div class="mb-3">
+              <label for="reason">{{ lang("Description") }} <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '{{ lang("Yes, update it!") }}',
+        cancelButtonText: '{{ lang("Cancel") }}',
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          showLoading();
+          $.ajax({
+            url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
+            type: 'POST',
+            data: {
+              status: status,
+              in_charge: inCharge,
+              reason: $('#swal-description').val(),
+              qty: quantities
+            },
+            success: function (response) {
+              hideLoading();
+              toastr.success(response.message);
+              location.reload();
+            },
+            error: function (response) {
+              hideLoading();
+              $('#orderUpdate').val(currentStatus);
+              toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
+            }
+          })
+        } else {
+          // Reset select value jika user cancel
+          $('#orderUpdate').val(currentStatus);
+        }
+      });
     });
   });
 </script>
@@ -297,7 +337,7 @@
                 </div>
               </div>
               <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                <button class="btn p-0 order_remove" data-invoice="{{ $data->invoice_number }}" data-url="{{ api_url('lms','/order-decline/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                <button class="btn p-0 order_remove" data-invoice="{{ $data->invoice_number }}" data-url="{{ api_url('lms','/item-invoice-delete/'.$item->id) }}"><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
               </div>
             </div>
           </div>
