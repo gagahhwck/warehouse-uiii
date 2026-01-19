@@ -44,7 +44,7 @@
   function loadDashboardData(unit, month, year) {
     showLoading();
     $.ajax({
-      url: "{{ config('api.lms') }}/dashboard-logistic" + (unit ? `?unit=${unit}&month=${month}&year=${year}` : `?month=${month}&year=${year}`),
+      url: "{{ config('api.lms') }}" + '/dashboard-logistic' + (unit ? `?unit=${unit}&month=${month}&year=${year}` : `?month=${month}&year=${year}`),
       type: "GET",
       success: function(response) {
         hideLoading();

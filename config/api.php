@@ -21,7 +21,7 @@ return [
   'finsys'      => env('API_FINSYS_URL',    (env('APP_ENV') == 'local' ? 'https://finsys-be.test/api'        : env('API_URL') . '/finsys')),
   'it'          => env('API_IT_URL',        (env('APP_ENV') == 'local' ? 'https://it-be.test/api'            : env('API_URL') . '/it')),
   'lecturer'    => env('API_LECTURER_URL',  (env('APP_ENV') == 'local' ? 'https://lecturer-be.test/api'      : env('API_URL') . '/lecturer')),
-  'proc'        => env('API_PROC_URL',      (env('APP_ENV') == 'local' ? 'https://procurement-be.test/api'   : env('API_URL') . '/proc')),
+  'proc'        => env('API_PROC_URL',      (env('APP_ENV') == 'local' ? 'https://procurement-be.test/api'   : env('API_URL') . '/procurement')),
   'ifar'        => env('API_IFAR_URL',      (env('APP_ENV') == 'local' ? 'https://ifar-be.test/api'          : env('API_URL') . '/ifar')),
   'wp'          => env('API_WP_URL',        (env('APP_ENV') == 'local' ? 'http://192.168.74.57:7000'         : env('API_URL') . '/wp')),
 ];
