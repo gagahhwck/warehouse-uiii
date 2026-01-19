@@ -174,8 +174,11 @@
         icon: 'warning',
         html: `
           <div class="mb-3">
-              <label for="reason">{{ lang("Description") }} <span class="text-danger">*</span></label>
+              <label for="reason">{{ lang("Description") }}</label>
               <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
+              `
+              {{ status == 1 ? '<small class="text-danger">{{ lang("With this process, item stock will be updated.") }}</small>' : '' }}
+              `
           </div>
         `,
         showCancelButton: true,
