@@ -86,7 +86,7 @@
                 if (result.isConfirmed) {
                   $.ajax({
                     url: updateUrl,
-                    type: 'POST',
+                    type: 'DELETE',
                     data: {
                       reason: result.value.reason,
                       isconfirmed: true
