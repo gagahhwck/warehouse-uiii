@@ -271,7 +271,7 @@
           dataType: 'json',
           success: function(response) {
             hideLoading();
-            const used = response.data;
+            const used = response.data.data;
             console.log(used);
             if (!tableWarehouseUsed) {
               tableWarehouseUsed = $('#warehouseUsedTable').DataTable({
