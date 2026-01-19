@@ -271,10 +271,11 @@
           dataType: 'json',
           success: function(response) {
             hideLoading();
-            const data = response.data;
+            const used = response.data;
+            console.log(used);
             if (!tableWarehouseUsed) {
               tableWarehouseUsed = $('#warehouseUsedTable').DataTable({
-                data: data,
+                data: used,
                 columns: [
                   { 
                     data: 'invoice_detail.invoice.invoice_number',
