@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
     <link rel="stylesheet" href="{{asset('assets/vendor/libs/swiper/swiper.css')}}" />
+    <link rel="stylesheet" href="{{asset('assets/vendor/libs/flatpickr/flatpickr.css')}}" />
+    <link rel="stylesheet" href="{{asset('assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.css')}}" />
 @endsection
 
 @section('vendor-script')
@@ -15,6 +17,8 @@
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
     <script src="{{asset('assets/vendor/libs/swiper/swiper.js')}}"></script>
     <script src="{{asset('assets/vendor/libs/cleavejs/cleave.js')}}"></script>
+    <script src="{{asset('assets/vendor/libs/flatpickr/flatpickr.js')}}"></script>
+    <script src="{{asset('assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.js')}}"></script>
 @endsection
 
 @section('page-style')
@@ -56,6 +60,7 @@
       const flatpickrDateTime = document.querySelector('#acquisition_date');
       const restockDateData = document.querySelector('#restockDateData');
       const expiredAtData = document.querySelector('#expiredAtData');
+      const bsDatepickerRange = $('#bs-datepicker-daterange');
 
       if (flatpickrDateTime) {
           flatpickrDateTime.flatpickr({
@@ -74,14 +79,20 @@
             dateFormat: 'Y-m-d'
           });
       }
+
+      if (bsDatepickerRange.length) {
+        bsDatepickerRange.datepicker({
+          todayHighlight: true,
+          orientation: isRtl ? 'auto right' : 'auto left'
+        });
+      }
+
       function loadStockData(){
-        showLoading();
-        $.ajax({
+        return $.ajax({
           url: "{{ config('api.lms') }}" + '/stock-opname?warehouse_id={{ $warehouse->id }}',
           type: 'GET',
           dataType: 'json',
           success: function(response) {
-            hideLoading();
             const stocks = response.data;
             if (!tableWarehouseStock) {
               tableWarehouseStock = $('#warehouseStockTable').DataTable({
@@ -253,7 +264,6 @@
             }
           },
           error: function(response){
-            hideLoading();
             Swal.fire({
               icon: 'error',
               title: 'Error',
@@ -264,15 +274,12 @@
       }
 
       function loadWarehouseUsedData(){
-        showLoading();
-        $.ajax({
+        return $.ajax({
           url: "{{ config('api.lms') }}" + '/warehouse-used?warehouse_id={{ $warehouse->id }}',
           type: 'GET',
           dataType: 'json',
           success: function(response) {
-            hideLoading();
             const used = response.data.data;
-            console.log(used);
             if (!tableWarehouseUsed) {
               tableWarehouseUsed = $('#warehouseUsedTable').DataTable({
                 data: used,
@@ -341,7 +348,6 @@
             }
           },
           error: function(response){
-            hideLoading();
             Swal.fire({
               icon: 'error',
               title: 'Error',
@@ -349,7 +355,7 @@
             });
           }
         });
-      }
+      } 
 
       $(document).ready(function() {
         const today = new Date().toISOString().split('T')[0];
@@ -437,8 +443,14 @@
               $('#yearData').val(year);
           });
 
-          loadWarehouseUsedData();
-          loadStockData();
+          // Load data secara paralel
+          showLoading();
+          Promise.allSettled([
+            loadWarehouseUsedData(),
+            loadStockData()
+          ]).finally(() => {
+            hideLoading();
+          });
       });
 
 
@@ -561,7 +573,7 @@
         <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-used" aria-controls="warehouse-used" aria-selected="false">{{ lang('Product Used') }}</button>
       </li>
       <li class="nav-item">
-        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock" aria-controls="warehouse-stock" aria-selected="false">{{ lang('Warehouse Stock Report') }}</button>
+        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock-report" aria-controls="warehouse-stock-report" aria-selected="false">{{ lang('Warehouse Stock Report') }}</button>
       </li>
     </ul>
     <div class="tab-content">
@@ -635,6 +647,88 @@
                 <th>{{ lang('Used') }}</th>
                 <th>{{ lang('Used By') }}</th>
                 <th>{{ lang('Used At') }}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="warehouse-stock-report" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h5>{{ lang('Stock Book') }}</h5>
+          <div>
+            <div class="input-group input-daterange" id="bs-datepicker-daterange">
+              <input type="text" id="dateRangePicker" placeholder="MM/DD/YYYY" class="form-control" />
+              <span class="input-group-text">to</span>
+              <input type="text" placeholder="MM/DD/YYYY" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="card-datatable table-responsive">
+          <table class="table table-bordered text-center">
+            <thead class="table-maritime">
+              <tr>
+                <th>{{ lang('Date') }}</th>
+                <th>{{ lang('Transaction Type') }}</th>
+                <th>{{ lang('Number') }}</th>
+                <th>{{ lang('Description') }}</th>
+                <th>{{ lang('In') }}</th>
+                <th>{{ lang('Out') }}</th>
+                <th>{{ lang('Balance') }}</th>
+                <th>{{ lang('Warehouse') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>8 Mei 2025</td>
+                <td>Penerimaan Barang</td>
+                <td></td>
+                <td>Stock Opname dari dari PT Aqua</td>
+                <td>35</td>
+                <td>0</td>
+                <td>35</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>5 Juni 2025</td>
+                <td>Permintaan Barang</td>
+                <td>INV20250605UIII997140</td>
+                <td>Fakultas Ekonomi dan Bisnis</td>
+                <td>0</td>
+                <td>2</td>
+                <td>33</td>
+                <td>Basement UIII</td>
+              </tr>
+              <tr>
+                <td>5 Juni 2025</td>
+                <td>Permintaan Barang</td>
+                <td>INV20250605UIII997140</td>
+                <td>Fakultas Ekonomi dan Bisnis</td>
+                <td>0</td>
+                <td>2</td>
+                <td>31</td>
+                <td>Basement UIII</td>
+              </tr>
+              <tr>
+                <td>10 Juni 2025</td>
+                <td>Penerimaan Barang</td>
+                <td></td>
+                <td></td>
+                <td>10</td>
+                <td>0</td>
+                <td>41</td>
+                <td>Basement UIII</td>
+              </tr>
+            </tbody>
+            <thead class="fw-bold">
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>45</td>
+                <td>4</td>
+                <td></td>
+                <td></td>
               </tr>
             </thead>
           </table>
