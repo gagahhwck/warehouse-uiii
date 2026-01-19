@@ -177,7 +177,7 @@
               <label for="reason">{{ lang("Description") }}</label>
               <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
               `
-              {{ status == 1 ? '<small class="text-danger">{{ lang("With this process, item stock will be updated.") }}</small>' : '' }}
+              + {{ status == 1 ? '<small class="text-danger">{{ lang("With this process, item stock will be updated.") }}</small>' : '' }} +
               `
           </div>
         `,
