@@ -308,8 +308,8 @@
                     data: null,
                     className: 'text-wrap',
                     render: function(data, type, row, meta) {
-                      const user = data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.fullname : data.invoice_detail.invoice.user.name;
-                      const position = data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.position_history.position.detail_name : '{{ lang("No Position") }}';
+                      const user = data.invoice_detail.invoice.user && data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.fullname : (data.invoice_detail.invoice.user ? data.invoice_detail.invoice.user.name : '{{ lang("No User") }}');
+                      const position = data.invoice_detail.invoice.user && data.invoice_detail.invoice.user.mapping_employee_user ? data.invoice_detail.invoice.user.mapping_employee_user.employee.position_history.position.detail_name : '{{ lang("No Position") }}';
                       return user + (position ? '<br><small class="text-muted">' + position + '</small>' : '');
                     } 
                   },
