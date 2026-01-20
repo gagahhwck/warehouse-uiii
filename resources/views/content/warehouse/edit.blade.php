@@ -177,6 +177,12 @@
                     $('#quantityData').val(dataEditBatch.quantity);
                     $('#priceData').val(dataEditBatch.price);
                     $('#expiredAtData').val(dataEditBatch.expired_at);
+                    $('#sourceTransactionData').val(dataEditBatch.source_transaction);
+                    if (dataEditBatch.invoice_file) {
+                      $('#invoiceFileData').closest('.mb-1').append(`
+                        <a href="${dataEditBatch.invoice_file}" target="_blank" class="d-block mt-1">{{ lang('View Current Invoice File') }}</a>
+                      `);
+                    }
                     if (dataEditBatch.invoice_batches.length > 0) {
                       $('#quantityData').attr('readonly', true);
                       $('#priceData').attr('readonly', true);
@@ -572,9 +578,6 @@
       <li class="nav-item">
         <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-used" aria-controls="warehouse-used" aria-selected="false">{{ lang('Product Used') }}</button>
       </li>
-      <li class="nav-item">
-        <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-stock-report" aria-controls="warehouse-stock-report" aria-selected="false">{{ lang('Warehouse Stock Report') }}</button>
-      </li>
     </ul>
     <div class="tab-content">
       <div class="tab-pane fade show active" id="warehouse-gallery" role="tabpanel">
@@ -652,88 +655,6 @@
           </table>
         </div>
       </div>
-      <div class="tab-pane fade" id="warehouse-stock-report" role="tabpanel">
-        <div class="d-flex justify-content-between align-items-baseline">
-          <h5>{{ lang('Stock Book') }}</h5>
-          <div>
-            <div class="input-group input-daterange" id="bs-datepicker-daterange">
-              <input type="text" id="dateRangePicker" placeholder="MM/DD/YYYY" class="form-control" />
-              <span class="input-group-text">to</span>
-              <input type="text" placeholder="MM/DD/YYYY" class="form-control" />
-            </div>
-          </div>
-        </div>
-        <div class="card-datatable table-responsive">
-          <table class="table table-bordered text-center">
-            <thead class="table-maritime">
-              <tr>
-                <th>{{ lang('Date') }}</th>
-                <th>{{ lang('Transaction Type') }}</th>
-                <th>{{ lang('Number') }}</th>
-                <th>{{ lang('Description') }}</th>
-                <th>{{ lang('In') }}</th>
-                <th>{{ lang('Out') }}</th>
-                <th>{{ lang('Balance') }}</th>
-                <th>{{ lang('Warehouse') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>8 Mei 2025</td>
-                <td>Penerimaan Barang</td>
-                <td></td>
-                <td>Stock Opname dari dari PT Aqua</td>
-                <td>35</td>
-                <td>0</td>
-                <td>35</td>
-                <td></td>
-              </tr>
-              <tr>
-                <td>5 Juni 2025</td>
-                <td>Permintaan Barang</td>
-                <td>INV20250605UIII997140</td>
-                <td>Fakultas Ekonomi dan Bisnis</td>
-                <td>0</td>
-                <td>2</td>
-                <td>33</td>
-                <td>Basement UIII</td>
-              </tr>
-              <tr>
-                <td>5 Juni 2025</td>
-                <td>Permintaan Barang</td>
-                <td>INV20250605UIII997140</td>
-                <td>Fakultas Ekonomi dan Bisnis</td>
-                <td>0</td>
-                <td>2</td>
-                <td>31</td>
-                <td>Basement UIII</td>
-              </tr>
-              <tr>
-                <td>10 Juni 2025</td>
-                <td>Penerimaan Barang</td>
-                <td></td>
-                <td></td>
-                <td>10</td>
-                <td>0</td>
-                <td>41</td>
-                <td>Basement UIII</td>
-              </tr>
-            </tbody>
-            <thead class="fw-bold">
-              <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>45</td>
-                <td>4</td>
-                <td></td>
-                <td></td>
-              </tr>
-            </thead>
-          </table>
-        </div>
-      </div>
     </div>
   </div>
 </div>
@@ -792,6 +713,10 @@
             <input class="form-control" type="text" id="yearData" name="year" readonly>
             <span class="invalid-feedback"></span>
           </div>
+          <div class="mb-2">
+            <label class="form-label">{{ lang('Source Transaction') }}</label>
+            <input class="form-control" type="text" id="sourceTransactionData" name="source_transaction">
+          </div>
           <div class="mb-1">
               <label class="form-label">{{ lang('Quantity') }}</label>
               <input type="number" class="form-control" name="quantity" id="quantityData">
@@ -802,9 +727,14 @@
             <input type="text" class="form-control thousand" name="price" id="priceData">
             <span class="invalid-feedback"></span>
           </div>
-          <div class="mb-1">
+          <div class="mb-2">
             <label class="form-label">{{ lang('Expired Date') }}</label>
             <input type="text" class="form-control" name="expired_at" id="expiredAtData" placeholder="YYYY-MM-DD">
+            <span class="invalid-feedback"></span>
+          </div>
+          <div class="mb-1">
+            <label class="form-label">{{ lang('Invoice File') }}</label>
+            <input type="file" class="form-control" name="invoice_file" id="invoiceFileData">
             <span class="invalid-feedback"></span>
           </div>
         </div>

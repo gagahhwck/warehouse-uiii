@@ -26,6 +26,10 @@ class ReportWarehouseController extends Controller
       case 'warehouse-reports':
         return view('content.reports.stock-reports');
         break;
+
+      case 'stock-book':
+        return view('content.reports.stock-book-reports');
+        break;
       
       default:
         return view('content.dashboard.index')->with('error', 'Report type not found.');

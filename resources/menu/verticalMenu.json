@@ -39,6 +39,11 @@
           "name" : "Warehouse Reports",
           "slug" : "reports.warehouse-reports",
           "url" : "/reports?type=warehouse-reports"
+        },
+        {
+          "name" : "Stock Book Reports",
+          "slug" : "reports.stock-book",
+          "url" : "/reports?type=stock-book"
         }
       ]
     },
