@@ -29,7 +29,7 @@ class ReportWarehouseController extends Controller
         break;
 
       case 'stock-book':
-        return view('content.reports.book-reports');
+        return view('content.Reports.book-reports');
         break;
       
       default:
