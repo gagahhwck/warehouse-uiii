@@ -42,7 +42,7 @@
         },
         {
           "name" : "Stock Book Reports",
-          "slug" : "reports.stock-book",
+          "slug" : "reports.export-stock-book-report",
           "url" : "/reports?type=stock-book"
         }
       ]
