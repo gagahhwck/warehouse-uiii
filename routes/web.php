@@ -62,6 +62,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::post('/reports/export-order-by-units', [ReportWarehouseController::class, 'exportOrderByUnits'])->name('reports.export-order-by-units');
   Route::post('/reports/export-order-by-positons', [ReportWarehouseController::class, 'exportOrderByPositions'])->name('reports.export-order-by-positions');
   Route::post('/reports/export-warehouse-report', [ReportWarehouseController::class, 'exportWarehouseReport'])->name('reports.export-warehouse-report');
+  Route::post('/reports/export-stock-book-report', [ReportWarehouseController::class, 'exportStockBookReport'])->name('reports.export-stock-book-report');
   Route::get('/document-history', [DocumentHistoryController::class, 'index'])->name('document-history.index');
   Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');

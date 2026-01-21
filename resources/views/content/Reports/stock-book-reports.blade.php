@@ -69,7 +69,6 @@
       success: function(response){
         hideLoading();
         const transactions = response.data.transactions;
-        console.log(transactions);
         if (!warehouseReport) {
           warehouseReport = $('#warehouseBookReportTable').DataTable({
             data: transactions,
@@ -81,15 +80,46 @@
               { data: 'transaction_type', className: 'text-center' },
               { data: 'invoice_number', className: 'text-center'},
               { data: 'description' },
-              { data: 'in', className: 'text-end' },
-              { data: 'out', className: 'text-end' },
-              { data: 'balance', className: 'text-end' },
+              { data: 'in', className: 'text-end', render: function(data, type, row){
+                  return data > 0 ? parseInt(data).toLocaleString('id-ID') : '-';
+                }
+              },
+              { data: 'out', className: 'text-end', render: function(data, type, row){
+                  return data > 0 ? parseInt(data).toLocaleString('id-ID') : '-';
+                }
+              },
+              { data: 'balance', className: 'text-end', render: function(data, type, row){
+                  return parseInt(data).toLocaleString('id-ID');
+                }
+              },
             ],
             destroy: true,
             paging: false,
             searching: false,
             info: false,
             responsesive: true,
+            sorting: false,
+            language: {
+              emptyTable: "{{ lang('No data available') }}",
+              zeroRecords: "{{ lang('No matching records found') }}"
+            },
+            footerCallback: function(row, data, start, end, display) {
+              let api = this.api();
+              
+              // Hitung total In
+              let totalIn = api.column(4).data().reduce(function(a, b) {
+                return parseInt(a) + parseInt(b || 0);
+              }, 0);
+              
+              // Hitung total Out
+              let totalOut = api.column(5).data().reduce(function(a, b) {
+                return parseInt(a) + parseInt(b || 0);
+              }, 0);
+              
+              // Update footer
+              $('#totalIn').html(totalIn.toLocaleString('id-ID'));
+              $('#totalOut').html(totalOut.toLocaleString('id-ID'));
+            }
           })
         } else {
           warehouseReport.clear().rows.add(transactions).draw();
@@ -114,6 +144,20 @@
   }
 
   $(document).ready(function(){
+    $('#applyFilter').prop('disabled', true);
+    $('#exportExcel').prop('disabled', true);
+
+    $('#filterStartDate, #filterEndDate, #warehouseAsset').on('change', function(){
+      const hasValues = $('#filterStartDate').val() || $('#filterEndDate').val() || $('#warehouseAsset').val();
+      if (hasValues) {
+        $('#applyFilter').prop('disabled', false);
+        $('#exportExcel').prop('disabled', false);
+      } else {
+        $('#applyFilter').prop('disabled', true);
+        $('#exportExcel').prop('disabled', true);
+      }
+    });
+
     $('#applyFilter').on('click', function(){
       filter.warehouse_asset_id = $('#warehouseAsset').val();
       filter.start_date = $('#filterStartDate').val();
@@ -121,23 +165,84 @@
       initReportStockBookTable();
     });
 
-    $('#exportExcel').on('click', function(){
-      toastr.info('Preparing download...', 'Info');
-      filter.warehouse_asset_id = $('#warehouseAsset').val();
-      filter.start_date = $('#filterStartDate').val();
-      filter.end_date = $('#filterEndDate').val();
-      initReportStockBookTable();
+    $('#resetFilter').on('click', function(){
+      $('#warehouseAsset').val(null).trigger('change');
+      $('#filterStartDate').flatpickr().clear();
+      $('#filterEndDate').flatpickr().clear();
+      filter = {
+        warehouse_asset_id: null,
+        start_date: null,
+        end_date: null,
+      };
+      $('#applyFilter').prop('disabled', true);
+      $('#exportExcel').prop('disabled', true);
+      if (warehouseReport) {
+        warehouseReport.clear().draw();
+      }
+    });
+
+    $('#exportExcel').on('click', function () {
+      const currentFilter = {
+        warehouse_asset_id: $('#warehouseAsset').val(),
+        start_date: $('#filterStartDate').val(),
+        end_date: $('#filterEndDate').val(),
+      };
+
+      // Validasi apakah ada filter yang dipilih
+      if (!currentFilter.warehouse_asset_id && !currentFilter.start_date && !currentFilter.end_date) {
+        toastr.warning('{{ lang("Please select at least one filter") }}');
+        return;
+      }
+
+      showLoading();
+
+      $.ajax({
+        url: "{{ route('reports.export-stock-book-report') }}",
+        type: "POST",
+        data: {
+          _token: "{{ csrf_token() }}",
+          filters: currentFilter,
+        },
+        xhrFields: {
+          responseType: 'blob'
+        },
+        success: function (blob, status, xhr) {
+          hideLoading();
+          const filename =
+            xhr.getResponseHeader('Content-Disposition')
+              ?.split('filename=')[1]
+              ?.replace(/"/g, '') ||
+            'Laporan_Buku_Persediaan_Gudang.xlsx';
+
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+
+          window.URL.revokeObjectURL(url);
+          a.remove();
+
+          toastr.success('{{ lang("Export successful") }}');
+        },
+        error: function (err) {
+          hideLoading();
+          toastr.error('{{ lang("Export failed") }}');
+          console.error(err);
+        }
+      });
     });
 
     $('#warehouseAsset').select2(data_select2({
-        placeholder: 'Select',
-        url: "{{ config('api.lms') }}" + '/warehouse?sort=created_at&order=desc',
-        callback: (response) => response.data.map(function(item) {
-            return {
-                id: item.id,
-                text: item.product_name,
-            }
-        })
+      placeholder: 'Select',
+      url: "{{ config('api.lms') }}" + '/warehouse?sort=created_at&order=desc',
+      callback: (response) => response.data.map(function(item) {
+          return {
+              id: item.id,
+              text: item.product_name,
+          }
+      })
     }));
   });
 </script>
@@ -191,6 +296,14 @@
             <th>{{ lang('Balance') }}</th>
           </tr>
         </thead>
+        <tfoot class="table-maritime">
+          <tr>
+            <th colspan="4" class="text-end">{{ lang('Total') }}</th>
+            <th class="text-end" id="totalIn">0</th>
+            <th class="text-end" id="totalOut">0</th>
+            <th></th>
+          </tr>
+        </tfoot>
       </table>
     </div>
   </div>

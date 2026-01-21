@@ -7,6 +7,7 @@ use App\Exports\ExportOrderByUnits;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\WarehouseReportExport;
 use App\Exports\ExportOrderByPositions;
+use App\Exports\WarehouseStockBookReport;
 
 class ReportWarehouseController extends Controller
 {
@@ -150,4 +151,55 @@ class ReportWarehouseController extends Controller
     }
   }
 
+  public function exportStockBookReport(Request $request)
+  {
+    try {
+      $filters = $request->input('filters', []);
+      $warehouseId = $filters['warehouse_asset_id'] ?? null;
+      $startDate = $filters['start_date'] ?? '';
+      $endDate   = $filters['end_date'] ?? '';
+
+      $response = json_decode(
+          http_request(
+              'get', 
+              config('api.lms') . '/stock-book', 
+              array_merge([
+                  'warehouse_asset_id' => $warehouseId, 
+                  'start_date' => $startDate, 
+                  'end_date' => $endDate
+              ])
+          ), 
+          true
+      )['data'] ?? [];
+
+      $data = $response;
+      if (empty($data)) {
+          return response()->json([
+              'success' => false,
+              'message' => 'No data to export'
+          ], 400);
+      }
+
+      // Ambil nama produk dari response
+      $productName = $data['warehouse_asset']['product_name'] ?? 'barang';
+      $productName = str_replace(['/', '\\', ' '], '_', $productName);
+
+      $filename = sprintf(
+          'Stock_buku_%s_%s_%s.xlsx',
+          $productName,
+          str_replace(['/', '\\'], '-', $startDate),
+          str_replace(['/', '\\'], '-', $endDate)
+      );
+
+      return Excel::download(
+          new WarehouseStockBookReport($data, $filters),
+          $filename
+      );
+    } catch (\Throwable $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Export failed: ' . $e->getMessage()
+        ], 500);
+    }
+  }
 }
