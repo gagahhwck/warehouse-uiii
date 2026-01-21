@@ -7,7 +7,7 @@ deploy-job:
     - cd /home/gagah/public_html/logistic-uiii
     - git stash
     - git pull
-    - docker exec logistic-uiii bash -c 'composer update'
+    - docker exec logistic-uiii bash -c 'composer update' && php artisan config:clear && php artisan cache:clear && php artisan route:clear && php artisan view:clear
     - docker restart logistic-uiii
   tags:
     - runner-vm-102
