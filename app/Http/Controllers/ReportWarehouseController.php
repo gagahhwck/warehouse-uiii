@@ -17,19 +17,19 @@ class ReportWarehouseController extends Controller
     
     switch ($type) {
       case 'order-report-by-units':
-        return view('content.reports.order-by-units');
+        return view('content.report.order-by-units');
         break;
       
       case 'report-by-position-units':
-        return view('content.reports.order-by-position-units');
+        return view('content.report.order-by-position-units');
         break;
       
       case 'warehouse-reports':
-        return view('content.reports.stock-reports');
+        return view('content.report.stock-reports');
         break;
 
       case 'stock-book':
-        return view('content.Reports.book-reports');
+        return view('content.report.book-reports');
         break;
       
       default:
