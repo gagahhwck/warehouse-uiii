@@ -395,7 +395,11 @@
               $('#quartalData').val('');
               $('#yearData').val('');
               $('#quantityData').val('');
-              $('#priceData').val('')
+              $('#priceData').val('');
+              $('#expiredAtData').val('');
+              $('#sourceProcurementData').val('');
+              $('#invoiceFileData').closest('.mb-1').find('a').remove();
+              $('#invoiceFileData').val('');
           });
 
           // satuan barang
@@ -715,7 +719,7 @@
           </div>
           <div class="mb-2">
             <label class="form-label">{{ lang('Source Transaction') }}</label>
-            <input class="form-control" type="text" id="sourceTransactionData" name="source_transaction">
+            <input class="form-control" type="text" id="sourceTransactionData" name="source_procurement">
           </div>
           <div class="mb-1">
               <label class="form-label">{{ lang('Quantity') }}</label>
