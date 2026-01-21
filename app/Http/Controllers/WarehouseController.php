@@ -88,11 +88,4 @@ class WarehouseController extends Controller
     $response = http_request('delete',config('api.lms'). '/warehouse/' . $id);
     return response()->json($response->json(), $response->status());
   }
-
-  public function export($id)
-  {
-    ini_set('memory_limit', '-1');
-    $data = json_decode(http_request('get',config('api.lms'). '/warehouse/'.$id .'/show', request()->all()));
-    return Excel::download(new warehouseCard($data), 'Kartu Barang-'.$data->warehouse->name.'-'.date('now').'.xlsx');
-  }
 }

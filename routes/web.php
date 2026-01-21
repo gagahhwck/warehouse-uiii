@@ -14,6 +14,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\DetailitemController;
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\SourceincomeController;
@@ -67,5 +68,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
   Route::get('/document-history/word', [DocumentHistoryController::class, 'word'])->name('document-history.word');
-  Route::get('/export-warehouse-card/{id}', [WarehouseController::class, 'export'])->name('export-warehouse-card');
+  Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
 });
