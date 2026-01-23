@@ -295,7 +295,7 @@
               <p class="mb-1">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? lang("Not Found Creator Name") }}</p>
               <p class="pb-2">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? lang("Not Found Position Name") }}</p>
               <h6 class="pb-2">{{ lang("Person In Charge") }}:</h6>
-              <p class="mb-1">{{ $data->person_in_charge?->name ?? lang("No Person In Charge") }}</p>
+              <p class="mb-1">{{ $data->responsibility?->name ?? $data->in_charge ?? lang("No Person In Charge") }}</p>
             </div>
             <div class="col-xl-6 col-md-12 col-sm-7 col-12">
               <h6 class="pb-2">{{ lang("Invoice To") }}:</h6>
