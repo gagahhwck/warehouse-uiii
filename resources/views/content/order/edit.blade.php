@@ -33,7 +33,7 @@
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
-    const pusher = new Pusher("{{ env('PUSHER_APP_KEY') }}", {
+    const pusher = new Pusher("{{ config('broadcasting.connections.pusher.key') }}", {
       wsHost: 'soketi.uiii.ac.id',
       cluster: 'mt1',
       forceTLS: true,
