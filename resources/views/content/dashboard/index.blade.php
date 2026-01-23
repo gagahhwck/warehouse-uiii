@@ -49,7 +49,7 @@
       success: function(response) {
         hideLoading();
         const summary = response.data.summary;
-        const sales_last_7_days = response.data.penjualan_7_hari_terakhir;
+        const sales_last_1_month = response.data.penjualan_1_bulan;
         const top_5_items = response.data.top_5_barang;
         $('#totalTranscationToday').text(summary.total_transaksi || 0);
         $('#totalSalesToday').text(formatRupiah(summary.total_penjualan || 0));
@@ -57,38 +57,31 @@
         $('#totalNetIncomeToday').text(formatRupiah(summary.total_pendapatan_bersih || 0));
         $('#selectedMonth').text(months.find(m => m.id == month).text);
 
-        // Generate last 7 days labels
-        const last7Days = [];
-        for (let i = 6; i >= 0; i--) {
-          const d = new Date();
-          d.setDate(d.getDate() - i);
-          last7Days.push(d.toISOString().split('T')[0]);
-        }
-        
-        // Map API data to match last 7 days
+        // Generate last 1 month labels
         const labelTanggal = [];
-        const penjualan7Hari = [];
-        
-        last7Days.forEach(date => {
-          const found = sales_last_7_days.find(d => d.tanggal === date);
-          const dateObj = new Date(date);
-          labelTanggal.push(dateObj.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' }));
-          penjualan7Hari.push(found ? parseInt(found.total_penjualan) : 0);
-        });
+        const penjualan1Bulan = [];
+        if (sales_last_1_month && sales_last_1_month.length > 0) {
+          sales_last_1_month.forEach(item => {
+            // Format: Kam, 01
+            const dateObj = new Date(item.tanggal);
+            labelTanggal.push(dateObj.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' }));
+            penjualan1Bulan.push(parseInt(item.total_penjualan) || 0);
+          });
+        }
 
         // Destroy existing chart before creating new one
         if (analyticsChart) {
           analyticsChart.destroy();
         }
 
-        // Render Line Chart for Sales Last 7 Days
+        // Render Line Chart for Sales Last 1 Month
         analyticsChart = new Chart(document.getElementById('analyticsBarChart'), {
           type: 'line',
           data: {
             labels: labelTanggal,
             datasets: [{
               label: 'Jumlah Penjualan',
-              data: penjualan7Hari,
+              data: penjualan1Bulan,
               borderColor: '#007bff',
               backgroundColor: 'rgba(0,123,255,0.1)',
               fill: true,
@@ -103,7 +96,7 @@
               legend: { display: false },
               title: {
                 display: true,
-                text: 'Tren Penjualan 7 Hari Terakhir'
+                text: 'Tren Penjualan 1 Bulan Terakhir'
               }
             },
             scales: {
@@ -292,7 +285,7 @@
 
 <div class="row">
   <div class="col-8">
-    <h5>{{ lang("Sales Last 7 Days") }}</h5>
+    <h5>{{ lang("Sales Last 1 Month") }}</h5>
     <div class="card mb-3">
       <div class="card-body">
         <canvas id="analyticsBarChart" height="100"></canvas>
