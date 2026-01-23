@@ -163,33 +163,36 @@
             success: function (response) {
               hideLoading();
               toastr.success(response.message);
+              location.reload();
             },
             error: function (response) {
               hideLoading();
               toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the item quantity") }}');
+              // Reset ke nilai sebelumnya jika error
+              location.reload();
             }
           });
         }
       })
 
         // Listen for UpdateInvoiceDetailEvent and update DOM accordingly
-        updateDetailChannel.bind('UpdateInvoiceDetailEvent', function(data) {
-          // data: {item_id, quantity, available_quantity, ...}
-          if (data && data.item_id) {
-            // Update qty input
-            const qtyInput = $(".invoice-item-qty[data-id='" + data.item_id + "']");
-            if (qtyInput.length) {
-              qtyInput.val(data.quantity);
-            }
-            // Update stock display (paling dekat di col stock)
-            if (typeof data.available_quantity !== 'undefined') {
-              qtyInput.closest('.row').find('.col-md-1 p.mb-0').text(data.available_quantity);
-            }
-            // Tambahan: highlight perubahan
-            qtyInput.addClass('bg-success text-white');
-            setTimeout(function(){ qtyInput.removeClass('bg-success text-white'); }, 1200);
-          }
-        });
+        // updateDetailChannel.bind('UpdateInvoiceDetailEvent', function(data) {
+        //   // data: {item_id, quantity, available_quantity, ...}
+        //   if (data && data.item_id) {
+        //     // Update qty input
+        //     const qtyInput = $(".invoice-item-qty[data-id='" + data.item_id + "']");
+        //     if (qtyInput.length) {
+        //       qtyInput.val(data.quantity);
+        //     }
+        //     // Update stock display (paling dekat di col stock)
+        //     if (typeof data.available_quantity !== 'undefined') {
+        //       qtyInput.closest('.row').find('.col-md-1 p.mb-0').text(data.available_quantity);
+        //     }
+        //     // Tambahan: highlight perubahan
+        //     qtyInput.addClass('bg-success text-white');
+        //     setTimeout(function(){ qtyInput.removeClass('bg-success text-white'); }, 1200);
+        //   }
+        // });
     });
 
     $('#orderUpdate').change(function(){
