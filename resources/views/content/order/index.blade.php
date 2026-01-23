@@ -114,9 +114,11 @@
                   render: function(data, type, row, meta) {
                     let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
                     let buttons = `
+                    @permission('order-edit')
                       <a class="btn" href="` + editUrl + `" title="Show Invoice">
                         <i class="text-info fa-solid fa-info-circle"></i>
                       </a>
+                    @endpermission
                     `;
                     return buttons;
                   }

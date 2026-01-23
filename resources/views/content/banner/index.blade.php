@@ -82,7 +82,7 @@
                 <form>
                     <div class="input-group">
                         <div class="input-group-append">
-                            @permission('content-warehouse-create')
+                            @permission('banner-create')
                                 <button type="button" class="btn btn-primary" id="banner-create" data-bs-toggle="modal"
                                     data-bs-target="#bannerModal">
                                     <i class="fas fa-plus"></i>
@@ -109,6 +109,7 @@
                                 <td>{{ ($response->current_page - 1) * $response->per_page + $loop->index + 1 }}</td>
                                 <td><img class="img-fluid" src="{{ $item->image }}" alt="{{ $item->image }}" style="max-width: 500px"></td>
                                 <td>
+                                @permission('banner-edit')
                                   <button class="btn edit"
                                   data-bs-toggle="modal"
                                   data-bs-target="#bannerModal"
@@ -117,12 +118,13 @@
                                   data-status="{{ $item->active }}">
                                     <i class="text-warning fas fa-pen"></i>
                                   </button>
-                                  @permission('content-warehouse-delete')
-                                      <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
-                                          data-url="{{ api_url('lms','content-warehouse/' . $item->id) }}">
-                                          <i class="text-danger fas fa-trash"></i>
-                                      </button>
-                                  @endpermission
+                                @endpermission
+                                @permission('banner-delete')
+                                    <button type="button" class="mb-1 btn btn-icon remove" title="Delete"
+                                        data-url="{{ api_url('lms','content-warehouse/' . $item->id) }}">
+                                        <i class="text-danger fas fa-trash"></i>
+                                    </button>
+                                @endpermission
                                 </td>
                             </tr>
                         @empty

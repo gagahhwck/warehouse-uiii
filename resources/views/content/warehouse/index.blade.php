@@ -86,8 +86,12 @@
                                     <div class="dropdown">
                                         <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
                                         <div class="dropdown-menu">
+                                            @permission('warehouse-edit')
                                             <a class="dropdown-item" href="` + editUrl + `"><i class="bx bx-edit-alt me-1"></i> Edit</a>
+                                            @endpermission
+                                            @permission('warehouse-delete')
                                             <button class="dropdown-item warehouse-delete" data-id="` + row.id + `"><i class="bx bx-trash me-1"></i> Delete</button>
+                                            @endpermission
                                         </div>
                                     </div>
                                     `;
@@ -241,7 +245,7 @@
                 {{ lang('Warehouse Management') }}
             </h5>
             <div>
-            @permission('logistic-create')
+            @permission('warehouse-create')
                 <a class="btn btn-maritime" href="{{ route('warehouse.create') }}">
                     <i class="fas fa-plus"></i>
                 </a>

@@ -24,25 +24,30 @@
       "name" : "Reports",
       "icon": "menu-icon tf-icons bx bx-bar-chart-alt-2",
       "slug" : "reports",
+      "permission" : "report-logistic-list",
       "submenu": [
         {
           "name" : "Order Report by Units",
           "slug" : "reports.order-report-by-units",
+          "permission" : "report-by-units-list",
           "url" : "/reports?type=order-report-by-units"
         },
         {
           "name" : "Order report by Position Units",
           "slug" : "reports.report-by-position-units",
+          "permission" : "report-by-position-units-list",
           "url" : "/reports?type=report-by-position-units"
         },
         {
           "name" : "Warehouse Reports",
           "slug" : "reports.warehouse-reports",
+          "permission" : "warehouse-report-list",
           "url" : "/reports?type=warehouse-reports"
         },
         {
           "name" : "Stock Book Reports",
           "slug" : "reports.export-stock-book-report",
+          "permission" : "stock-book-report-list",
           "url" : "/reports?type=stock-book"
         }
       ]
@@ -51,15 +56,18 @@
       "name" : "Settings",
       "icon": "menu-icon tf-icons bx bx-cog",
       "slug" : "settings",
+      "permission" : "settings-list",
       "submenu": [
         {
           "name" : "Banner",
           "slug" : "settings.banner",
+          "permission" : "banner-list",
           "url" : "/banner"
         },
         {
           "name" : "Activity Logs",
           "slug" : "settings.activity-logs",
+          "permission" : "activity-logs-list",
           "url" : "/activity-logs"
         }
       ]
