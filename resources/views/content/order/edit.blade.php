@@ -16,6 +16,7 @@
 <script src="{{asset('assets/vendor/libs/jquery-repeater/jquery-repeater.js')}}"></script>
 <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
 <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
+<script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
 @endsection
 
 @section('page-style')
@@ -32,6 +33,16 @@
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
+    const pusher = new Pusher('cGF5cm9sbC11aWlpLWtleQ==', {
+      wsHost: 'soketi.uiii.ac.id',
+      cluster: 'mt1',
+      forceTLS: true,
+      encrypted: true,
+      disableStats: true,
+      enabledTransports: ['ws', 'wss'],
+    });
+    const updateDetailChannel = pusher.subscribe('invoice-detail-updates');
+    
     $('.order_remove').click(function(){
       let invoice_number = $(this).data('invoice');
       let updateUrl = $(this).data('url');
@@ -119,6 +130,66 @@
           toastr.error('{{ lang("An error occurred while fetching invoice data") }}');
         }
       })
+    });
+
+    $('.invoice-item-qty').change(function(){
+      Swal.fire({
+        icon: 'warning',
+        title: '{{ lang("Quantity updated")}}',
+        text: '{{ lang("Please reason why this quantity is updated")}}',
+        input: 'textarea',
+        inputPlaceholder: '{{ lang("Enter reason here...")}}',
+        showCancelButton: true,
+        confirmButtonText: '{{ lang("Submit")}}',
+        cancelButtonText: '{{ lang("Cancel")}}',
+        preConfirm: (reason) => {
+          if (!reason) {
+            Swal.showValidationMessage('{{ lang("Reason is required")}}');
+          }
+          return reason;
+        }
+      }).then((result) => {
+        if (result.isConfirmed) {
+          let itemId = $(this).data('id');
+          let newQty = $(this).val();
+          showLoading();
+          $.ajax({
+            url: "{{ config('api.lms') }}" + '/item-quantity-update/' + itemId,
+            type: 'POST',
+            data: {
+              quantity: newQty,
+              reason: result.value
+            },
+            success: function (response) {
+              hideLoading();
+              toastr.success(response.message);
+            },
+            error: function (response) {
+              hideLoading();
+              toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the item quantity") }}');
+            }
+          });
+        }
+      })
+
+        // Listen for UpdateInvoiceDetailEvent and update DOM accordingly
+        updateDetailChannel.bind('UpdateInvoiceDetailEvent', function(data) {
+          // data: {item_id, quantity, available_quantity, ...}
+          if (data && data.item_id) {
+            // Update qty input
+            const qtyInput = $(".invoice-item-qty[data-id='" + data.item_id + "']");
+            if (qtyInput.length) {
+              qtyInput.val(data.quantity);
+            }
+            // Update stock display (paling dekat di col stock)
+            if (typeof data.available_quantity !== 'undefined') {
+              qtyInput.closest('.row').find('.col-md-1 p.mb-0').text(data.available_quantity);
+            }
+            // Tambahan: highlight perubahan
+            qtyInput.addClass('bg-success text-white');
+            setTimeout(function(){ qtyInput.removeClass('bg-success text-white'); }, 1200);
+          }
+        });
     });
 
     $('#orderUpdate').change(function(){
@@ -330,7 +401,7 @@
                 </div>
                 <div class="col-md-2 col-12 mb-md-0 mb-3">
                   <p class="mb-2 repeater-title">Qty</p>
-                  <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ $data->status == 0 ? '' : 'readonly' }} />
+                  <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" data-id="{{ $item->id }}" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ $data->status == 0 ? '' : 'readonly' }} />
                 </div>
                 <div class="col-md-1 col-12 pe-0">
                   <p class="mb-2 repeater-title">{{ lang("Stock") }}</p>
