@@ -22,7 +22,7 @@ class SAMLController extends Controller
       session(['token' => $response->json()['token']], $response->json()['expires_in']);
       $response = json_decode(http_request('get',config('api.gw'). '/profile'));
       session(['user' => $response->data]);
-      if (!hasRole('Admin Logistic') || !hasRole('Logistic Auditor')) {
+      if (!hasPermission('access_logistic')) {
         http_request('post',config('api.gw'). '/logout');
         session()->flush();
         return redirect(config('app_link.sso'))->with('error', 'You not Authorizate');
