@@ -56,7 +56,7 @@
                             title: '{{ lang("Success") }}',
                             text: response.message,
                             showCancelButton: true,
-                            confirmButtonText: '{{ lang("Add Stock") }}',
+                            confirmButtonText: '{{ lang("Add Detail Product") }}',
                             cancelButtonText: '{{ lang("Back to List") }}',
                             customClass: {
                                 confirmButton: 'btn btn-primary me-2',
@@ -65,7 +65,7 @@
                             buttonsStyling: false
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                // Redirect ke edit untuk tambah stock
+                                // Redirect ke edit untuk tambah detail produk
                                 window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
                             } else {
                                 // Redirect ke list
