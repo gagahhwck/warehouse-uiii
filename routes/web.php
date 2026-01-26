@@ -18,6 +18,7 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\SourceincomeController;
+use App\Http\Controllers\StoreSettingController;
 use App\Http\Controllers\NewsWarehouseController;
 use App\Http\Controllers\WarehouseCodeController;
 use App\Http\Controllers\DocumentHistoryController;
@@ -69,4 +70,5 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
   Route::get('/document-history/word', [DocumentHistoryController::class, 'word'])->name('document-history.word');
   Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
+  Route::get('/store-settings', [StoreSettingController::class, 'index'])->name('settings.store-settings');
 });

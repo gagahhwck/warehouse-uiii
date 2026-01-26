@@ -59,6 +59,12 @@
       "permission" : "settings-list",
       "submenu": [
         {
+          "name" : "Store Settings",
+          "slug" : "settings.store-settings",
+          "permission" : "store-settings-list",
+          "url" : "/store-settings"
+        },
+        {
           "name" : "Banner",
           "slug" : "settings.banner",
           "permission" : "banner-list",
