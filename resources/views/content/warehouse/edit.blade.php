@@ -405,7 +405,7 @@
           // satuan barang
           $('#unit_id').select2(data_select2({
               placeholder: 'Pilih Satuan Barang',
-              url: "{{ config('api.ais') }}" + '/units',
+              url: "{{ config('api.lms') }}" + '/units',
               callback: (response) => response.data.map(function(item) {
                   return {
                       id: item.id,
@@ -675,9 +675,9 @@
           </div>
           <input type="text" value="{{ $warehouse->id }}" name="id_warehouse" hidden>
           <div class="mb-1">
-              <label class="form-label">{{ lang('Upload Image') }}</label>
-              <input class="form-control" type="file" name="name" id="name" accept="image/jpeg, image/png, image/jpg">
-              <span class="invalid-feedback"></span>
+            <label class="form-label">{{ lang('Upload Image') }}</label>
+            <input class="form-control" type="file" name="name" id="name" accept="image/jpeg, image/png, image/jpg">
+            <span class="invalid-feedback"></span>
           </div>
         </div>
         <div class="modal-footer">

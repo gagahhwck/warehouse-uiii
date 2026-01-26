@@ -6,21 +6,16 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}">
-    <link rel="stylesheet" href="{{asset('assets/vendor/libs/dropzone/dropzone.css')}}" />
 @endsection
 
 @section('vendor-script')
     <script src="{{ asset('assets/vendor/libs/jquery-fancybox/jquery.fancybox.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/sweetalert2/sweetalert2.js') }}"></script>
     <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
-    <script src="{{asset('assets/vendor/libs/dropzone/dropzone.js')}}"></script>
 @endsection
 
 @section('page-script')
     <script>
-        // DISABLE AUTO DISCOVER - INI PENTING!
-        Dropzone.autoDiscover = false;
-
         const flatpickrDateTime = document.querySelector('#flatpickr-datetime');
 
         if (flatpickrDateTime) {
@@ -29,37 +24,6 @@
                 dateFormat: 'Y-m-d H:i'
             });
         }
-
-        (function () {
-            const previewTemplate = `<div class="dz-preview dz-file-preview">
-            <div class="dz-details">
-            <div class="dz-thumbnail">
-                <img data-dz-thumbnail>
-                <span class="dz-nopreview">No preview</span>
-                <div class="dz-success-mark"></div>
-                <div class="dz-error-mark"></div>
-                <div class="dz-error-message"><span data-dz-errormessage></span></div>
-                <div class="progress">
-                <div class="progress-bar progress-bar-primary" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-dz-uploadprogress></div>
-                </div>
-            </div>
-            <div class="dz-filename" data-dz-name></div>
-            <div class="dz-size" data-dz-size></div>
-            </div>
-            </div>`;
-
-            // Multiple Dropzone
-            const dropzoneMulti = new Dropzone('#dropzone-multi', {
-                url: '/upload',
-                previewTemplate: previewTemplate,
-                parallelUploads: 1,
-                maxFilesize: 5,
-                addRemoveLinks: true,
-                autoProcessQueue: false,
-                acceptedFiles: 'image/jpeg,image/jpg,image/png', // Tambahkan ini
-                dictInvalidFileType: 'Only JPG, JPEG, and PNG files are allowed.' // Custom message
-            });
-        })();
 
         $(document).ready(function() {
             $.each($('.thousand'), function(i, e){
@@ -87,102 +51,27 @@
                     processData: false,
                     contentType: false,
                     success: function(response) {
-                        const res = response.data;
-                        const productId = res.id;
-                        let dropzoneFiles = Dropzone.forElement('#dropzone-multi').getAcceptedFiles();
-                        if (dropzoneFiles.length > 0) {
-                            // Upload file satu per satu
-                            let uploadPromises = [];
-                            
-                            for (let i = 0; i < dropzoneFiles.length; i++) {
-                                let fileData = new FormData();
-                                fileData.append('image', dropzoneFiles[i]);
-                                fileData.append('id_warehouse', productId);
-                                
-                                let uploadPromise = $.ajax({
-                                    url: "{{ config('api.lms') }}" + '/warehouse-image',
-                                    method: 'POST',
-                                    data: fileData,
-                                    processData: false,
-                                    contentType: false
-                                });
-                                
-                                uploadPromises.push(uploadPromise);
+                        Swal.fire({
+                            icon: 'success',
+                            title: '{{ lang("Success") }}',
+                            text: response.message,
+                            showCancelButton: true,
+                            confirmButtonText: '{{ lang("Add Stock") }}',
+                            cancelButtonText: '{{ lang("Back to List") }}',
+                            customClass: {
+                                confirmButton: 'btn btn-primary me-2',
+                                cancelButton: 'btn btn-outline-secondary'
+                            },
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Redirect ke edit untuk tambah stock
+                                window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
+                            } else {
+                                // Redirect ke list
+                                window.location.href = "{{ route('warehouse.index') }}";
                             }
-                            
-                            Promise.all(uploadPromises)
-                                .then(function(results) {
-                                    console.log('All images uploaded:', results);
-                                    hideLoading();
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: '{{ lang("Success") }}',
-                                        text: response.message,
-                                        showCancelButton: true,
-                                        confirmButtonText: '{{ lang("Add Stock") }}',
-                                        cancelButtonText: '{{ lang("Back to List") }}',
-                                        customClass: {
-                                            confirmButton: 'btn btn-primary me-2',
-                                            cancelButton: 'btn btn-outline-secondary'
-                                        },
-                                        buttonsStyling: false
-                                    }).then((result) => {
-                                        if (result.isConfirmed) {
-                                            // Redirect ke edit untuk tambah stock
-                                            window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
-                                        } else {
-                                            // Redirect ke list
-                                            window.location.href = "{{ route('warehouse.index') }}";
-                                        }
-                                    });
-                                })
-                                .catch(function(error) {
-                                    console.error('Upload failed:', error);
-                                    hideLoading();
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: '{{ lang("Success") }}',
-                                        text: response.message,
-                                        showCancelButton: true,
-                                        confirmButtonText: '{{ lang("Add Stock") }}',
-                                        cancelButtonText: '{{ lang("Back to List") }}',
-                                        customClass: {
-                                            confirmButton: 'btn btn-primary me-2',
-                                            cancelButton: 'btn btn-outline-secondary'
-                                        },
-                                        buttonsStyling: false
-                                    }).then((result) => {
-                                        if (result.isConfirmed) {
-                                            // Redirect ke edit untuk tambah stock
-                                            window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
-                                        } else {
-                                            // Redirect ke list
-                                            window.location.href = "{{ route('warehouse.index') }}";
-                                        }
-                                    });
-                                });
-                        } else {
-                            hideLoading();
-                            Swal.fire({
-                                icon: 'success',
-                                title: '{{ lang("Success") }}',
-                                text: response.message,
-                                showCancelButton: true,
-                                confirmButtonText: '{{ lang("Add Stock") }}',
-                                cancelButtonText: '{{ lang("Back to List") }}',
-                                customClass: {
-                                    confirmButton: 'btn btn-primary me-2',
-                                    cancelButton: 'btn btn-outline-secondary'
-                                },
-                                buttonsStyling: false
-                            }).then((result) => {
-                                if (result.isConfirmed) {
-                                    window.location.href = "{{ route('warehouse.edit', ':id') }}".replace(':id', productId);
-                                } else {
-                                    window.location.href = "{{ route('warehouse.index') }}";
-                                }
-                            });
-                        }
+                        });
                     },
                     error: function(xhr) {
                         hideLoading();
@@ -244,7 +133,7 @@
 @section('content')
     <div class="card">
         <div class="card-body">
-            <form id="formWarehouse" method="post">
+            <form id="formWarehouse" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('post')
                 <div class="row mb-3">
@@ -286,15 +175,6 @@
                             </select>
                             <span class="invalid-feedback"></span>
                         </div>
-                    </div>
-                </div>
-                <label class="form-label">{{ lang('Upload Images') }}</label>
-                <div class="dropzone needsclick" id="dropzone-multi">
-                    <div class="dz-message needsclick">
-                        {{ lang('Drop files here or click to upload.') }}
-                    </div>
-                    <div class="fallback">
-                        <input name="file" type="file"/>
                     </div>
                 </div>
                 <div class="mt-3 text-end">
