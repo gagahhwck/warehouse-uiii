@@ -17,7 +17,8 @@
 <script>
   let reportByUnits;
   let filter = {
-    unit: null,
+    position: null,
+    work_location: null,
     quartal: null,
     year: null,
     category_product: null,
@@ -130,7 +131,6 @@
       $('#filterYear').append(`<option value="${i}">${i}</option>`);
     }
 
-    showLoading();
     $.ajax({
       url: "{{ config('api.ema') }}" + '/4c76e10c981326a6fa92231afd15d068/0/1',
       type: "GET",
@@ -138,8 +138,8 @@
       success: function(response){
         hideLoading();
         const orgverid = response.data[0].orgverid;
-        $('#filterUnit').select2(data_select2({
-          placeholder: '{{ lang("Select Unit") }}',
+        $('#filterPosition').select2(data_select2({
+          placeholder: '{{ lang("Select Position") }}',
           url: "{{ config('api.ema') }}" + '/64d4f7003b9cc79b015f2abad3be857d/' + orgverid + '/0/0/1',
           callback: (response) => response.data.map(function(item) {
             return {
@@ -151,7 +151,7 @@
       },
       error: function(err){
         hideLoading();
-        toastr.error(err.responseJSON.message || 'Failed to fetch unit data');
+        toastr.error(err.responseJSON.message || 'Failed to fetch position data');
       }
     });
 
@@ -166,10 +166,86 @@
       })
     }));
 
-    $('#filterUnit, #filterQuartal, #filterYear, #filterCategoryProduct, #filterStartDate, #filterEndDate').on('change', function(){
-      // Cek apakah SALAH SATU filter ada yang terisi
-      const hasValue = $('#filterUnit').val() || $('#filterQuartal').val() || $('#filterYear').val() || $('#filterCategoryProduct').val() || $('#filterStartDate').val() || $('#filterEndDate').val();
-      
+    $('#report-by-units-table').dataTable({
+      processing: true,
+      serverSide: true,
+      searching: true,
+      ordering: false,
+      ajax: function(data, callback){
+        const orderColumns = {
+          0: 'checkout_date',
+          1: 'invoice_number',
+          2: 'customer_name',
+          3: 'product_name',
+          4: 'quantity',
+          5: 'unit_price',
+          6: 'total_price',
+          7: 'quartal',
+          8: 'year',
+        };
+        let page = Math.floor(data.start / data.length) + 1;
+        let keywords = data.search.value;
+        let orderIndex  = data.order[0]?.column;
+        let orderDir    = data.order[0]?.dir;
+        let orderCol    = orderColumns[orderIndex];
+
+        $.ajax({
+          url: "{{ config('api.lms') }}" + "/invoice-detail/report-by-unit",
+          data: {
+            page: page,
+            
+            // filters
+            ...(filter.work_location && { work_location_id: filter.work_location }),
+            ...(filter.position && { position_id: filter.position }),
+            ...(filter.quartal && { product_quartal: filter.quartal }),
+            ...(filter.year && { product_year: filter.year }),
+            ...(filter.category_product && { product_category: filter.category_product }),
+            ...(filter.start_date && { start_date: filter.start_date }),
+            ...(filter.end_date && { end_date: filter.end_date }),
+            // ordering
+            ...(orderCol && { order: orderCol }),
+            ...(orderDir && { sort: orderDir }),
+            // search
+            ...(keywords && { q: keywords }),
+          },
+          type: "GET",
+          dataType: "json",
+          success: function(res){
+            console.log(res);
+            callback({
+              draw: data.draw,
+              recordsTotal: res.total,
+              recordsFiltered: res.total,
+              data: res.data
+            });
+          }
+        });
+      },
+      columns: [
+        { data: 'checkout_date', render: function(data, type, row) {
+            const date = new Date(data);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('id-ID', options);
+          }
+        },
+        { data: 'invoice_number'},
+        { 
+          data: null,
+          render: function(data, type, row) {
+            return `<p class="mb-0 fw-bold">${data.customer_name}</p><span class="text-muted">${data.customer_position || '-'}</span>`;
+          }
+        },
+        { data: 'product_name' },
+        { data: 'quantity', className: 'text-center' },
+        { data: 'unit_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
+        { data: 'total_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
+        { data: 'quartal', className: 'text-center' },
+        { data: 'year', className: 'text-center' },
+      ],
+    });
+
+    $('#filterPosition, #filterQuartal, #filterYear, #filterCategoryProduct, #filterStartDate, #filterEndDate').on('change', function(){
+      const hasValue = $('#filterPosition').val() || $('#filterQuartal').val() || $('#filterYear').val() || $('#filterCategoryProduct').val() || $('#filterStartDate').val() || $('#filterEndDate').val();
       if (hasValue) {
         $('#applyFilter').prop('disabled', false);
       } else {
@@ -178,13 +254,13 @@
     });
 
     $('#applyFilter').on('click', function(){
-      filter.unit = $('#filterUnit').val();
+      filter.position = $('#filterPosition').val();
+      filter.work_location = $('#filterPosition').val();
       filter.quartal = $('#filterQuartal').val();
       filter.year = $('#filterYear').val();
       filter.category_product = $('#filterCategoryProduct').val();
       filter.start_date = $('#filterStartDate').val();
       filter.end_date = $('#filterEndDate').val();
-      initReportByUnitsTable();
     });
     
     $('#exportExcel').on('click', function(){
@@ -198,8 +274,8 @@
       // Ambil data dari DataTable
       const tableData = reportByUnits.rows().data().toArray();
       
-      // Ambil nama unit
-      const unitText = $('#filterUnit option:selected').text() || 'All Unit';
+      // Ambil nama posisi
+      const positionText = $('#filterPosition option:selected').text() || 'All Positions';
       
       // Kirim data via POST
       $.ajax({
@@ -236,7 +312,7 @@
     });
     
     $('#resetFilter').on('click', function(){
-      $('#filterUnit').val('').trigger('change');
+      $('#filterPosition').val('').trigger('change');
       $('#filterQuartal').val('');
       $('#filterYear').val('');
       $('#filterCategoryProduct').val('').trigger('change');
@@ -287,7 +363,7 @@
     <div class="row mb-3">
       <div class="col-md-4">
         <label class="form-label">{{ lang('Unit') }}</label>
-        <select class="form-select" id="filterUnit"></select>
+        <select class="form-select" id="filterPosition\"></select>
       </div>
       <div class="col-md-4">
         <label class="form-label">{{ lang('Quartal') }}</label>
