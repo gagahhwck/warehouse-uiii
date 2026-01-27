@@ -43,7 +43,6 @@
                 $("#id").val($(this).data('id'));
                 $("#link").val($(this).data('link'));
                 $('.img-preview').attr('src', $(this).data('image'));
-                $('')
                 $("#active").val($(this).data('status'));
                 $('#button').addClass('btn btn-warning');
                 $('#button').html('{{ lang("Update") }}');
