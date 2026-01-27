@@ -56,92 +56,88 @@
       end_date: null,
     };
 
-    function loadData() {
-      showLoading();
-      $.ajax({
-        url: "{{ config('api.lms') }}" + '/warehouse-invoices?include=user,user.mapping_employee_user.employee.position_history.position,detail'+
-        (filters.employee_name ? '&filters[user_id]=' + filters.employee_name : '') +
-        (filters.employee_position ? '&user_position=' + filters.employee_position : '') +
-        (filters.order_status ? '&status=' + filters.order_status : '') +
-        (filters.start_date ? '&start_date=' + formatDateToYMD(filters.start_date) : '') +
-        (filters.end_date   ? '&end_date='   + formatDateToYMD(filters.end_date)   : '') +
-        '&get_all=true',
-        type: 'GET',
-        dataType: 'json',
-        success: function(response){
-          hideLoading();
-          const orders = response.data;
-          console.log(orders);
-
-          if (!dt_order) {
-            dt_order = $('#orderTable').DataTable({
-              data: orders,
-              columns: [
-                {
-                  data: 'invoice_number',
-                },
-                {
-                  data: null,
-                  render: function(data, type, row, meta) {
-                    const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user?.name ?? 'NAMA TIDAK DITEMUKAN';
-                    const employeeUnit = row.user?.mapping_employee_user?.employee?.position_history?.position?.detail_name ?? 'JABATAN TIDAK DITEMUKAN';
-                    return `<p class="mb-0">${employeeName}</p><small class="text-muted">${employeeUnit}</small>`;
-                  }
-                },
-                {
-                  'data': null,
-                  'render': function(data, type, row, meta) {
-                    return row.detail ? row.detail.length + ' Barang' : '0';
-                  }
-                },
-                {
-                  data: 'status',
-                  render: function(data, type, row, meta) {
-                    if (type === 'display') {
-                    return row.status_display;
-                    }
-                    return data;
-                  }
-                },
-                {
-                  data: 'created_at',
-                  render: function(data, type, row, meta) {
-                    return new Date(data).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                  }
-                },
-                {
-                  data: null,
-                  render: function(data, type, row, meta) {
-                    let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
-                    let buttons = `
-                    @permission('order-edit')
-                      <a class="btn" href="` + editUrl + `" title="Show Invoice">
-                        <i class="text-info fa-solid fa-info-circle"></i>
-                      </a>
-                    @endpermission
-                    `;
-                    return buttons;
-                  }
-                }
-              ],
-              order: [
-                [3, 'asc'],
-                [4, 'desc']
-              ],
-              displayLength: 10,
-              lengthMenu: [10, 25, 50, 100],
-              responseive: true,
-            });
-          } else {
-            dt_order.clear().rows.add(orders).draw();
-          }
-        },
-        error: function(response){
-          hideLoading();
-          toastr.error('Gagal memuat data');
+    showLoading();
+    $('#orderTable').dataTable({
+      processing: false,
+      serverSide: true,
+      searching: true,
+      ordering: true,
+      ajax: function(data, callback){
+        let page = Math.floor(data.start / data.length) + 1;
+        let keywords = data.search.value;
+        const orderColumns = {
+          0: 'invoice_number',
+          1: 'user.name',
+          2: 'created_at',
+          3: 'status',
+          4: 'total_items',
         }
-      });
-    }
+
+        let orderIndex  = data.order[0]?.column;
+        let orderDir    = data.order[0]?.dir;
+        let orderCol    = orderColumns[orderIndex];
+
+        $.ajax({
+            url: "{{ config('api.lms') }}/warehouse-invoices",
+            data: {
+                page: page,
+                per_page: data.length,
+                include: 'user,user.mapping_employee_user.employee.position_history.position,detail',
+
+                // filters
+                ...(filters.employee_name && { 'filters[user_id]': filters.employee_name }),
+                ...(filters.employee_position && { user_position: filters.employee_position }),
+                ...(filters.order_status && { status: filters.order_status }),
+                ...(filters.start_date && { start_date: formatDateToYMD(filters.start_date) }),
+                ...(filters.end_date && { end_date: formatDateToYMD(filters.end_date) }),
+                ...(keywords && { q: keywords }),
+                ...(orderCol && { sort: orderCol }),
+                ...(orderDir && { order: orderDir }),
+            },
+            type: 'GET',
+            dataType: 'json',
+            success: function (res) {
+              console.log(res);
+              hideLoading();
+              callback({
+                  draw: data.draw,
+                  recordsTotal: res.total,
+                  recordsFiltered: res.total,
+                  data: res.data
+              });
+            }
+        });   
+      },
+      columns: [
+        {title: "Invoice", data: 'invoice_number', orderable: false },
+        { title: "Created By", data: '', orderable: false, render: function(data, type, row, meta) {
+            const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user?.name ?? 'NAMA TIDAK DITEMUKAN';
+            const employeeUnit = row.user?.mapping_employee_user?.employee?.position_history?.position?.detail_name ?? 'JABATAN TIDAK DITEMUKAN';
+            return `<p class="mb-0">${employeeName}</p><small class="text-muted">${employeeUnit}</small>`;
+          } 
+        },
+        { title: "Created At", data: 'created_at_frmtd', orderable: true },
+        { title: "Status", data: 'status_display', orderable: true },
+        { title: "Total Items", data: 'detail.length', orderable: false },
+        { title: "Actions", data: null, render: function(data, type, row, meta) {
+            let editUrl = "{{ route('order.edit', ':invoice_number') }}".replace(':invoice_number', row.invoice_number);
+            let buttons = `
+            @permission('order-edit')
+              <a class="btn" href="` + editUrl + `" title="Show Invoice">
+                <i class="text-info fa-solid fa-info-circle"></i>
+              </a>
+            @endpermission
+            `;
+            return buttons;
+          } 
+        }
+      ],
+      order: [
+        [3, 'asc'],
+        [2, 'desc']
+      ],
+    });
+
     $('#employeeName').select2(data_select2({
       placeholder: 'Select',
       url: "{{ config('api.gw') }}" + '/users?include=mapping_employee_user.employee&role=Staff&filters[status]=1',
@@ -212,7 +208,7 @@
       filters.order_status    = $('#orderStatus').val();
       filters.start_date      = $start.val();
       filters.end_date        = $end.val();
-      loadData();
+      $('#orderTable').DataTable().ajax.reload();
     });
 
     $('#resetFilter').on('click', function() {
@@ -226,10 +222,8 @@
       $('#orderStatus').val(null).trigger('change');
       $start.val('');
       $end.val('');
-      loadData();
+      $('#orderTable').DataTable().ajax.reload();
     });
-
-    loadData();
   });
 </script>
 @endsection
@@ -279,14 +273,6 @@
     <div class="card-datatable table-responsive">
       <table class="table table-bordered" id="orderTable">
         <thead class="table-maritime">
-          <tr>
-            <th>{{ lang('Invoice') }}</th>
-            <th>{{ lang('Created By') }}</th>
-            <th>{{ lang('Total Items') }}</th>
-            <th>{{ lang('Status') }}</th>
-            <th>{{ lang('Created At') }}</th>
-            <th>{{ lang('Actions') }}</th>
-          </tr>
         </thead>
       </table>
     </div>
