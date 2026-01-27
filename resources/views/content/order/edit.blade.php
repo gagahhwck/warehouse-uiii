@@ -372,7 +372,7 @@
             <div class="d-flex border rounded position-relative pe-0">
               <div class="row w-100 m-0 p-3">
                 <div class="col-md-6 col-12 mb-md-0 mb-3 ps-md-0">
-                  <p class="mb-2 repeater-title">{{ lang("Item Name") }}</p>
+                  <p class="mb-2 repeater-title">{{ lang("Item Name and Detail") }}</p>
                   <p>{{ $item->warehouse->product_name ?? lang("No Product Name") }}</p>
                   <p>{{ $item->warehouse->product_detail ?? lang("No Product Detail") }}</p>
                 </div>
