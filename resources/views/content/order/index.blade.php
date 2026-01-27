@@ -109,7 +109,7 @@
         });   
       },
       columns: [
-        {title: "Invoice", data: 'invoice_number', orderable: false },
+        { title: "Invoice", data: 'invoice_number', orderable: false },
         { title: "Created By", data: '', orderable: false, render: function(data, type, row, meta) {
             const employeeName = row.user?.mapping_employee_user?.employee?.fullname ?? row.user?.name ?? 'NAMA TIDAK DITEMUKAN';
             const employeeUnit = row.user?.mapping_employee_user?.employee?.position_history?.position?.detail_name ?? 'JABATAN TIDAK DITEMUKAN';
