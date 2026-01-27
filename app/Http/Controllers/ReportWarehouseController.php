@@ -19,11 +19,7 @@ class ReportWarehouseController extends Controller
       case 'order-report-by-units':
         return view('content.report.order-by-units');
         break;
-      
-      case 'report-by-position-units':
-        return view('content.report.order-by-position-units');
-        break;
-      
+
       case 'warehouse-reports':
         return view('content.report.stock-reports');
         break;
@@ -62,38 +58,6 @@ class ReportWarehouseController extends Controller
 
       // Export
       return Excel::download(new ExportOrderByUnits($data, $filters, $unitName, $filterByText), $filename);
-    } catch (\Exception $e) {
-      return response()->json([
-        'success' => false,
-        'message' => 'Export failed: ' . $e->getMessage()
-      ], 500);
-    }
-  }
-
-  public function exportOrderByPositions(Request $request)
-  {
-    try {
-      // Ambil data dari request (data yang dikirim dari DataTable)
-      $data = $request->input('data', []);
-      $filters = $request->input('filters', []);
-      $positionName = $request->input('position_name', 'All Positions');
-
-      // Validasi data
-      if (empty($data)) {
-        return response()->json([
-          'success' => false,
-          'message' => 'No data to export'
-        ], 400);
-      }
-
-      // Ambil nama user dari session
-      $filterByText = 'Admin Gudang';
-
-      // Generate filename
-      $filename = 'Laporan Gudang Berdasarkan Posisi ' . date('Y-m-d_His') . '.xlsx';
-
-      // Export
-      return Excel::download(new ExportOrderByPositions($data, $filters, $positionName, $filterByText), $filename);
     } catch (\Exception $e) {
       return response()->json([
         'success' => false,

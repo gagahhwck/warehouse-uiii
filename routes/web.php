@@ -62,7 +62,6 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
   Route::post('/reports/export-order-by-units', [ReportWarehouseController::class, 'exportOrderByUnits'])->name('reports.export-order-by-units');
-  Route::post('/reports/export-order-by-positons', [ReportWarehouseController::class, 'exportOrderByPositions'])->name('reports.export-order-by-positions');
   Route::post('/reports/export-warehouse-report', [ReportWarehouseController::class, 'exportWarehouseReport'])->name('reports.export-warehouse-report');
   Route::post('/reports/export-stock-book-report', [ReportWarehouseController::class, 'exportStockBookReport'])->name('reports.export-stock-book-report');
   Route::get('/document-history', [DocumentHistoryController::class, 'index'])->name('document-history.index');

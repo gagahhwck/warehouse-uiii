@@ -58,67 +58,67 @@
     });
   }
 
-  function initReportByUnitsTable() {
-    showLoading();
-    $.ajax({
-      url: "{{ config('api.lms') }}" + "/invoice-detail/report-by-unit" +
-        `?work_location_id=${filter.unit || ''}` +
-        `&product_quartal=${filter.quartal || ''}` +
-        `&product_year=${filter.year || ''}` +
-        `&product_category=${filter.category_product || ''}` +
-        `&start_date=${filter.start_date || ''}` +
-        `&end_date=${filter.end_date || ''}`,
-      type: "GET",
-      dataType: "json",
-      success: function(res){
-        hideLoading();
-        const data = res.data;
-        console.log(data);
-        if (!reportByUnits) {
-          reportByUnits = $('#report-by-units-table').DataTable({
-            data: data,
-            columns: [
-              { data: 'checkout_date', render: function(data, type, row) {
-                  const date = new Date(data);
-                  const options = { year: 'numeric', month: 'long', day: 'numeric' };
-                  return date.toLocaleDateString('id-ID', options);
-                }
-              },
-              { data: 'invoice_number'},
-              { 
-                data: null,
-                render: function(data, type, row) {
-                  return `<p class="mb-0 fw-bold">${data.customer_name}</p><span class="text-muted">${data.customer_position || '-'}</span>`;
-                }
-              },
-              { data: 'product_name' },
-              { data: 'quantity', className: 'text-center' },
-              { data: 'unit_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
-              { data: 'total_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
-              { data: 'quartal', className: 'text-center' },
-              { data: 'year', className: 'text-center' },
-            ],
-            destroy: true,
-            lengthMenu: [10, 25, 50, 100],
-            pageLength: 10,
-          });
-        } else {
-          reportByUnits.clear().rows.add(data).draw();
-        }
+  // function initReportByUnitsTable() {
+  //   showLoading();
+  //   $.ajax({
+  //     url: "{{ config('api.lms') }}" + "/invoice-detail/report-by-unit" +
+  //       `?work_location_id=${filter.unit || ''}` +
+  //       `&product_quartal=${filter.quartal || ''}` +
+  //       `&product_year=${filter.year || ''}` +
+  //       `&product_category=${filter.category_product || ''}` +
+  //       `&start_date=${filter.start_date || ''}` +
+  //       `&end_date=${filter.end_date || ''}`,
+  //     type: "GET",
+  //     dataType: "json",
+  //     success: function(res){
+  //       hideLoading();
+  //       const data = res.data;
+  //       console.log(data);
+  //       if (!reportByUnits) {
+  //         reportByUnits = $('#report-by-units-table').DataTable({
+  //           data: data,
+  //           columns: [
+  //             { data: 'checkout_date', render: function(data, type, row) {
+  //                 const date = new Date(data);
+  //                 const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  //                 return date.toLocaleDateString('id-ID', options);
+  //               }
+  //             },
+  //             { data: 'invoice_number'},
+  //             { 
+  //               data: null,
+  //               render: function(data, type, row) {
+  //                 return `<p class="mb-0 fw-bold">${data.customer_name}</p><span class="text-muted">${data.customer_position || '-'}</span>`;
+  //               }
+  //             },
+  //             { data: 'product_name' },
+  //             { data: 'quantity', className: 'text-center' },
+  //             { data: 'unit_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
+  //             { data: 'total_price', className: 'text-end', render: $.fn.dataTable.render.number('.', ',', 0) },
+  //             { data: 'quartal', className: 'text-center' },
+  //             { data: 'year', className: 'text-center' },
+  //           ],
+  //           destroy: true,
+  //           lengthMenu: [10, 25, 50, 100],
+  //           pageLength: 10,
+  //         });
+  //       } else {
+  //         reportByUnits.clear().rows.add(data).draw();
+  //       }
         
-        // Enable export button jika ada data
-        if (data.length > 0) {
-          $('#exportExcel').prop('disabled', false);
-        } else {
-          $('#exportExcel').prop('disabled', true);
-        }
-      },
-      error: function(err){
-        hideLoading();
-        console.log(err);
-      }
-    });
-  }
+  //       // Enable export button jika ada data
+  //       if (data.length > 0) {
+  //         $('#exportExcel').prop('disabled', false);
+  //       } else {
+  //         $('#exportExcel').prop('disabled', true);
+  //       }
+  //     },
+  //     error: function(err){
+  //       hideLoading();
+  //       console.log(err);
+  //     }
+  //   });
+  // }
 
   $(document).ready(function(){
     $('#applyFilter').prop('disabled', true);

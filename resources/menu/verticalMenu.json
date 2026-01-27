@@ -33,12 +33,6 @@
           "url" : "/reports?type=order-report-by-units"
         },
         {
-          "name" : "Order report by Position Units",
-          "slug" : "reports.report-by-position-units",
-          "permission" : "report-by-position-units-list",
-          "url" : "/reports?type=report-by-position-units"
-        },
-        {
           "name" : "Warehouse Reports",
           "slug" : "reports.warehouse-reports",
           "permission" : "warehouse-report-list",
