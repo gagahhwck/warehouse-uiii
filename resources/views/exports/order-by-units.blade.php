@@ -14,20 +14,29 @@
         <tr>
             <th style="font-weight: bold;">Filter Date</th>
             <th colspan="8">: 
-                @if($filters['start_date'] && $filters['end_date'])
-                    {{ date('d-m-Y', strtotime($filters['start_date'])) }} s/d {{ date('d-m-Y', strtotime($filters['end_date'])) }}
+                @php
+                    $startDate = $filters['start_date'] ?? null;
+                    $endDate   = $filters['end_date'] ?? null;
+                @endphp
+
+                @if($startDate && $endDate)
+                    {{ date('d-m-Y', strtotime($startDate)) }} s/d {{ date('d-m-Y', strtotime($endDate)) }}
                 @else
                     All Date
                 @endif
             </th>
         </tr>
         <tr>
-            <th style="font-weight: bold;">Unit Kerja</th>
-            <th colspan="8">: {{ $unitName ?? 'All Unit' }}</th>
+            <th style="font-weight: bold;">Lokasi Kerja</th>
+            <th colspan="8">: {{ $work_location_name ?? 'All Work Locations' }}</th>
+        </tr>
+        <tr>
+            <th style="font-weight: bold;">Jabatan</th>
+            <th colspan="8">: {{ $position_name ?? 'All Positions' }}</th>
         </tr>
         <tr>
             <th style="font-weight: bold;">Filter by</th>
-            <th colspan="8">: {{ session('user')->name ?? 'Admin Gudang' }}</th>
+            <th colspan="8">: {{ $filterBy ?? 'Admin Gudang' }}</th>
         </tr>
         <!-- Empty Row -->
         <tr>
@@ -56,8 +65,8 @@
             <td style="text-align: center; border: 1px solid #000;">{{ $item['quantity'] }}</td>
             <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['unit_price'], 0, ',', '.') }}</td>
             <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['total_price'], 0, ',', '.') }}</td>
-            <td style="text-align: center; border: 1px solid #000;">{{ $item['quartal'] }}</td>
-            <td style="text-align: center; border: 1px solid #000;">{{ $item['year'] }}</td>
+            <td style="text-align: center; border: 1px solid #000;">{{ $item['quartal'] ?? '' }}</td>
+            <td style="text-align: center; border: 1px solid #000;">{{ $item['year'] ?? '' }}</td>
         </tr>
         @endforeach
     </tbody>

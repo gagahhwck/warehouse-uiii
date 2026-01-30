@@ -40,7 +40,8 @@ class ReportWarehouseController extends Controller
       // Ambil data dari request (data yang dikirim dari DataTable)
       $data = $request->input('data', []);
       $filters = $request->input('filters', []);
-      $unitName = $request->input('unit_name', 'All Unit');
+      $work_location_name = $request->input('work_location_name', 'All Work Locations');
+      $position_name = $request->input('position_name', 'All Positions');
 
       // Validasi data
       if (empty($data)) {
@@ -57,7 +58,7 @@ class ReportWarehouseController extends Controller
       $filename = 'Laporan Gudang Berdasarkan Unit Kerja ' . date('Y-m-d_His') . '.xlsx';
 
       // Export
-      return Excel::download(new ExportOrderByUnits($data, $filters, $unitName, $filterByText), $filename);
+      return Excel::download(new ExportOrderByUnits($data, $filters, $work_location_name, $position_name, $filterByText), $filename);
     } catch (\Exception $e) {
       return response()->json([
         'success' => false,

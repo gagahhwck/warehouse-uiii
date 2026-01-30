@@ -14,14 +14,16 @@ class ExportOrderByUnits implements FromView, WithEvents
 {
     protected $filters;
     protected $data;
-    protected $unitName;
+    protected $work_location_name;
+    protected $position_name;
     protected $filterBy;
 
-    public function __construct($data, $filters, $unitName = null, $filterBy = null)
+    public function __construct($data, $filters, $work_location_name = null, $position_name = null, $filterBy = null)
     {
         $this->data = $data;
         $this->filters = $filters;
-        $this->unitName = $unitName;
+        $this->work_location_name = $work_location_name;
+        $this->position_name = $position_name;
         $this->filterBy = $filterBy;
     }
 
@@ -30,7 +32,8 @@ class ExportOrderByUnits implements FromView, WithEvents
         return view('exports.order-by-units', [
             'data' => $this->data,
             'filters' => $this->filters,
-            'unitName' => $this->unitName,
+            'work_location_name' => $this->work_location_name,
+            'position_name' => $this->position_name,
             'filterBy' => $this->filterBy,
         ]);
     }
@@ -70,7 +73,7 @@ class ExportOrderByUnits implements FromView, WithEvents
                 $sheet->getStyle('A2:A5')->getFont()->setBold(true);
 
                 // Style table header (row 7)
-                $sheet->getStyle('A7:I7')->applyFromArray([
+                $sheet->getStyle('A8:I8')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'color' => ['rgb' => '000000'],
@@ -94,7 +97,7 @@ class ExportOrderByUnits implements FromView, WithEvents
                 // Style data rows (from row 8 to end)
                 if ($highestRow >= 8) {
                     // Border for all data cells
-                    $sheet->getStyle('A7:I' . $highestRow)->applyFromArray([
+                    $sheet->getStyle('A8:I' . $highestRow)->applyFromArray([
                         'borders' => [
                             'allBorders' => [
                                 'borderStyle' => Border::BORDER_THIN,
