@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class DashboardController extends Controller
 {
-    public function index(Request $request)
+  // Display a listing of the resource.
+  //  *
+  //  * @return \Illuminate\Http\Response
+  //  */
+    public function index()
     {
       return view('content.dashboard.index');
     }
