@@ -398,8 +398,8 @@
           </div>
           @endforeach
           <label class="form-label">{{ lang("Description") }}</label>
-          @if ($data->reason)
-            <p>{!! $data->reason !!}</p>
+          @if ($data->notes)
+            <p>{!! $data->notes !!}</p>
           @endif
         </div>
         <div class="text-end">
