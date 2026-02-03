@@ -14,9 +14,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\DetailitemController;
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\SublocationController;
 use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\SourceincomeController;
+use App\Http\Controllers\StoreSettingController;
 use App\Http\Controllers\NewsWarehouseController;
 use App\Http\Controllers\WarehouseCodeController;
 use App\Http\Controllers\DocumentHistoryController;
@@ -37,11 +39,8 @@ Route::post('/saml/acs', [SAMLController::class, 'acs'])->withoutMiddleware([\Ap
 Route::get('/saml/metadata', [SAMLController::class, 'metadata']);
 Route::get('/saml/logout', [SAMLController::class, 'logout']);
 
-Route::get('inventory/detail/{number_inventory}', [InventoryController::class, 'detail'])->name('inventory.detail');
-
 Route::group(['middleware' => ['web', 'guest']], function () {
   Route::get('/login', [AuthController::class, 'index'])->name('login');
-  Route::post('/login', [AuthController::class, 'login'])->name('login.login');
 });
 
 Route::group(['middleware' => ['web', 'auth']], function () {
@@ -59,13 +58,16 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::get('/order/{invoice}/pdf', [OrderController::class, 'pdf'])->name('order.pdf');
   Route::post('/order/{id}', [OrderController::class, 'approved'])->name('approved');
   Route::resource('order', OrderController::class)->except('create', 'store');
-  Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',);
+  Route::resource('banner', NewsWarehouseController::class)->except('create', 'show', 'edit', 'update',)->name('index', 'settings.banner');
   Route::resource('/warehouse-codes', WarehouseCodeController::class)->except('create','show','edit','update');
   Route::get('/reports', [ReportWarehouseController::class, 'index'])->name('reports.index');
-  Route::get('/report-detail/{id}', [ReportWarehouseController::class, 'detail'])->name('report.detail');
+  Route::post('/reports/export-order-by-units', [ReportWarehouseController::class, 'exportOrderByUnits'])->name('reports.export-order-by-units');
+  Route::post('/reports/export-warehouse-report', [ReportWarehouseController::class, 'exportWarehouseReport'])->name('reports.export-warehouse-report');
+  Route::post('/reports/export-stock-book-report', [ReportWarehouseController::class, 'exportStockBookReport'])->name('reports.export-stock-book-report');
   Route::get('/document-history', [DocumentHistoryController::class, 'index'])->name('document-history.index');
   Route::get('/document-history/export', [DocumentHistoryController::class, 'export'])->name('document-history.export');
   Route::get('/document-history/print', [DocumentHistoryController::class, 'print'])->name('document-history.print');
   Route::get('/document-history/word', [DocumentHistoryController::class, 'word'])->name('document-history.word');
-  Route::get('/export-warehouse-card/{id}', [WarehouseController::class, 'export'])->name('export-warehouse-card');
+  Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
+  Route::get('/store-settings', [StoreSettingController::class, 'index'])->name('settings.store-settings');
 });

@@ -20,21 +20,21 @@ class UnitsController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/units', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/units', request()->all()));
         // dd($response);
         return view('content.units.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/units', $request->all());
+        $response = http_request('post',config('api.lms'). '/units', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($id)
     {
-        $response = http_request('delete', '/units/' . $id);
+        $response = http_request('delete',config('api.lms'). '/units/' . $id);
         return response()->json($response->json(), $response->status());
     }
 }

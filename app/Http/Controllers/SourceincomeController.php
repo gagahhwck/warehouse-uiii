@@ -20,20 +20,20 @@ class SourceincomeController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/sourceincome', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/sourceincome', request()->all()));
         return view('content.source-income.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/sourceincome', $request->all());
+        $response = http_request('post',config('api.lms'). '/sourceincome', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($sources_code)
     {
-        $response = http_request('delete', '/sourceincome/' . $sources_code);
+        $response = http_request('delete',config('api.lms'). '/sourceincome/' . $sources_code);
         return response()->json($response->json(), $response->status());
     }
 }

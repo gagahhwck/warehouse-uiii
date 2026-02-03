@@ -6,6 +6,8 @@ use App\Exports\warehouseCard;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
+use function Laravel\Prompts\error;
+
 class WarehouseController extends Controller
 {
   /**
@@ -15,8 +17,7 @@ class WarehouseController extends Controller
    */
   public function index()
   {
-    $response = json_decode(http_request('get', '/warehouse', array_merge(['include' => 'units,category'], request()->all())));
-    return view('content.warehouse.index', compact('response'));
+    return view('content.warehouse.index');
   }
 
   /**
@@ -48,8 +49,8 @@ class WarehouseController extends Controller
    */
   public function show($id)
   {
-    $data = json_decode(http_request('get', '/warehouse/' . $id .'/show', request()->all()));
-    return view('content.warehouse.card', compact('data'));
+    $data = json_decode(http_request('get',config('api.lms'). '/warehouse/' . $id .'/card'));
+    return error(404, 'Not Found');
   }
 
   /**
@@ -60,7 +61,7 @@ class WarehouseController extends Controller
    */
   public function edit($id)
   {
-    $warehouse = json_decode(http_request('get', '/warehouse/' . $id, request()->all()))->data;
+    $warehouse = json_decode(http_request('get',config('api.lms'). '/warehouse/' . $id))->data;
     return view('content.warehouse.edit', compact('warehouse'));
   }
 
@@ -84,14 +85,7 @@ class WarehouseController extends Controller
    */
   public function destroy($id)
   {
-    $response = http_request('delete', '/warehouse/' . $id);
+    $response = http_request('delete',config('api.lms'). '/warehouse/' . $id);
     return response()->json($response->json(), $response->status());
-  }
-
-  public function export($id)
-  {
-    ini_set('memory_limit', '-1');
-    $data = json_decode(http_request('get', '/warehouse/'.$id .'/show', request()->all()));
-    return Excel::download(new warehouseCard($data), 'Kartu Barang-'.$data->warehouse->name.'-'.date('now').'.xlsx');
   }
 }

@@ -20,20 +20,20 @@ class LocationController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/location', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/location', request()->all()));
         return view('content.location.index', compact('response'));
     }
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/location', $request->all());
+        $response = http_request('post',config('api.lms'). '/location', $request->all());
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
 
     public function destroy($location_code)
     {
-        $response = http_request('delete', '/location/' . $location_code);
+        $response = http_request('delete',config('api.lms'). '/location/' . $location_code);
         return response()->json($response->json(), $response->status());
     }
 }

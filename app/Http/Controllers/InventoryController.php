@@ -23,7 +23,7 @@ class InventoryController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/inventory', array_merge([
+        $response = json_decode(http_request('get',config('api.lms'). '/inventory', array_merge([
             'include' => 'source_income,location,sub_location,type_item,item_detail,item_year'
         ], request()->all())));
         return view('content.inventory.index', compact('response'));
@@ -36,7 +36,7 @@ class InventoryController extends Controller
 
     public function store(Request $request)
     {
-        $response = http_request('post', '/inventory', $request->all(), ['image' => $request->image]);
+        $response = http_request('post',config('api.lms'). '/inventory', $request->all(), ['image' => $request->image]);
         $result = json_decode($response->getBody());
         return response()->json($result, $response->status());
     }
@@ -50,25 +50,25 @@ class InventoryController extends Controller
 
     public function print($inventory_number)
     {
-        $inventory = json_decode(http_request('get', '/inventory/' . $inventory_number, request()->all()))->data;
+        $inventory = json_decode(http_request('get',config('api.lms'). '/inventory/' . $inventory_number, request()->all()))->data;
         return view('content.inventory.print', compact('inventory'));
     }
 
     public function edit($inventory_number)
     {
-        $inventory = json_decode(http_request('get', '/inventory/' . $inventory_number, request()->all()))->data;
+        $inventory = json_decode(http_request('get',config('api.lms'). '/inventory/' . $inventory_number, request()->all()))->data;
         return view('content.inventory.edit', compact('inventory'));
     }
 
     public function detail($inventory_number)
     {
-        $item = json_decode(http_request('get', '/inventory/' . $inventory_number, request()->all()))->data;
+        $item = json_decode(http_request('get',config('api.lms'). '/inventory/' . $inventory_number, request()->all()))->data;
         return view('content.inventory.detail', compact('item'));
     }
 
     public function destroy($id)
     {
-        $response = http_request('delete', '/inventory/' . $id);
+        $response = http_request('delete',config('api.lms'). '/inventory/' . $id);
         return response()->json($response->json(), $response->status());
     }
 

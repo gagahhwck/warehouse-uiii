@@ -13,7 +13,7 @@ class NewsWarehouseController extends Controller
      */
     public function index()
     {
-        $response = json_decode(http_request('get', '/content-warehouse', request()->all()));
+        $response = json_decode(http_request('get',config('api.lms'). '/content-warehouse', request()->all()));
         return view('content.banner.index', compact('response'));
     }
 

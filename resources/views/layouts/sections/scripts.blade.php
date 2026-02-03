@@ -27,20 +27,21 @@
 <script src="{{asset('assets/vendor/libs/datatables-rowgroup/datatables.rowgroup.js')}}"></script>
 <script src="{{asset('assets/vendor/libs/datatables-rowgroup-bs5/rowgroup.bootstrap5.js')}}"></script>
 <!-- Form Validation -->
-<script src="{{asset('assets/vendor/libs/formvalidation/dist/js/FormValidation.min.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/formvalidation/dist/js/plugins/Bootstrap5.min.js')}}"></script>
-<script src="{{asset('assets/vendor/libs/formvalidation/dist/js/plugins/AutoFocus.min.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables/jquery.dataTables.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-responsive/datatables.responsive.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-buttons/datatables-buttons.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/jszip/jszip.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/pdfmake/pdfmake.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-buttons/buttons.html5.js')}}"></script>
-<script src="{{ asset('assets/vendor/libs/datatables-buttons/buttons.print.js')}}"></script>
-
+<script src="{{asset('assets/vendor/libs/datatables/jquery.dataTables.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-responsive/datatables.responsive.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-checkboxes-jquery/datatables.checkboxes.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-buttons/datatables-buttons.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/jszip/jszip.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/pdfmake/pdfmake.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-buttons/buttons.html5.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/datatables-buttons/buttons.print.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/bootstrap-datepicker/bootstrap-datepicker.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/bootstrap-daterangepicker/bootstrap-daterangepicker.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/jquery-timepicker/jquery-timepicker.js')}}"></script>
+<script src="{{asset('assets/vendor/libs/pickr/pickr.js')}}"></script>
 @yield('vendor-script')
 <!-- END: Page Vendor JS-->
 <!-- BEGIN: Theme JS-->
@@ -49,6 +50,7 @@
 <script>
     const apiUrl = "{{ config('setting.api_url_js') }}";
     const apiKey = "{{ config('setting.api_key') }}";
+    const minioUrl = "{{ config('filesystems.disks.s3.endpoint') . '/' . config('filesystems.disks.s3.bucket') }}"
     const authorization = "{{ session('token') }}";
     const csrfToken = "{{ csrf_token() }}";
     $.ajaxSetup({
@@ -83,6 +85,24 @@
         "decimal": ",",
         "thousands": "."
     };
+
+    function formatRupiah(amount) {
+        if (!amount || amount === 0) return 'Rp 0';
+        
+        const numberString = amount.toString().replace(/[^,\d]/g, '');
+        const split = numberString.split(',');
+        const remainder = split[0].length % 3;
+        let rupiah = split[0].substr(0, remainder);
+        const thousands = split[0].substr(remainder).match(/\d{3}/gi);
+        
+        if (thousands) {
+        const separator = remainder ? '.' : '';
+        rupiah += separator + thousands.join('.');
+        }
+        
+        rupiah = split[1] !== undefined ? rupiah + ',' + split[1] : rupiah;
+        return 'Rp ' + rupiah;
+    }
 
     function data_select2(object) {
         object = object || {
@@ -264,267 +284,6 @@
         };
     }
 
-    function tiny_editor(element) {
-        var default_font = "Halyard Text"
-        tinymce.init({
-            selector: element,
-            style_formats: [
-                {
-                    title: 'First Line',
-                    selector: 'p',
-                    styles: {
-                        'text-indent': '0.5in'
-                    }
-                },
-                {
-                    title: 'Add Space After',
-                    selector: 'p',
-                    styles: {
-                        'margin-bottom': '1.5rem'
-                    }
-                },
-                {
-                    title: 'Remove Space After',
-                    selector: 'p',
-                    styles: {
-                        'margin-bottom': '0rem'
-                    }
-                },
-                {
-                    title: 'Add Space Before',
-                    selector: 'p',
-                    styles: {
-                        'margin-top': '1.5rem'
-                    }
-                },
-                {
-                    title: 'Remove Space Before',
-                    selector: 'p',
-                    styles: {
-                        'margin-top': '0rem'
-                    }
-                },
-            ],
-            style_formats_merge: true,
-            table_sizing_mode: 'relative',
-            height: "700",
-            theme: 'silver',
-            content_style: `
-                @font-face {
-                    font-family: "Halyard Text";
-                    src: url("/assets/vendor/fonts/halyard/HalyardText-Reg 2.otf") format("opentype");
-                }
-                body {
-                  font-family: ${default_font};
-                  font-size: 11pt;
-                }
-            `,
-            plugins: 'template autoresize anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount code',
-            toolbar: 'template undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
-            templates: [
-                {
-                    title: 'Header Internal Memo',
-                    description: 'Header Logo UIII with Internal Memo',
-                    content: `
-                        <header>
-                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        <td width="50%">
-                                            <img class="image_resized" style="height: 75.4375px; width: 292.966px;" src="/logo/logo-uiii.png">
-                                        </td>
-                                        <td style="text-align: right;" valign="middle" width="50%">
-                                            <h2 style="color: grey; font-size: 28pt;">Internal Memo</h2>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </header>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Header Address',
-                    description: 'Header Logo UIII with Address',
-                    content: `
-                        <header style="text-align: center;">
-                            <img width="100%" src="/assets/img/header.png" alt="header">
-                        </header>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Title Center With Number Letter',
-                    description: 'Title Center With Number Letter',
-                    content: `
-                        <p style="margin-bottom: 1rem; text-align: center;">
-                            <strong style="font-size: 14pt; text-transform: uppercase;">
-                                <u>[letter_name]</u>
-                            </strong><br>
-                            Nomor : [classification_code]-[sequence_number]/[position_code]/UIII/[letter_code]/[month]/[year]
-                        </p>
-                        <p style="margin-bottom: 0rem;">Kepada Yth.<br><strong>..........</strong></p>
-                        <p style="margin-top: 0rem; margin-bottom: 0rem;">di</p>
-                        <p style="margin-top: 0rem; text-indent: 0.5in;">..........</p>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Form Header 1',
-                    description: 'Form Header 1',
-                    content: `
-                        <p>
-                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="60%">
-                                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td style="vertical-align: top;" width="100px">Nomor</td>
-                                                        <td style="vertical-align: top;" width="15px">:</td>
-                                                        <td style="text-align: justify; vertical-align: top;">
-                                                            [classification_code]-[sequence_number]/[position_code]/UIII/[letter_code]/[month]/[year]
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td style="vertical-align: top;" width="100px">Lampiran</td>
-                                                        <td style="vertical-align: top;" width="15px">:</td>
-                                                        <td style="text-align: justify; vertical-align: top;">......</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td style="vertical-align: top;" width="100px">Hal</td>
-                                                        <td style="vertical-align: top;" width="15px">:</td>
-                                                        <td style="text-align: justify; vertical-align: top;">[subject]</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                        <td style="vertical-align: top;" width="40%">
-                                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td style="text-align: right; vertical-align: top;">[letter_date]</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </p>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Form Header 2',
-                    description: 'Form Header 2',
-                    content: `
-                        <p>
-                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="80px">Yth</td>
-                                        <td style="vertical-align: top;" width="5px">:</td>
-                                        <td style="text-align: justify; vertical-align: top;">.........</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="80px">Dari</td>
-                                        <td style="vertical-align: top;" width="5px">:</td>
-                                        <td style="text-align: justify; vertical-align: top;">[position_name]</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="80px">Perihal</td>
-                                        <td style="vertical-align: top;" width="5px">:</td>
-                                        <td style="text-align: justify; vertical-align: top;">[subject]</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="80px">Lampiran</td>
-                                        <td style="vertical-align: top;" width="5px">:</td>
-                                        <td style="text-align: justify; vertical-align: top;">..........</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="vertical-align: top;" width="80px">Tanggal</td>
-                                        <td style="vertical-align: top;" width="5px">:</td>
-                                        <td style="text-align: justify; vertical-align: top;">[letter_date]</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </p>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Body Letter',
-                    description: 'Body Letter',
-                    content: `
-                        <p style="margin-top:1.5rem; margin-bottom:1,5rem;"><em>Assalamu’alaikum w. w.,</em></p>
-                        <p style="text-indent: 0.5in;">..........</p>
-                        <p style="margin-top:1.5rem; margin-bottom:1,5rem;"><em>Wassalamu’alaikum w. w.,</em></p>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Form',
-                    description: 'Form',
-                    content: `
-                        <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                            <tbody>
-                                <tr>
-                                    <td style="vertical-align: top;" width="48px">&emsp;</td>
-                                    <td style="vertical-align: top;" width="100px">Hari, Tanggal</td>
-                                    <td style="vertical-align: top;" width="15px">:</td>
-                                    <td style="text-align: justify; vertical-align: top;">......</td>
-                                </tr>
-                                <tr>
-                                    <td style="vertical-align: top;" width="48px">&emsp;</td>
-                                    <td style="vertical-align: top;" width="100px">Waktu</td>
-                                    <td style="vertical-align: top;" width="15px">:</td>
-                                    <td style="text-align: justify; vertical-align: top;">......</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p></p>
-                    `
-                },
-                {
-                    title: 'Signature',
-                    description: 'Signature',
-                    content: `
-                        <p>
-                            <table style="border-collapse: collapse; width: 100%;" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        <td style="text-align: center; vertical-align: top;" width="50%"> </td>
-                                        <td style="text-align: center; vertical-align: top;" width="50%">
-                                            <p style="margin-top: 0px;">Hormat Kami<br>[position_name]</p>
-                                            <p><strong>[qrcode]</strong></p>
-                                            <p><strong><u>[user_name]</u></strong></p>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </p>
-                        <p></p>
-                    `
-                },
-            ],
-            autoresize_on_init: true,
-            image_advtab: true ,
-            relative_urls: false,
-            remove_script_host: false,
-            entity_encoding: 'raw',
-            forced_root_block: false,
-            font_family_formats: "Halyard Text=Halyard Text;Andale Mono=andale mono,times; Arial=arial,helvetica,sans-serif; Arial Black=arial black; Bookman Old Style=bookman old style; Comic Sans MS=comic sans ms,sans-serif; Courier New=courier new,courier; Georgia=georgia,palatino; Helvetica=helvetica; Impact=impact,chicago; Tahoma=tahoma,arial,helvetica,sans-serif; Times New Roman=times new roman,times; Trebuchet MS=trebuchet ms,geneva; Verdana=verdana,geneva;",
-            font_size_formats: '8pt 10pt 11pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt',
-            setup: function(ed) {
-                ed.on('init', function(e) {
-                    ed.execCommand("fontName", false, `${default_font}`);
-                });
-            }
-        });
-    }
-
     function ajax_remove(element, callback) {
         $(element).click(function(event) {
             event.preventDefault();
@@ -684,26 +443,12 @@
         });
     }
 
-    function loading(){
-      Swal.fire({
-          title: 'Please Wait !',
-          allowOutsideClick: false,
-          allowEscapeKey: false,
-          didOpen: () => {
-              Swal.showLoading();
-          },
-      });
+    function showLoading() {
+      $('#loadingOverlay').fadeIn(200);
     }
 
-    function checking(){
-      Swal.fire({
-          title: 'Checking Authentication!',
-          allowOutsideClick: false,
-          allowEscapeKey: false,
-          didOpen: () => {
-              Swal.showLoading();
-          },
-      });
+    function hideLoading() {
+      $('#loadingOverlay').fadeOut(200);
     }
 
     function submit_passphrase(form, formData, redirect) {
@@ -942,8 +687,12 @@
 
 @if (session('token'))
     <script>
+        const notification = [
+          'App\\Notifications\\LogisticNotification',
+        ];
+
         $.ajax({
-            url: apiUrl + '/notification',
+            url: "{{ config('api.gw') }}" + '/notification',
             type: 'GET',
             headers: {
                 'Authorization': 'Bearer ' + authorization,
@@ -954,7 +703,14 @@
                     if (response.data.length > 0) {
                         let count_notification = 0;
                         $.each(response.data, function(key, item) {
-                          if (item.type == 'App\\Notifications\\LogisticNotification') {
+                          if (notification.includes(item.type)) {
+                              var $name = item.data.name || 'User';
+                              if (typeof item.data.avatar === 'undefined' || !item.data.avatar) {
+                                var states = ['success','danger','warning','info','dark','primary','secondary'];
+                                var $state = states[Math.floor(Math.random() * states.length)];
+                                var initials = ($name.match(/\b\w/g) || []).join('').toUpperCase().slice(0,2);
+                                item.data.avatar = '<span class="avatar-initial rounded-circle bg-label-' + $state + '">' + initials + '</span>';
+                              }
                               count_notification++;
                               $('#list-notification').append(`
                                   <li class="list-group-item list-group-item-action dropdown-notifications-item">
@@ -985,7 +741,7 @@
             event.preventDefault();
             let btn = $(this);
             $.ajax({
-                url: apiUrl + '/mark-notification',
+                url: "{{ config('api.gw') }}" + '/mark-notification',
                 type: 'POST',
                 headers: {
                     'Authorization': 'Bearer ' + authorization,
@@ -1000,6 +756,12 @@
                     }
                 }
             })
+        });
+
+        $('#customer-support').on('click', function() {
+          window.open('https://wa.me/6287771257208?text=mohon%20dibantu', '_blank');
+            // $('#live-chat').removeClass('d-none');
+            // $('#customer-support').addClass('d-none');
         });
     </script>
 @endif
