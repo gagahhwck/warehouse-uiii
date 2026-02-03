@@ -45,13 +45,13 @@
                         <li>
                             <a class="dropdown-item" href="{{ url('lang/en') }}" data-language="en">
                                 <img height="30px" class="fs-3 me-1" src="{{ asset('image/flag/en.png') }}" alt="">
-                                <span class="align-middle">English</span>
+                                <span class="align-middle">{{ lang('English') }}</span>
                             </a>
                         </li>
                         <li>
                             <a class="dropdown-item" href="{{ url('lang/id') }}" data-language="id">
                                 <img height="30px" class="fs-3 me-1" src="{{ asset('image/flag/id.png') }}" alt="">
-                                <span class="align-middle">Indonesian</span>
+                                <span class="align-middle">{{ lang('Indonesian') }}</span>
                             </a>
                         </li>
                     </ul>
@@ -92,7 +92,7 @@
                   <ul class="dropdown-menu dropdown-menu-end">
                       <li>
                           <a class="dropdown-item"
-                              href="{{ Route::has('profile.show') ? route('profile.show') : 'javascript:void(0);' }}">
+                              href="{{ config('app_link.ema') }}/data-pribadi-pegawai">
                               <div class="d-flex">
                                   <div class="flex-shrink-0 me-3">
                                       <div class="avatar avatar-online">
@@ -119,7 +119,7 @@
                               <a class="dropdown-item" href="{{ route('logout') }}"
                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                   <i class='bx bx-power-off me-2'></i>
-                                  <span class="align-middle">Logout</span>
+                                  <span class="align-middle">{{ lang('Logout') }}</span>
                               </a>
                           </li>
                           <form method="POST" id="logout-form" action="{{ route('logout') }}">
@@ -130,7 +130,7 @@
                               <a class="dropdown-item"
                                   href="{{ Route::has('login') ? route('login') : 'javascript:void(0)' }}">
                                   <i class='bx bx-log-in me-2'></i>
-                                  <span class="align-middle">Login</span>
+                                  <span class="align-middle">{{ lang('Login') }}</span>
                               </a>
                           </li>
                       @endif
