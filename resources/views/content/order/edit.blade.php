@@ -350,7 +350,7 @@
               <h6 class="mb-2">{{ lang("Person In Charge") }}:</h6>
               <p class="pb-2">{{ $data->responsibility?->name ?? $data->in_charge ?? lang("No Person In Charge") }}</p>
               <h6 class="mb-2">{{ lang("Notes from creator") }}:</h6>
-              <p class="mb-1">{!! $data->notes !!}</p>
+              <p class="mb-1">{!! $data->notes ?? '-' !!}</p>
             </div>
             <div class="col-xl-6 col-md-12 col-sm-7 col-12">
               <h6 class="pb-2">{{ lang("Invoice To") }}:</h6>
