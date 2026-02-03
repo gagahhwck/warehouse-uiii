@@ -1,8 +1,11 @@
 services:
   app:
     image: maulanakevinp/frankenphp82-sqlsrv:latest
+
     container_name: logistic-uiii
     working_dir: /app
+    extra_hosts:
+      - "api-service-uiii.test:host-gateway"
     volumes:
         - ./:/app
     ports:
@@ -10,4 +13,3 @@ services:
     restart: always
 
 name: logistic-uiii
-# --- IGNORE ---
