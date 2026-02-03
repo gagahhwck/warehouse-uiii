@@ -346,7 +346,8 @@
           <div class="row p-sm-3 p-0">
             <div class="col-xl-6 col-md-12 col-sm-5 col-12 mb-xl-0 mb-md-4 mb-sm-0 mb-4">
               <h6 class="mb-2">{{ lang("Invoice From") }}:</h6>
-              <p class="pb-2">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? lang("Not Found Creator Name") }} - <b>{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? lang("Not Found Position Name") }}</b></p>
+              <p class="pb-2">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? lang("Not Found Creator Name") }}</p>
+              <p class="pb-2 fw-bold">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? lang("Not Found Position Name") }}</p>
               <h6 class="mb-2">{{ lang("Person In Charge") }}:</h6>
               <p class="pb-2">{{ $data->responsibility?->name ?? $data->in_charge ?? lang("No Person In Charge") }}</p>
               <h6 class="mb-2">{{ lang("Notes from creator") }}:</h6>
