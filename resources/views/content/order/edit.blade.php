@@ -334,6 +334,8 @@
                   <p class="mb-0">{{ $data->approve_by->mapping_employee_user->employee->fullname ?? $data->approve_by->name ?? lang("No Approver Name") }}</p>
                 </div>
               </dd>
+              @endif
+              @if ($data->status == 2)
               <dt class="col-sm-6 mb-sm-0 text-md-end">
                 <span class="fw-normal">{{ lang("Pickup By") }}:</span>
               </dt>
