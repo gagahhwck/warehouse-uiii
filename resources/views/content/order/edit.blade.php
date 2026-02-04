@@ -241,7 +241,7 @@
             data: {
               status: status,
               in_charge: inCharge,
-              picked_by: status === 1 ? $('#swal-pickup').val() : null,
+              picked_by: status === 2 ? $('#swal-pickup').val() : null,
               reason: $('#swal-description').val(),
               qty: quantities
             },
