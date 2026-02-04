@@ -219,7 +219,7 @@
         html: `
           ` + status === 1 ? `<div class="mb-3">
             <label>{{ lang("Pick up By") }}</label>
-            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person In Charge") }}">
+            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person Pickup at warehouse") }}">
           </div>` : '' + `
           <div class="mb-3">
               <label for="reason">{{ lang("Description") }}</label>
