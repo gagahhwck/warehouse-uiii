@@ -217,7 +217,7 @@
         title: '{{ lang("Update Order Status") }}',
         icon: 'warning',
         html: `
-          ${(status === 1 ? `<div class="mb-3">
+          ${(status === 2 ? `<div class="mb-3">
             <label>{{ lang("Pick up By") }}</label>
             <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person Pickup the order") }}">
           </div>` : '')}
