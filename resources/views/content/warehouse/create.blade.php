@@ -51,6 +51,8 @@
                     processData: false,
                     contentType: false,
                     success: function(response) {
+                        hideLoading();
+                        let productId = response.data.id;
                         Swal.fire({
                             icon: 'success',
                             title: '{{ lang("Success") }}',
@@ -133,6 +135,7 @@
 @section('content')
     <div class="card">
         <div class="card-body">
+            <h5 class="card-title">{{ lang('Create Warehouse Item') }}</h5>
             <form id="formWarehouse" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('post')

@@ -33,16 +33,6 @@
 <script src="{{asset('assets/js/app-invoice-edit.js')}}"></script>
 <script>
   $(document).ready(function(){
-    const pusher = new Pusher("{{ config('broadcasting.connections.pusher.key') }}", {
-      wsHost: 'soketi.uiii.ac.id',
-      cluster: 'mt1',
-      forceTLS: true,
-      encrypted: true,
-      disableStats: true,
-      enabledTransports: ['ws', 'wss'],
-    });
-    const updateDetailChannel = pusher.subscribe('invoice-detail-updates');
-    
     $('.order_remove').click(function(){
       let invoice_number = $(this).data('invoice');
       let updateUrl = $(this).data('url');
@@ -227,6 +217,10 @@
         title: '{{ lang("Update Order Status") }}',
         icon: 'warning',
         html: `
+          ` + status === 1 ? `<div class="mb-3">
+            <label>{{ lang("Pick up By") }}</label>
+            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person In Charge") }}">
+          </div>` : '' + `
           <div class="mb-3">
               <label for="reason">{{ lang("Description") }}</label>
               <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
@@ -247,6 +241,7 @@
             data: {
               status: status,
               in_charge: inCharge,
+              pickup_by: $('#swal-pickup').val() : null,
               reason: $('#swal-description').val(),
               qty: quantities
             },
@@ -348,8 +343,12 @@
               <h6 class="mb-2">{{ lang("Invoice From") }}:</h6>
               <p class="mb-0">{{ $data->user->mapping_employee_user->employee->fullname ?? $data->user->name ?? lang("Not Found Creator Name") }}</p>
               <p class="pb-2 fw-bold">{{ $data->user->mapping_employee_user->employee->position_history->position->detail_name ?? lang("Not Found Position Name") }}</p>
-              <h6 class="mb-2">{{ lang("Person In Charge") }}:</h6>
-              <p class="pb-2">{{ $data->responsibility?->name ?? $data->in_charge ?? lang("No Person In Charge") }}</p>
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h6 class="mb-2">{{ lang("Person In Charge") }}:</h6>
+                  <p class="pb-2">{{ $data->responsibility?->name ?? $data->in_charge ?? lang("No Person In Charge") }}</p>
+                </div>
+              </div>
               <h6 class="mb-2">{{ lang("Notes from creator") }}:</h6>
               <p class="mb-1">{!! $data->notes ?? '-' !!}</p>
             </div>
