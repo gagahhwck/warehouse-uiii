@@ -212,19 +212,19 @@
         toastr.error(errorMessage || '{{ lang("Invalid status transition.") }}');
         return;
       }
-      
+  
       Swal.fire({
         title: '{{ lang("Update Order Status") }}',
         icon: 'warning',
         html: `
-          ` + status === 1 ? `<div class="mb-3">
+          ${(status === 1 ? `<div class="mb-3">
             <label>{{ lang("Pick up By") }}</label>
-            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person Pickup at warehouse") }}">
-          </div>` : '' + `
+            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person Pickup the order") }}">
+          </div>` : '')}
           <div class="mb-3">
-              <label for="reason">{{ lang("Description") }}</label>
-              <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
-              ` + (status === 2 ? '<small class="text-danger">{{ lang("With this process, item stock will be updated.") }}</small>' : '') + `
+            <label for="reason">{{ lang("Description") }}</label>
+            <textarea class="form-control" id="swal-description" placeholder="{{ lang("Enter Description") }}"></textarea>
+            ` + (status === 2 ? '<small class="text-danger">{{ lang("With this process, item stock will be updated.") }}</small>' : '') + `
           </div>
         `,
         showCancelButton: true,
@@ -241,7 +241,7 @@
             data: {
               status: status,
               in_charge: inCharge,
-              pickup_by: status === 1 ? $('#swal-pickup').val() : null,
+              picked_by: status === 1 ? $('#swal-pickup').val() : null,
               reason: $('#swal-description').val(),
               qty: quantities
             },
@@ -325,14 +325,24 @@
                   </select>
                 </div>
               </dd>
-              <dt class="col-sm-6 mb-2 mb-sm-0 text-md-end">
+              @if ($data->status == 1)
+              <dt class="col-sm-6 mb-sm-0 text-md-end">
                 <span class="fw-normal">{{ lang("Approved By") }}:</span>
               </dt>
               <dd class="col-sm-6">
                 <div>
-                  <p>{{ $data->approve_by->mapping_employee_user->employee->fullname ?? $data->approve_by->name ?? lang("No Approver Name") }}</p>
+                  <p class="mb-0">{{ $data->approve_by->mapping_employee_user->employee->fullname ?? $data->approve_by->name ?? lang("No Approver Name") }}</p>
                 </div>
               </dd>
+              <dt class="col-sm-6 mb-sm-0 text-md-end">
+                <span class="fw-normal">{{ lang("Pickup By") }}:</span>
+              </dt>
+              <dd class="col-sm-6">
+                <div>
+                  <p class="mb-0 fw-bold">{{ $data->picked_by ?? lang("No Picker Name") }}</p>
+                </div>
+              </dd>
+              @endif
             </dl>
           </div>
         </div>
