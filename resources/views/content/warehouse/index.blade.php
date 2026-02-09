@@ -143,6 +143,14 @@
                                                         text: response.message,
                                                     });
                                                     loadWarehouseData();
+                                                },
+                                                error: function (response){
+                                                    hideLoading();
+                                                    Swal.fire({
+                                                        icon: 'error',
+                                                        title: 'Error',
+                                                        text: response.responseJSON.message,
+                                                    });
                                                 }
                                             });
                                         }
@@ -170,6 +178,14 @@
                                                         text: response.message,
                                                     });
                                                     loadWarehouseData();
+                                                },
+                                                error: function (response){
+                                                    hideLoading();
+                                                    Swal.fire({
+                                                        icon: 'error',
+                                                        title: 'Error',
+                                                        text: response.responseJSON.message,
+                                                    });
                                                 }
                                             });
                                         }
