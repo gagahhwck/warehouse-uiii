@@ -327,23 +327,23 @@
   </div>
   <div class="card-body">
     <div class="row mb-3">
-      <div class="col-md-4">
+      <div class="col-md-6">
         <label class="form-label">{{ lang('Work Location') }}</label>
         <select class="form-select" id="filterWorklocation"></select>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-6">
         <label class="form-label">{{ lang('Position') }}</label>
         <select class="form-select" id="filterPosition"></select>
       </div>
-      <div class="col-md-4">
+      {{-- <div class="col-md-4">
         <label class="form-label">{{ lang('Category Product') }}</label>
         <select class="form-select" id="filterCategoryProduct"></select>
-      </div>
-      <div class="col-md-4">
+      </div> --}}
+      <div class="col-md-6">
         <label class="form-label">{{ lang('Start Date') }} <span class="text-danger">*</span></label>
         <input type="text" class="form-control" placeholder="YYYY-MM-DD" id="filterStartDate" />
       </div>
-      <div class="col-md-4">
+      <div class="col-md-6">
         <label class="form-label">{{ lang('End Date') }} <span class="text-danger">*</span></label>
         <input type="text" class="form-control" placeholder="YYYY-MM-DD" id="filterEndDate" />
       </div>
