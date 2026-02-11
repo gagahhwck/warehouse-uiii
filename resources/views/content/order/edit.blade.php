@@ -244,11 +244,30 @@
         cancelButtonText: '{{ lang("Cancel") }}',
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
+        showLoaderOnConfirm: true,
+        allowOutsideClick: () => !Swal.isLoading(),
         buttonsStyling: false,
         customClass: {
           htmlContainer: 'swal-left-align',
           confirmButton: 'btn btn-primary',
           cancelButton: 'btn btn-danger ms-2'
+        },
+        preConfirm: () => {
+          return $.ajax({
+            url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
+            type: 'POST',
+            data: {
+              status: status,
+              in_charge: inCharge,
+              picked_by: status === 2 ? $('#swal-pickup').val() : null,
+              reason: $('#swal-description').val(),
+              qty: quantities
+            }
+          }).catch((response) => {
+            Swal.showValidationMessage(
+              response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}'
+            );
+          });
         },
         didOpen: () => {
           if (status !== 2) {
@@ -290,28 +309,8 @@
         },
       }).then((result) => {
         if (result.isConfirmed) {
-          showLoading();
-          $.ajax({
-            url: "{{ config('api.lms') }}" + '/order/' + id + '/update',
-            type: 'POST',
-            data: {
-              status: status,
-              in_charge: inCharge,
-              picked_by: status === 2 ? $('#swal-pickup').val() : null,
-              reason: $('#swal-description').val(),
-              qty: quantities
-            },
-            success: function (response) {
-              hideLoading();
-              toastr.success(response.message);
-              location.reload();
-            },
-            error: function (response) {
-              hideLoading();
-              $('#orderUpdate').val(currentStatus);
-              toastr.error(response.responseJSON?.message || '{{ lang("An error occurred while updating the order status") }}');
-            }
-          })
+          toastr.success(result.value?.message || '{{ lang("Order status updated") }}');
+          location.reload();
         } else {
           // Reset select value jika user cancel
           $('#orderUpdate').val(currentStatus);
