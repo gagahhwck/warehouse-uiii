@@ -115,6 +115,12 @@
             placeholder: object.placeholder,
             dropdownParent: object.dropdownParent,
             allowClear: true,
+            tags: object.tags,
+            createTag: object.createTag,
+            insertTag: object.insertTag,
+            language: object.language,
+            minimumInputLength: object.minimumInputLength,
+            selectOnClose: object.selectOnClose,
             ajax: {
                 url: object.url,
                 headers: {

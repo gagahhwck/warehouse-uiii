@@ -26,6 +26,18 @@
   .repeater-wrapper {
       display: none; /* Awalnya disembunyikan */
   }
+  .swal-left-align {
+    text-align: left;
+    margin-bottom: 130px;
+  }
+  .swal2-actions {
+    position: relative;
+    z-index: 1060;
+  }
+  .swal2-container .select2-container,
+  .swal2-container .select2-dropdown {
+    z-index: 1050;
+  }
 </style>
 @endsection
 
@@ -219,7 +231,7 @@
         html: `
           ${(status === 2 ? `<div class="mb-3">
             <label>{{ lang("Pick up By") }}</label>
-            <input type="text" id="swal-pickup" class="form-control" value="` + inCharge + `" placeholder="{{ lang("Enter Person Pickup the order") }}">
+            <select class="form-select" id="swal-pickup"></select>
           </div>` : '')}
           <div class="mb-3">
             <label for="reason">{{ lang("Description") }}</label>
@@ -232,6 +244,50 @@
         cancelButtonText: '{{ lang("Cancel") }}',
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
+        buttonsStyling: false,
+        customClass: {
+          htmlContainer: 'swal-left-align',
+          confirmButton: 'btn btn-primary',
+          cancelButton: 'btn btn-danger ms-2'
+        },
+        didOpen: () => {
+          if (status !== 2) {
+            return;
+          }
+
+          const $pickup = $('#swal-pickup');
+          $pickup.select2(data_select2({
+            placeholder: 'Select',
+            dropdownParent: $pickup.parent(),
+            url: "{{ config('api.gw') }}" + '/users?role=Staff',
+            tags: true,
+            language: {
+              noResults: function () {
+                return 'Ketik lalu tekan Enter untuk menambah';
+              }
+            },
+            createTag: function (params) {
+              const term = params.term && params.term.trim();
+              if (!term) {
+                return null;
+              }
+              return {
+                id: term,
+                text: term,
+                newTag: true
+              };
+            },
+            insertTag: function (data, tag) {
+              data.push(tag);
+            },
+            callback: (response) => response.data.map(function(item) {
+              return {
+                id: item.name,
+                text: item.name,
+              };
+            })
+          }));
+        },
       }).then((result) => {
         if (result.isConfirmed) {
           showLoading();
