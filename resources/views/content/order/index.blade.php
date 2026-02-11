@@ -78,7 +78,7 @@
         let orderCol    = orderColumns[orderIndex];
 
         $.ajax({
-            url: "{{ config('api.lms') }}/warehouse-invoices?sort=created_at&order=desc",
+            url: "{{ config('api.lms') }}/warehouse-invoices",
             data: {
                 page: page,
                 per_page: data.length,
@@ -91,6 +91,8 @@
                 ...(filters.start_date && { start_date: formatDateToYMD(filters.start_date) }),
                 ...(filters.end_date && { end_date: formatDateToYMD(filters.end_date) }),
                 ...(keywords && { q: keywords }),
+                ...(orderCol && { sort: orderCol }),
+                ...(orderDir && { order: orderDir }),
             },
             type: 'GET',
             dataType: 'json',
@@ -131,7 +133,6 @@
         }
       ],
       order: [
-        [3, 'asc'],
         [2, 'desc']
       ],
     });
