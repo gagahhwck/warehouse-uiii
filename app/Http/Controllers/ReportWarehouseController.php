@@ -78,7 +78,7 @@ class ReportWarehouseController extends Controller
       $response = json_decode(
           http_request(
               'get',
-              config('api.lms') . '/warehouse-batches/report-by-category',
+              config('api.lms') . '/inventory-report',
               array_merge([
                   'start_date' => $startDate,
                   'end_date'   => $endDate,

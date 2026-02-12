@@ -67,7 +67,7 @@
     showLoading();
     const url =
       "{{ config('api.lms') }}" +
-      "/warehouse-batches/report-by-category" +
+      "/inventory-report" +
       `?category=${filter.category_product || ''}` +
       `&start_date=${filter.start_date || ''}` +
       `&end_date=${filter.end_date || ''}`;

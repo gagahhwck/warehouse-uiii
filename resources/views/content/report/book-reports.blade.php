@@ -251,7 +251,7 @@
 @section('content')
 <div class="card">
   <div class="card-header">
-    <h5>{{ lang('Warehouse Report') }}</h5>
+    <h5>{{ lang('Stock Book Report') }}</h5>
   </div>
   <div class="card-body">
     <div class="row mb-3">
