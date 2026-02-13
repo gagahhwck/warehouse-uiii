@@ -347,7 +347,40 @@
                   { width: '15%', targets: 5 },
                 ],
                 autoWidth: false,
-                responsive: true
+                responsive: true,
+                footerCallback: function (row, data, start, end, display) {
+                    let api = this.api();
+
+                    // Helper untuk convert string ke number
+                    let intVal = function (i) {
+                        return typeof i === 'string'
+                            ? i.replace(/[\.,]/g, '') * 1
+                            : typeof i === 'number'
+                            ? i
+                            : 0;
+                    };
+
+                    // Total semua data (tidak hanya page)
+                    let total = api
+                        .column(3)
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total hanya halaman aktif
+                    let pageTotal = api
+                        .column(3, { page: 'current' })
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Update footer
+                    $(api.column(3).footer()).html(
+                      ' <span class="fw-bold">(' + total + ' total)</span>'
+                    );
+                }
               });
             } else {
               tableWarehouseUsed.clear().rows.add(data).draw();
@@ -656,6 +689,13 @@
                 <th>{{ lang('Used At') }}</th>
               </tr>
             </thead>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="fw-bold">{{ lang('Total Used') }}</td>
+                <td class="text-end"></td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>
