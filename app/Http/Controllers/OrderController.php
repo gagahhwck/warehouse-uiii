@@ -90,14 +90,14 @@ class OrderController extends Controller
       return response()->json($response->json(), $response->status());
     }
 
-    public function pdf($invoice_number) //revisi ikutin seperti slip gaji
-    {
-      $response = json_decode(http_request('get',config('api.lms'). '/pdf/' . $invoice_number, request()->all()))->data;
-      $qrcode = '<img src="data:image/png;base64,' . http_request('get',config('api.lms'). '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
-      $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
+    // public function pdf($invoice_number) //revisi ikutin seperti slip gaji
+    // {
+    //   $response = json_decode(http_request('get',config('api.lms'). '/pdf/' . $invoice_number, request()->all()))->data;
+    //   $qrcode = '<img src="data:image/png;base64,' . http_request('get',config('api.lms'). '/generate-qr-code', ['text' => route('order.pdf', $invoice_number)])->json() . '" alt="QR Code" />';
+    //   $pdf = Pdf::loadView('content.order.pdf', compact('response', 'qrcode'));
 
-      return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
-    }
+    //   return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
+    // }
 
     public function approved(Request $request, $id)
     {
