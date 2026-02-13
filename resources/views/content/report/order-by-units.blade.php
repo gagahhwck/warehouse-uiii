@@ -140,7 +140,7 @@
             if (row.invoice_pdf === null) {
               return data;
             } else {
-              return `<a href="` + minioUrl + `${row.invoice_pdf}" data-fancybox>${data}</a>`;
+              return `<a href="${row.invoice_pdf}" data-fancybox>${data}</a>`;
             }
           }
         },
