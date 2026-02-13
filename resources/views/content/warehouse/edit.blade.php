@@ -579,9 +579,9 @@
       <li class="nav-item">
         <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#stock-opname" aria-controls="stock-opname" aria-selected="false">{{ lang('Stock Opname') }}</button>
       </li>
-      {{-- <li class="nav-item">
+      <li class="nav-item">
         <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#warehouse-used" aria-controls="warehouse-used" aria-selected="false">{{ lang('Product Used') }}</button>
-      </li> --}}
+      </li>
     </ul>
     <div class="tab-content">
       <div class="tab-pane fade show active" id="warehouse-gallery" role="tabpanel">
