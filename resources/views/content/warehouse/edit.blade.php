@@ -133,6 +133,7 @@
                     }
                   },
                 ],
+                order: [[0, 'desc']],
                 footerCallback: function(row, data, start, end, display) {
                   let api = this.api();
                   
