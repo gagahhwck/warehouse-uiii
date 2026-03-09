@@ -58,4 +58,7 @@ Route::group(['middleware' => ['web', 'auth']], function () {
   Route::post('/reports/export-stock-book-report', [ReportWarehouseController::class, 'exportStockBookReport'])->name('reports.export-stock-book-report');
   Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
   Route::get('/store-settings', [StoreSettingController::class, 'index'])->name('settings.store-settings');
+  Route::get('/wambo', function () {
+    return view('content.wambo');
+  })->name('wambo.index');
 });
