@@ -278,7 +278,7 @@
           $pickup.select2(data_select2({
             placeholder: 'Select',
             dropdownParent: $pickup.parent(),
-            url: "{{ config('api.gw') }}" + '/users?role=Staff',
+            url: "{{ config('api.gw') }}" + '/users',
             tags: true,
             language: {
               noResults: function () {

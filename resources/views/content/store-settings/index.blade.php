@@ -14,7 +14,7 @@
   $(document).ready(function() {
     $('#personInCharge').select2(data_select2({
       placeholder: 'Select',
-      url: "{{ config('api.gw') }}" + '/users?work_location=KANTOR LAYANAN UMUM',
+      url: "{{ config('api.gw') }}" + '/users',
       callback: (response) => response.data.map(function(item) {
           return {
               id: item.username,
