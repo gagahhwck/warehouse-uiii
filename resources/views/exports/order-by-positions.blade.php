@@ -56,8 +56,8 @@
             <td style="border: 1px solid #000;">{{ $item['customer_position'] ?? '-' }}</td>
             <td style="border: 1px solid #000;">{{ $item['product_name'] ?? '-' }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['quantity'] ?? 0 }}</td>
-            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['unit_price'] ?? 0, 0, ',', '.') }}</td>
-            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['total_price'] ?? 0, 0, ',', '.') }}</td>
+            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['unit_price'], 0, '.', ',') }}</td>
+            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['total_price'], 0, '.', ',') }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['quartal'] ?? '-' }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['year'] ?? '-' }}</td>
         </tr>
