@@ -245,9 +245,22 @@
           return {
               id: item.id,
               text: item.product_name,
+              date: item.first_restock_date
           }
       })
-    }));
+    })).on('select2:select', function (e) {
+        const selectedData = e.params.data;
+        const firstRestockDate = selectedData.date;
+        
+        if (firstRestockDate && startDateInstance) {
+            startDateInstance.setDate(firstRestockDate);
+            if (endDateInstance) {
+                endDateInstance.clear();
+                endDateInstance.set('minDate', firstRestockDate);
+            }
+        }
+    });
+    
   });
 </script>
 @endsection
