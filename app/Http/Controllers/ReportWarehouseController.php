@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Exports\ExportOrderByUnits;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\WarehouseReportExport;
-use App\Exports\ExportOrderByPositions;
 use App\Exports\WarehouseStockBookReport;
 
 class ReportWarehouseController extends Controller

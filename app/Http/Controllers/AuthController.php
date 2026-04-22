@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use OneLogin\Saml2\Auth;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Password;
 
 class AuthController extends Controller
 {
@@ -17,7 +15,7 @@ class AuthController extends Controller
       return redirect($redirectUrl);
     }
 
-    public function logout(Request $request)
+    public function logout()
     {
       http_request('post', config('api.gw') . '/logout');
       session()->flush();

@@ -372,10 +372,10 @@
             <th>{{ lang('Customer Name') }}</th>
             <th>{{ lang('Product Name') }}</th>
             <th>{{ lang('Quantity') }}</th>
-            <th>{{ lang('Unit Price') }}</th>
-            <th>{{ lang('Total Price') }}</th>
-            <th>{{ lang('Quartal') }}</th>
-            <th>{{ lang('Year') }}</th>
+            <th>{{ lang('Unit Price'). ' (Rp)' }}</th>
+            <th>{{ lang('Total Price'). ' (Rp)' }}</th>
+            <th>{{ lang('Purchase Quarter') }}</th>
+            <th>{{ lang('Year of Purchase') }}</th>
           </tr>
         </thead>
         <tbody>

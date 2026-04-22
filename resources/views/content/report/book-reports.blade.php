@@ -92,6 +92,10 @@
                   return parseInt(data).toLocaleString('id-ID');
                 }
               },
+              { data: 'expired_at', className: 'text-center', render: function(data, type, row){
+                  return data ? moment(data).format('YYYY-MM-DD') : '-';
+                }
+              },
             ],
             destroy: true,
             paging: false,
@@ -294,6 +298,7 @@
             <th>{{ lang('In') }}</th>
             <th>{{ lang('Out') }}</th>
             <th>{{ lang('Balance') }}</th>
+            <th>{{ lang('Expired Date') }}</th>
           </tr>
         </thead>
         <tfoot class="table-maritime">
@@ -301,6 +306,7 @@
             <th colspan="4" class="text-end">{{ lang('Total') }}</th>
             <th class="text-end" id="totalIn">0</th>
             <th class="text-end" id="totalOut">0</th>
+            <th></th>
             <th></th>
           </tr>
         </tfoot>

@@ -51,8 +51,8 @@
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Jumlah</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Harga Satuan</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Total Harga</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Kuartal</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Tahun</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Kuartal Pembelian</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Tahun Pembelian</th>
         </tr>
     </thead>
     <tbody>
@@ -63,8 +63,8 @@
             <td style="border: 1px solid #000;">{{ $item['customer_name'] }}</td>
             <td style="border: 1px solid #000;">{{ $item['product_name'] }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['quantity'] }}</td>
-            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['unit_price'], 0, ',', '.') }}</td>
-            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['total_price'], 0, ',', '.') }}</td>
+            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['unit_price'], 0, '.', ',') }}</td>
+            <td style="text-align: right; border: 1px solid #000;">{{ number_format($item['total_price'], 0, '.', ',') }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['quartal'] ?? '' }}</td>
             <td style="text-align: center; border: 1px solid #000;">{{ $item['year'] ?? '' }}</td>
         </tr>
