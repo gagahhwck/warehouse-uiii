@@ -71,13 +71,13 @@
             </tr>
             <tr>
                 <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Kuantitas</th>
-                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai</th>
+                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai (Rp)</th>
                 <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Kuantitas</th>
-                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai</th>
+                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai (Rp)</th>
                 <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Kuantitas</th>
-                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai</th>
+                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai (Rp)</th>
                 <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Kuantitas</th>
-                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai</th>
+                <th style="border: 1px solid #333; background-color: #4472C4; color: white; font-weight: bold; text-align: center; padding: 8px;">Nilai (Rp)</th>
             </tr>
         </thead>
         <tbody>
@@ -95,16 +95,16 @@
                     <td style="border: 1px solid #333; padding: 8px;">{{ $item['product_name'] }}</td>
 
                     <td style="border: 1px solid #333; padding: 8px; text-align: center;">{{ number_format($item['first_balance_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">Rp {{ number_format($item['first_balance_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">{{ number_format($item['first_balance_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; padding: 8px; text-align: center;">{{ number_format($item['incoming_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">Rp {{ number_format($item['incoming_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">{{ number_format($item['incoming_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; padding: 8px; text-align: center;">{{ number_format($item['outcoming_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">Rp {{ number_format($item['outcoming_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">{{ number_format($item['outcoming_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; padding: 8px; text-align: center;">{{ number_format($item['closing_balance_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">Rp {{ number_format($item['closing_balance_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; padding: 8px; text-align: right;">{{ number_format($item['closing_balance_value'], 0, ',', '.') }}</td>
                 </tr>
             @endforeach
 
@@ -114,16 +114,16 @@
                     <td colspan="2" style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px;">Jumlah Persediaan {{ $category['category_name'] }}</td>
 
                     <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: center;">{{ number_format($category['totals']['first_balance_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">Rp {{ number_format($category['totals']['first_balance_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">{{ number_format($category['totals']['first_balance_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: center;">{{ number_format($category['totals']['incoming_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">Rp {{ number_format($category['totals']['incoming_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">{{ number_format($category['totals']['incoming_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: center;">{{ number_format($category['totals']['outcoming_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">Rp {{ number_format($category['totals']['outcoming_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">{{ number_format($category['totals']['outcoming_value'], 0, ',', '.') }}</td>
 
                     <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: center;">{{ number_format($category['totals']['closing_balance_qty'], 0, ',', '.') }}</td>
-                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">Rp {{ number_format($category['totals']['closing_balance_value'], 0, ',', '.') }}</td>
+                    <td style="border: 1px solid #333; background-color: #D9E1F2; font-weight: bold; padding: 8px; text-align: right;">{{ number_format($category['totals']['closing_balance_value'], 0, ',', '.') }}</td>
                 </tr>
             @endif
         @endforeach

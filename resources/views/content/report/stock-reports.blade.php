@@ -336,13 +336,13 @@
           </tr>
           <tr class="text-center">
             <th>{{ lang('Quantity') }}</th>
-            <th>{{ lang('Value') }}</th>
+            <th>{{ lang('Value'). ' (Rp)' }}</th>
             <th>{{ lang('Quantity') }}</th>
-            <th>{{ lang('Value') }}</th>
+            <th>{{ lang('Value'). ' (Rp)' }}</th>
             <th>{{ lang('Quantity') }}</th>
-            <th>{{ lang('Value') }}</th>
+            <th>{{ lang('Value'). ' (Rp)' }}</th>
             <th>{{ lang('Quantity') }}</th>
-            <th>{{ lang('Value') }}</th>
+            <th>{{ lang('Value'). ' (Rp)' }}</th>
           </tr>
         </thead>
       </table>

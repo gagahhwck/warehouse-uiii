@@ -51,8 +51,8 @@
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Jumlah</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Harga Satuan</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Total Harga</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Kuartal</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Tahun</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Kuartal Pembelian</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Tahun Pembelian</th>
         </tr>
     </thead>
     <tbody>
