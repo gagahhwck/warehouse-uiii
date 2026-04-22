@@ -41,8 +41,8 @@
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Posisi Pemesan</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Nama Barang</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Jumlah</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Harga Satuan</th>
-            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Total Harga</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Harga Satuan (Rp)</th>
+            <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Total Harga (Rp)</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Kuartal</th>
             <th style="text-align: center; font-weight: bold; border: 1px solid #000;">Tahun</th>
         </tr>
