@@ -774,7 +774,7 @@
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
-            <label class="form-label">{{ lang('Expired Date') }}</label>
+            <label class="form-label">{{ lang('Expired Date') }} <span style="color: red;">*</span></label>
             <input type="text" class="form-control" name="expired_at" id="expiredAtData" placeholder="YYYY-MM-DD">
             <span class="invalid-feedback"></span>
           </div>
