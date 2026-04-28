@@ -25,6 +25,7 @@
         }
         .text-center { text-align: center; }
         .text-end { text-align: right; }
+        .text-center { text-align: center; }
         .fw-bold { font-weight: bold; }
         .bg-gray { 
             background-color: #D9E1F2; 
@@ -91,11 +92,13 @@
             @php
                 $total_masuk = 0;
                 $total_keluar = 0;
+                $total_balance = 0;
             @endphp
             @foreach ($data['transactions'] ?? [] as $transaction)
             @php
                 $total_masuk += $transaction['in'];
                 $total_keluar += $transaction['out'];
+                $total_balance = $total_masuk - $total_keluar;
             @endphp
                 <tr>
                     <td style="border: 1px solid #333; padding: 8px;">{{ $transaction['date'] ?? '-' }}</td>
@@ -113,13 +116,16 @@
                 </tr>
             @endif
             <tr>
-                <td colspan="5" class="text-end fw-bold" style="border: 1px solid #333; padding: 8px; font-weight: bold;">
+                <td colspan="4" class="text-center" style="border: 1px solid #333; padding: 8px; font-weight: bold;">Saldo Akhir</td>
+                <td class="text-end fw-bold" style="border: 1px solid #333; padding: 8px; font-weight: bold;">
                     {{ number_format($total_masuk ?? 0, 0, ',', '.') }}
                 </td>
                 <td class="text-end fw-bold" style="border: 1px solid #333; padding: 8px; font-weight: bold;">
                     {{ number_format($total_keluar ?? 0, 0, ',', '.') }}
                 </td>
-                <td></td>
+                <td class="text-end fw-bold" style="border: 1px solid #333; padding: 8px; font-weight: bold;">
+                    {{ number_format($total_balance ?? 0, 0, ',', '.') }}
+                </td>
             </tr>
         </tbody>
     </table>
