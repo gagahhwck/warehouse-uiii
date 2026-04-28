@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\warehouseCard;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
