@@ -127,8 +127,9 @@
                     data: null,
                     className: 'text-center',
                     render: function(data, type, row, meta) {
-                      let deleteButton = `<button type="button" class="btn px-2 delete-stock" data-id="${data.id}"><i class="text-danger fa-solid fa-trash m-0"></i></button>`;
-                      let editButton = `<button type="button" class="btn px-2 edit-stock" data-id="${data.id}"><i class="fa-solid text-warning fa-pen-to-square m-0"></i></button>`;
+                      const OnlyAdmin = '{{ hasRole("Admin Logistic") }}';
+                      let deleteButton = `<button type="button" class="btn px-2 delete-stock" data-id="${data.id}" ${OnlyAdmin ? '' : 'disabled'}><i class="text-danger fa-solid fa-trash m-0"></i></button>`;
+                      let editButton = `<button type="button" class="btn px-2 edit-stock" data-id="${data.id}" ${OnlyAdmin ? '' : 'disabled'}><i class="fa-solid text-warning fa-pen-to-square m-0"></i></button>`;
                       return `<div class="d-flex">` + editButton + deleteButton + `</div>`;
                     }
                   },
@@ -544,14 +545,14 @@
           <div class="mb-2">
               <label class="form-label">{{ lang('Product Name') }} <span style="color: red;">*</span></label></label>
               <input type="text" class="form-control" id="product_name" name="product_name"
-                  value="{{ $warehouse->product_name }}">
+                  value="{{ $warehouse->product_name }}" {{ !hasRole('Admin Logistic') ? 'readonly' : '' }}>
               <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
               <label class="form-label">{{ lang('Unit') }} <span style="color: red;">*</span></label></label>
               <div class="row">
                   <div class="col">
-                      <select id="unit_id" name="unit_id" class="select2 form-select">
+                      <select id="unit_id" name="unit_id" class="select2 form-select" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
                           @if ($warehouse->unit_id)
                               <option value="{{ $warehouse->unit_id }}">{{ $warehouse->units->unit_name }}
                               </option>
@@ -563,18 +564,18 @@
           </div>
           <div class="mb-2">
             <label class="form-label">{{ lang('Acquisition Date') }} <span style="color: red;">*</span></label>
-            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}">
+            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}" {{ !hasRole('Admin Logistic') ? 'readonly' : '' }}>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
             <label class="form-label">{{ lang('Product Detail') }}</label>
-            <textarea class="form-control" id="product_detail" name="product_detail" rows="3">{!! $warehouse->product_detail !!}</textarea>
+            <textarea class="form-control" id="product_detail" name="product_detail" rows="3" {{ !hasRole('Admin Logistic') ? 'readonly' : '' }}>{!! $warehouse->product_detail !!}</textarea>
           </div>
         </div>
         <div class="col">
           <div class="mb-2">
             <label for="categoryWarehouse" class="form-label">{{ lang('Category') }} <span class="text-danger">*</span></label>
-            <select class="form-select" name="item_code" id="categoryWarehouse">
+            <select class="form-select" name="item_code" id="categoryWarehouse" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
               @if ($warehouse->category)
               <option value="{{ $warehouse->category->generate_code }}" selected>{{ $warehouse->category->name }}</option>
               @endif
@@ -582,7 +583,7 @@
           </div>
           <div class="mb-2">
             <label for="sourceIncomeWarehouse" class="form-label">{{ lang('Source Income') }} <span class="text-danger">*</span></label>
-            <select class="form-select" name="source_id" id="sourceIncomeWarehouse">
+            <select class="form-select" name="source_id" id="sourceIncomeWarehouse" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
               @if ($warehouse->source_id)
               <option value="{{ $warehouse->source_id }}" selected>{{ $warehouse->source_income->sources_name }}</option>
               @endif
@@ -590,7 +591,7 @@
           </div>
           <div class="mb-2">
               <label class="form-label">{{ lang('Status') }} <span style="color: red;">*</span></label>
-              <select class="form-control" name="status" id="status">
+              <select class="form-control" name="status" id="status" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
                   <option value="0" {{ $warehouse->status == 0 ? 'selected' : '' }}>{{ lang('Inactive') }}
                   </option>
                   <option value="1" {{ $warehouse->status == 1 ? 'selected' : '' }}>{{ lang('Active') }}</option>
@@ -601,7 +602,7 @@
       </div>
       <div class="mt-4 d-flex text-end">
         <div>
-          <button class="btn btn-warning" type="submit">{{ lang('Update') }}</button>
+          <button class="btn btn-warning" type="submit" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>{{ lang('Update') }}</button>
           <a class="btn btn-outline-dark" href="{{ route('warehouse.index') }}">{{ lang('Back') }}</a>
         </div>
       </div>
@@ -621,14 +622,14 @@
       <div class="tab-pane fade show active" id="warehouse-gallery" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
           <h5>{{ lang('Gallery') }}</h5>
-          <button class="btn btn-maritime" id="add-image"><i class="fas fa-plus"></i></button>
+          <button class="btn btn-maritime" id="add-image" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}><i class="fas fa-plus"></i></button>
         </div>
         @if ($warehouse->images)
           <div class="swiper-container" id="swiper-3d-coverflow-effect">
             <div class="swiper-wrapper">
               @foreach ($warehouse->images as $image)
               <div class="swiper-slide" style="background-image:url({{ $image->name }})">
-                <button class="btn close-btn remove-image" data-url="{{ api_url('lms','/warehouse-image/'.$image->id) }}">
+                <button class="btn close-btn remove-image {{ !hasRole('Admin Logistic') ? 'd-none' : '' }}" data-url="{{ api_url('lms','/warehouse-image/'.$image->id) }}">
                   <i class="fa-solid fa-circle-xmark"></i>
                 </button>
               </div>
@@ -645,7 +646,7 @@
       <div class="tab-pane fade" id="stock-opname" role="tabpanel">
         <div class="d-flex justify-content-between align-items-baseline">
           <h5>{{ lang('Stock Opname') }}</h5>
-          <button class="btn btn-maritime" id="add-stock"><i class="fas fa-plus"></i></button>
+          <button class="btn btn-maritime" id="add-stock" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}><i class="fas fa-plus"></i></button>
         </div>
         <div class="card-datatable table-responsive">
           <table class="table table-bordered" id="warehouseStockTable">

@@ -96,13 +96,13 @@
               legend: { display: false },
               title: {
                 display: true,
-                text: 'Tren Penjualan 1 Bulan Terakhir'
+                text: `{{ lang('sales trend of the last 1 month') }}`
               }
             },
             scales: {
-              x: { title: { display: true, text: 'Tanggal' }},
+              x: { title: { display: true, text: `{{ lang('Date') }}` }},
               y: { 
-                title: { display: true, text: 'Jumlah (Rp)' }, 
+                title: { display: true, text: `{{ lang('Amount (Rp)') }}` }, 
                 beginAtZero: true,
                 ticks: {
                   callback: function(value) {
@@ -140,7 +140,7 @@
         }
       }, error: function(err) {
         hideLoading();
-        toastr.error(err.responseJSON.message || 'Failed to fetch dashboard data');
+        toastr.error(err.responseJSON.message || '{{ lang("Failed to fetch dashboard data") }}');
       }
     })
   }
@@ -168,7 +168,7 @@
       },
       error: function(err){
         hideLoading();
-        toastr.error(err.responseJSON.message || 'Failed to fetch unit data');
+        toastr.error(err.responseJSON.message || '{{ lang("Failed to fetch unit data") }}');
       }
     });
 

@@ -75,5 +75,21 @@
     "store settings": "pengaturan toko",
     "Total Used": "Total Terpakai",
     "Purchase Quarter": "Kuartal Pembelian",
-    "Year of Purchase": "Tahun Pembelian"
+    "Year of Purchase": "Tahun Pembelian",
+    "Total Transaction": "Total Transaksi",
+    "Total Sales": "Total Penjualan",
+    "Total Expenses": "Total Pengeluaran",
+    "Net Income": "Pendapatan Bersih",
+    "Sales Trend of the Last 1 Month": "Tren Penjualan 1 Bulan Terakhir",
+    "Date": "Tanggal",
+    "Amount (Rp)": "Jumlah (Rp)",
+    "Failed to fetch dashboard data": "Gagal mengambil data dashboard",
+    "Failed to fetch unit data": "Gagal mengambil data unit",
+    "Top 5 Items out this": "5 Item Teratas keluar bulan",
+    "Sales Last 1 Month": "Penjualan 1 Bulan Terakhir",
+    "Unit": "Unit",
+    "Month" : "Bulan",
+    "Year" : "Tahun",
+    "Transactions Today": "Transaksi Hari Ini",
+    "Income Order": "Pesanan Masuk"
 }
