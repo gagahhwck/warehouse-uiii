@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -43,7 +42,7 @@ class OrderController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int  $invoice_number
      * @return \Illuminate\Http\Response
      */
     public function show($invoice_number)
@@ -56,7 +55,7 @@ class OrderController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int  $invoice_number
      * @return \Illuminate\Http\Response
      */
     public function edit($invoice_number)
@@ -70,10 +69,10 @@ class OrderController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  int  $invoice_number
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $invoice_number)
     {
       //
     }
@@ -90,6 +89,12 @@ class OrderController extends Controller
       return response()->json($response->json(), $response->status());
     }
 
+    /**
+     * Generate PDF for the specified resource.
+     *
+     * @param  int  $invoice_number
+     * @return \Illuminate\Http\Response
+     */
     // public function pdf($invoice_number) //revisi ikutin seperti slip gaji
     // {
     //   $response = json_decode(http_request('get',config('api.lms'). '/pdf/' . $invoice_number, request()->all()))->data;
@@ -99,6 +104,13 @@ class OrderController extends Controller
     //   return $pdf->stream('invoice ' . $response[0]->invoice_number . '.pdf');
     // }
 
+    /**
+     * Approve the specified resource.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
     public function approved(Request $request, $id)
     {
       $response = http_request('post',config('api.lms'). '/approved/' . $id, $request->all());
@@ -106,6 +118,13 @@ class OrderController extends Controller
       return response()->json($result, $response->status());
     }
 
+    /**
+     * Decline the specified resource.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
     public function decline(Request $request, $id)
     {
       $response = http_request('post',config('api.lms'). '/decline/' . $id, $request->all());
