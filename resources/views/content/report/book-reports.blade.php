@@ -119,10 +119,16 @@
               let totalOut = api.column(5).data().reduce(function(a, b) {
                 return parseInt(a) + parseInt(b || 0);
               }, 0);
+
+              // hitung saldo akhir
+              let totalBalance = api.column(6).data().reduce(function(a, b) {
+                return totalIn - totalOut;
+              }, 0);
               
               // Update footer
               $('#totalIn').html(totalIn.toLocaleString('id-ID'));
               $('#totalOut').html(totalOut.toLocaleString('id-ID'));
+              $('#totalBalance').html(totalBalance.toLocaleString('id-ID'));
             }
           })
         } else {
@@ -314,12 +320,17 @@
             <th>{{ lang('Expired Date') }}</th>
           </tr>
         </thead>
+        <tbody>
+          <tr>
+            <td colspan="8" class="text-center">{{ lang('No data available') }}</td>
+          </tr>
+        </tbody>
         <tfoot class="table-maritime">
           <tr>
-            <th colspan="4" class="text-end">{{ lang('Total') }}</th>
+            <th colspan="4" class="text-end">{{ lang('Saldo Akhir') }}</th>
             <th class="text-end" id="totalIn">0</th>
             <th class="text-end" id="totalOut">0</th>
-            <th></th>
+            <th class="text-end" id="totalBalance">0</th>
             <th></th>
           </tr>
         </tfoot>
