@@ -360,7 +360,7 @@
                   </div>
                   <select
                       class="form-select form-select-sm w-auto"
-                      id="orderUpdate"
+                      id="{{ hasRole('Admin Logistic') ? 'orderUpdate' : '' }}"
                       data-id="{{ $data->id }}"
                       data-current_status="{{ $data->status }}"
                       data-incharge="{{ $data->in_charge ?? '' }}"
@@ -370,7 +370,7 @@
                               "qty"     => $item->quantity
                           ])
                       )'
-                      {{ !hasRole('Admin Logistic') || $data->status >= 2 ? 'disabled' : '' }}
+                      {{ $data->status >= 2 ? 'disabled' : '' }}
                     >
                     <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>{{ lang("Waiting Admin") }}</option>
                     <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>{{ lang("Approved") }}</option>
