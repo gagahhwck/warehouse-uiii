@@ -451,7 +451,7 @@
                 </div>
                 <div class="col-md-2 col-12 mb-md-0 mb-3">
                   <p class="mb-2 repeater-title">Qty</p>
-                  <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" data-id="{{ $item->id }}" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ !hasRole('Admin Logistic') || $data->status == 0 ? '' : 'readonly' }} />
+                  <input type="number" class="form-control invoice-item-qty" name="qty[{{ $item->id }}]" data-id="{{ $item->id }}" value="{{ $item->quantity }}" data-warehouse_id="{{ $item->warehouse_id }}" placeholder="1" min="1" {{ hasRole('Admin Logistic') || $data->status == 0 ? '' : 'readonly' }} />
                 </div>
                 <div class="col-md-1 col-12 pe-0">
                   <p class="mb-2 repeater-title">{{ lang("Stock") }}</p>
@@ -459,7 +459,7 @@
                 </div>
               </div>
               <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-                <button class="btn p-0 order_remove" data-invoice="{{ $data->invoice_number }}" data-url="{{ api_url('lms','/item-invoice-delete/'.$item->id) }}" {{ !hasRole('Admin Logistic') || $data->status == 0 ? '' : 'disabled' }}><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
+                <button class="btn p-0 order_remove" data-invoice="{{ $data->invoice_number }}" data-url="{{ api_url('lms','/item-invoice-delete/'.$item->id) }}" {{ hasRole('Admin Logistic') || $data->status == 0 ? '' : 'disabled' }}><i class="bx bx-x fs-4 text-muted cursor-pointer"></i></button>
               </div>
             </div>
           </div>
