@@ -695,6 +695,7 @@
     <script>
         const notification = [
           'App\\Notifications\\LogisticNotification',
+            'App\\Notifications\\ExpiredStockNotification',
         ];
 
         $.ajax({
