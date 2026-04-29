@@ -564,7 +564,7 @@
           </div>
           <div class="mb-2">
             <label class="form-label">{{ lang('Acquisition Date') }} <span style="color: red;">*</span></label>
-            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}" {{ !hasRole('Admin Logistic') ? 'readonly' : '' }}>
+            <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
             <span class="invalid-feedback"></span>
           </div>
           <div class="mb-2">
