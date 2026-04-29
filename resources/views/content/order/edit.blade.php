@@ -370,7 +370,7 @@
                               "qty"     => $item->quantity
                           ])
                       )'
-                      {{ !hasRole('Admin Logistic') || $data->status >= 2 ? 'disabled' : '' }}
+                      {{ hasRole('Admin Logistic') || $data->status >= 2 ? 'disabled' : '' }}
                     >
                     <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>{{ lang("Waiting Admin") }}</option>
                     <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>{{ lang("Approved") }}</option>
