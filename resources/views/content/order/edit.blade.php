@@ -358,9 +358,10 @@
                   <div>
                     {!! $data->status_display !!}
                   </div>
+                  @if (hasRole('Admin Logistic'))
                   <select
                       class="form-select form-select-sm w-auto"
-                      id="{{ hasRole('Admin Logistic') ? 'orderUpdate' : '' }}"
+                      id="orderUpdate"
                       data-id="{{ $data->id }}"
                       data-current_status="{{ $data->status }}"
                       data-incharge="{{ $data->in_charge ?? '' }}"
@@ -377,6 +378,7 @@
                     <option value="2" {{ $data->status == 2 ? 'selected' : '' }}>{{ lang("Finish") }}</option>
                     <option value="3" {{ $data->status == 3 ? 'selected' : '' }}>{{ lang("Decline") }}</option>
                   </select>
+                  @endif
                 </div>
               </dd>
               @if ($data->status == 1)
