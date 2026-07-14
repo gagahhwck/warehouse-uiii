@@ -562,11 +562,11 @@
               </div>
               <span class="invalid-feedback"></span>
           </div>
-          <div class="mb-2">
+          {{-- <div class="mb-2">
             <label class="form-label">{{ lang('Acquisition Date') }} <span style="color: red;">*</span></label>
             <input class="form-control" type="date" id="acquisition_date" name="acquisition_date" value="{{ $warehouse->acquisition_date ? date('Y-m-d', strtotime($warehouse->acquisition_date)) : '' }}" {{ !hasRole('Admin Logistic') ? 'disabled' : '' }}>
             <span class="invalid-feedback"></span>
-          </div>
+          </div> --}}
           <div class="mb-2">
             <label class="form-label">{{ lang('Product Detail') }}</label>
             <textarea class="form-control" id="product_detail" name="product_detail" rows="3" {{ !hasRole('Admin Logistic') ? 'readonly' : '' }}>{!! $warehouse->product_detail !!}</textarea>
